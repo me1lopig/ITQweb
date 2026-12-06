@@ -1349,6 +1349,7 @@ button.card-link {
     letter-spacing: 1px;
 }
 .goatgpt-cta:hover { background-color: var(--pacharan-red); }
+.hub-promo { margin-top: 30px; }
 .goatgpt-disclaimer { font-size: 0.8rem; color: #555; margin-top: 20px; font-style: italic; }
 
 /* Contacto */
