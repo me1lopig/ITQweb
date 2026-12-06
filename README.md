@@ -38,8 +38,10 @@ ITQweb/
 │   ├── scrum-cabras.html
 │   └── balido.mp3
 ├── images/                 # Imágenes
-└── Portal_v01/ Portal_v02/ Goat_GTP/ Goat_GPT_2/
-                            # Proyectos paralelos (ITQ Hub, Goat-GPT)
+├── Portal_v02/
+│   └── index.html          # ITQ Hub: portal de aplicaciones corporativas
+│                           # (SAP-enco, Jira-Lag, HerdMatch… y terminal Endrin-OS)
+└── Goat_GTP/ Goat_GPT_2/   # Goat-GPT (parodia de chat de IA)
 ```
 
 ---
@@ -89,6 +91,7 @@ ITQweb/
 
 ### 🎭 Herramientas
 - **[Generador de Excusas Corporativas](js/excuses.html)**: excusas por categoría, historial y opción de copiar o compartir.
+- **[ITQ Hub](Portal_v02/)**: portal de aplicaciones corporativas donde el botón de "Cancelar" huye y la terminal de Endrin-OS no perdona una errata (prueba `help`).
 
 ---
 
