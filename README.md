@@ -41,7 +41,7 @@ ITQweb/
 ├── Portal_v02/
 │   └── index.html          # ITQ Hub: portal de aplicaciones corporativas
 │                           # (SAP-enco, Jira-Lag, HerdMatch… y terminal Endrin-OS)
-└── Goat_GTP/ Goat_GPT_2/   # Goat-GPT (parodia de chat de IA)
+└── Goat_GPT_2/            # Goat-GPT (parodia de chat de IA)
 ```
 
 ---
