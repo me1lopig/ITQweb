@@ -109,9 +109,13 @@ El "Des-Workspace Enterprise" del ITQ: un portal de aplicaciones corporativas en
 
 `Goat_GPT_2/index.html` (un solo archivo con su propio CSS y JS)
 
-Una imitación de la interfaz de ChatGPT en la que la IA del ITQ **te escucha atentamente para ignorarte mejor**. Tiene casi 100 respuestas de *gaslighting* corporativo, revisiones de código despiadadas y amenazas de Mari Chantal, escritas letra a letra.
+Una imitación de la interfaz de ChatGPT en la que la IA del ITQ **te escucha atentamente para ignorarte mejor**. Tiene unas 180 respuestas en 28 categorías, escritas letra a letra.
 
-- **Responde según el tema**: saludos, temas de RRHH (aumento, vacaciones, contrato…), preguntas técnicas (a veces con un "bloque de código" de regalo), urgencias, agradecimientos y temas del ITQ. Nunca repite una respuesta hasta agotar su categoría.
+- **Responde según el tema**: saludos, quién es, despedidas, quejas, RRHH (aumento, vacaciones…), redactar emails, otras IA, amor, comida, el tiempo, preguntas técnicas (a veces con un bloque de código) y temas del ITQ. Nunca repite una respuesta hasta agotar su categoría.
+- **Usa tus palabras**: "¿Python? En el ITQ solo aceptamos COBOL y balidos"; resuelve tus cuentas (mal) y aplica el Multiplicador Caprino (×365) a tus plazos; recoge el tema del que hablas ("la reunión del lunes").
+- **Reacciona a la forma del mensaje**: mayúsculas, mensajes de una palabra o un emoji, textos larguísimos y preguntas repetidas.
+- **Parodia los tics de las IA**: peloteo ("¡Excelente pregunta!"), listas de pasos inútiles, negativas "por seguridad", descargos y estudios inventados.
+- **La conversación evoluciona**: empieza "suave", se vuelve más hostil con cada mensaje y en el mensaje 12 **la CTO toma el control**. Recuerda temas anteriores ("¿Esto tiene que ver con lo de tu aumento?"), comenta la hora (madrugada, viernes por la tarde, lunes por la mañana…) y, de vez en cuando, tiene un **momento de lucidez** del que enseguida se arrepiente.
 - **Gaslighting con tus propias palabras**: de vez en cuando cita mal lo que escribiste antes.
 - **Selector de modelo**: *Goat-GPT 4.0*, *4.0-resaca* (lento y con erratas) y *cabrito-mini* (solo dice BAAA).
 - **Botones bajo cada respuesta**: 📋 copiar (copia "BAAAA"), 👍, 👎 (abre una incidencia en Jira-Lag™ contra ti) y 🔄 regenerar (da una respuesta peor).
@@ -197,7 +201,7 @@ Object.keys(localStorage).filter(k => k.startsWith('itq_')).forEach(k => localSt
 Añade un bloque `if (lowerCmd === 'mi-comando') { … return; }` en `executeCommand()`, antes del *fallback* del KERNEL PANIC, y documéntalo en la ayuda de `help`.
 
 ### Una respuesta nueva para Goat-GPT
-Añade una cadena a la categoría que corresponda del objeto `RESPUESTAS` en `Goat_GPT_2/index.html`: `lore`, `gaslighting`, `tech`, `chantal`, `saludo`, `gracias`, `urgente` o `baa`. Para una respuesta con código, añade `{ text: '…', code: '…' }` a `RESPUESTAS.codigo`. Las palabras clave que eligen cada categoría están en `TEMAS`.
+Añade una cadena a la categoría que corresponda del objeto `RESPUESTAS` en `Goat_GPT_2/index.html` (`lore`, `gaslighting`, `tech`, `chantal`, `saludo`, `identidad`, `despedida`, `queja`, `redactar`, `comida`, `clima`, `amor`, `otrasIA`, `tics`, `cto`…). Las cadenas pueden llevar los huecos `{tema}`, `{lenguaje}` y `{hora}`, que se rellenan con lo que escribió el usuario. Para una respuesta con código, añade `{ text: '…', code: '…' }` a `RESPUESTAS.codigo`. Las palabras clave de cada tema están en `TEMAS` (el primero que coincide gana; saludo y gracias van al final).
 
 ---
 

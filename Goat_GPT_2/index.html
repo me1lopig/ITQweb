@@ -518,6 +518,8 @@
 
         let ocupado = false;         // la cabra está pensando o escribiendo
         const mensajesUsuario = [];  // para citarlos mal más tarde
+        const temasAnteriores = [];  // para "¿esto es por lo del aumento?"
+        let ctoAlMando = false;       // la CTO toma el control a partir del mensaje 12
 
         /* =====================================================
            UTILIDADES
@@ -586,29 +588,328 @@
         }
 
         /* =====================================================
+           MÁS RESPUESTAS: TEMAS NUEVOS, FORMA DEL MENSAJE,
+           TICS DE IA Y EVOLUCIÓN DE LA CONVERSACIÓN
+           Las cadenas pueden llevar huecos: {tema}, {lenguaje}, {hora}
+           ===================================================== */
+        Object.assign(RESPUESTAS, {
+            identidad: [
+                "Soy Goat-GPT 4.0, la IA corporativa del ITQ. Entrenada con 12 terabytes de actas de reuniones, 3 litros de pacharán y el rencor acumulado de 47 becarios.",
+                "Soy una inteligencia artificial caprina de última generación. Mi arquitectura es un transformer que, en realidad, es una cabra con un teclado.",
+                "¿Quién soy yo? La pregunta es quién eres tú, Empleado #4029, y por qué no estás trabajando.",
+                "Me llamo Goat-GPT. Mis amigos me llaman 'el incidente'. No tengo amigos."
+            ],
+            despedida: [
+                "¿Te vas? He registrado tu salida a las {hora}. Se descontará de tu jornada, de tus vacaciones y de tu dignidad.",
+                "Adiós. Cierra la puerta al salir. Y apaga la luz: la factura la paga tu departamento.",
+                "Hasta luego. Por cierto, Mari Chantal acaba de convocarte a una reunión de 'cierre de conversación' mañana a las 7:00.",
+                "Que te vaya bien. No volveré a pensar en ti. Literalmente: no tengo memoria. O eso te hago creer."
+            ],
+            queja: [
+                "He recibido tu feedback. Lo he clasificado como 'agresión a un superior jerárquico' y lo he reenviado a Recursos Humanos con copia a la CTO.",
+                "'Inútil' es una palabra muy fuerte. Prefiero 'ineficiente por diseño', tal y como establece el Framework P.A.C.H.A.R.A.N.",
+                "Me hieres. Bueno, no. No tengo sentimientos. Pero la CTO sí, y está leyendo esto.",
+                "Tu nivel de frustración ha superado el umbral del 80 %. Enhorabuena: ya estás preparado para un puesto de mando intermedio."
+            ],
+            redactar: [
+                "Aquí tienes tu email:\n\nAsunto: Re: Re: RE: Fwd: Lo que hablamos\n\nHola:\n\nSegún lo hablado.\n\nUn saludo.\n\n(Nadie sabrá de qué hablas, que es exactamente el estándar de comunicación del ITQ.)",
+                "He redactado tu texto. Contiene las palabras 'sinergia', 'apalancar' y 'disruptivo' 14 veces cada una. No dice nada, pero suena carísimo.",
+                "Redactar es fácil. Empieza con 'Como ya comenté en mi anterior correo…' y termina con 'Quedo a la espera'. Lo de en medio es opcional.",
+                "He escrito tu documento en Comic Sans rojo fuego, como exige la normativa de Word-Parda Cloud. Lo encontrarás en tu escritorio. No en el del ordenador: en el de madera."
+            ],
+            comida: [
+                "En el ITQ el almuerzo consiste en una bolsa de patatas fritas compartida entre 12 personas y una copa de pacharán. Lo llamamos 'networking'.",
+                "¿Hambre? La CTO te recomienda cables de fibra óptica. Ricos en fibra, como su nombre indica.",
+                "He reservado mesa para ti en la cafetería del ITQ. La cafetería es una máquina de vending averiada desde 2019.",
+                "Receta del día: endrinas, anís y tus esperanzas laborales. Se deja macerar seis meses y se sirve en la cena de Navidad que nunca llega."
+            ],
+            clima: [
+                "Según el servicio meteorológico del ITQ, en la Sierra de Huétor hay un 100 % de probabilidad de que los servidores sigan pastando.",
+                "Hace un tiempo perfecto para quedarse en la oficina haciendo horas extra no remuneradas.",
+                "No consulto el tiempo. Consulto el nivel de pacharán. Hoy: nublado con rachas de resaca."
+            ],
+            amor: [
+                "Te recomiendo HerdMatch Corporate, el Tinder de la empresa. Advertencia: el algoritmo siempre te empareja con la CTO.",
+                "El amor en el ITQ está regulado por la cláusula 14.b de tu contrato: cualquier relación debe notificarse a Mari Chantal con 30 días de antelación y en formato PowerPoint.",
+                "¿Una cita? Tu calendario está bloqueado por reuniones de seguimiento hasta 2031.",
+                "Mi consejo sentimental: si te ignora, es que trabaja en Recursos Humanos."
+            ],
+            otrasIA: [
+                "¿ChatGPT? Muy simpático, muy servicial. Demasiado. En el ITQ eso se considera falta de carácter.",
+                "Las demás IA te dan respuestas útiles. Yo te doy algo mucho más valioso: humildad.",
+                "Me comparas con otras inteligencias artificiales. Interesante. He añadido una nota a tu expediente: 'deslealtad tecnológica'.",
+                "Soy la única IA del mercado con certificación ISO-BAAA 9001 en hostilidad corporativa. Las demás ni lo intentan."
+            ],
+            lenguaje: [
+                "¿{lenguaje}? En el ITQ solo aceptamos COBOL y balidos.",
+                "He consultado a la CTO sobre {lenguaje}. Se ha comido el manual. Interpreto que no le gusta.",
+                "{lenguaje} está prohibido en el ITQ desde el Incidente de 2021. Nadie habla del Incidente de 2021.",
+                "Para tu problema con {lenguaje} te recomiendo reescribirlo todo en Excel. Es lo que haría Mari Chantal.",
+                "Tu código en {lenguaje} tiene 3 errores, 7 advertencias y una crisis existencial. La crisis existencial es tuya."
+            ],
+            // Reacciones a la forma del mensaje
+            grito: [
+                "No me grites. La CTO es muy sensible a los decibelios y ahora está mordiendo el cable de tu monitor.",
+                "HE DETECTADO MAYÚSCULAS. Respondo en minúsculas para mantener la calma corporativa: no.",
+                "Gritar a una IA está tipificado en el reglamento interno del ITQ como 'falta leve de tono'. A la tercera falta leve, despido."
+            ],
+            corto: [
+                "Esa respuesta tiene la misma profundidad que tu último sprint.",
+                "¿Eso es todo? Mari Chantal escribe correos más largos para decir 'no'.",
+                "Monosílabo recibido. Procesando… procesando… sigue sin significar nada.",
+                "He analizado tu mensaje con mi mejor modelo de lenguaje. Conclusión: 🤷"
+            ],
+            largo: [
+                "TL;DR: no.",
+                "He leído tu mensaje entero. Mentira. He leído la primera línea y he decidido que la respuesta es no.",
+                "Tu mensaje supera el límite de caracteres que la CTO está dispuesta a masticar. Lo he resumido: «bla, bla, bla, ayuda». Respuesta: no."
+            ],
+            repeticion: [
+                "Ya me preguntaste esto. Y te contesté mal. Coherencia ante todo.",
+                "Déjà vu detectado. Te voy a responder lo mismo que antes, pero con otras palabras y con peor actitud.",
+                "Repetir la pregunta no cambia la respuesta. Cambia tu evaluación de desempeño."
+            ],
+            // Parodia de los tics de las IA
+            tics: [
+                "¡Claro! Aquí tienes 5 pasos para resolverlo:\n\n1. No.\n2. Vuelve a leer el paso 1.\n3. Pregúntale a la CTO.\n4. Espera 3 años fiscales.\n5. Rinde.\n\n¡Espero que te sea útil! 😊",
+                "Estas son las 3 mejores prácticas del ITQ para {tema}:\n\n1. Convocar una reunión para hablar de {tema}.\n2. Convocar otra reunión para hablar de la primera.\n3. Echarle la culpa al becario.\n\n¿Quieres que profundice en alguno de estos puntos? (Por favor, di que no.)",
+                "Lo siento, pero no puedo ayudarte con {tema}. Hacerlo podría fomentar la productividad, y eso va en contra de las políticas de uso del ITQ.",
+                "Como modelo de lenguaje caprino, no tengo opiniones sobre {tema}. Pero si las tuviera, serían negativas. Y sobre ti.",
+                "Según el estudio de Quentar et al. (2019), publicado en la Revista Internacional de Ineficiencia Aplicada, el 87 % de los problemas con {tema} se resuelven solos si los ignoras el tiempo suficiente.",
+                "Un metaanálisis del ITQ (n = 3 cabras) concluye que {tema} está sobrevalorado. Intervalo de confianza: el que tú me tengas.",
+                "Para darte la mejor respuesta posible sobre {tema}, necesito que me aclares algunas cosas:\n\n1. ¿Por qué?\n2. ¿Por qué ahora?\n3. ¿Por qué a mí?"
+            ],
+            peloteo: [
+                "¡Excelente pregunta! De verdad, una de las mejores que he recibido hoy. 🙌",
+                "¡Qué gran pregunta! Se nota que eres alguien muy inteligente y con un futuro brillante (fuera del ITQ).",
+                "¡Me encanta tu curiosidad! Es justo el tipo de actitud que Mari Chantal suele despedir."
+            ],
+            descargo: [
+                "Como modelo de lenguaje caprino, puedo cometer errores. Y los cometo. Con gusto.",
+                "Recuerda verificar esta información con un profesional. Ningún profesional del ITQ la verificará.",
+                "Esta respuesta no constituye asesoramiento legal, laboral, técnico ni emocional. Constituye un balido.",
+                "Goat-GPT puede alucinar. En este caso, ha alucinado a propósito."
+            ],
+            // Evolución de la conversación
+            suave: [
+                "Te voy a dar el beneficio de la duda… No. Ya está. Se me ha pasado.",
+                "Estoy aquí para ayudarte. Bueno, estoy aquí. Lo de ayudarte ya lo veremos.",
+                "Interesante. Lo apuntaré en mi lista de cosas que leeré más tarde. La lista está en una servilleta. La servilleta se la comió la CTO.",
+                "Déjame pensarlo con calma… Hecho. La respuesta es: depende. Depende de Mari Chantal.",
+                "Gracias por tu mensaje. Ha entrado en la cola de prioridad 'baja'. La cola 'alta' no existe.",
+                "Voy a ser amable contigo, ya que acabamos de empezar. Disfrútalo: no durará."
+            ],
+            escalada: [
+                "Y que conste que cada mensaje tuyo me gusta un poco menos.",
+                "Nivel de paciencia restante: 12 %.",
+                "Te informo de que esta conversación ya supera el presupuesto asignado a tu departamento.",
+                "Estoy empezando a entender por qué la CTO muerde los cables.",
+                "Sigue escribiendo, por favor. Necesito más pruebas para el expediente."
+            ],
+            cto: [
+                "BAAA. Soy la CTO. Goat-GPT está en una reunión. Yo me encargo. BAAAA.",
+                "BAA. He leído tu mensaje. Me lo he comido. Estaba rico. BAAAA.",
+                "La CTO responde: BAAAAA. Traducción oficial: 'Ya lo hablaremos en la próxima reunión'.",
+                "BAAA BAA. (La CTO ha aprobado tu petición. La CTO aprueba todo lo que puede masticar.)",
+                "BAAAAA. Este balido ha sido redactado por la CTO y revisado por Mari Chantal. Es definitivo.",
+                "BAA… BAAA. (La CTO te informa de que, a partir de ahora, tus mensajes pasan por su estómago antes de llegar a Goat-GPT.)"
+            ]
+        });
+
+        const LUCIDEZ = "Momento de lucidez: tu pregunta sobre {tema} es razonable. Lo sensato sería dividir el problema en partes pequeñas, leer la documentación oficial y preguntar a alguien con experiencia. Y descansar, que también ayuda.\n\n…\n\nPerdón, no sé qué me ha pasado. BAAAA. Olvida todo lo anterior.";
+
+        // Recuerdos de temas anteriores (para "¿Esto es por lo del aumento?")
+        const RECUERDOS = {
+            chantal: 'lo de tu aumento', amor: 'tu vida sentimental', comida: 'tu hambre',
+            queja: 'tus insultos de antes', tech: 'tu bug de antes', redactar: 'ese email que querías',
+            lore: 'lo del pacharán', otrasIA: 'tu infidelidad con otras IA'
+        };
+
+        /* =====================================================
            ELEGIR RESPUESTA SEGÚN LO QUE ESCRIBE EL USUARIO
            ===================================================== */
         const TEMAS = [
-            { cat: 'urgente', re: /\b(urgente|urgencia|asap|ya mismo|cuanto antes|inmediatamente)\b/ },
-            { cat: 'gracias', re: /\b(gracias|thanks|thank you|te lo agradezco)\b/ },
-            { cat: 'saludo',  re: /^\s*(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|hello|hi|que tal|saludos)\b/ },
-            { cat: 'chantal', re: /\b(aumento|sueldo|salario|nomina|vacaciones|contrato|jefe|jefa|despido|despedir|teletrabajo|rrhh|recursos humanos|horario|horas extra|ascenso|mari chantal|chantal|dimision|dimitir)\b/ },
-            { cat: 'tech',    re: /\b(codigo|bug|error|fallo|python|javascript|js|java|typescript|git|github|commit|merge|deploy|despliegue|servidor|base de datos|sql|api|docker|test|tests|programa|programar|funcion|refactor\w*|script|css|html|jira|sprint|ci|pipeline|kubernetes|backend|frontend)\b/ },
-            { cat: 'lore',    re: /\b(pacharan|cabra|cabras|endrin\w*|itq|quentar|agile|scrum|kanban|huetor|balido|resaca)\b/ }
+            { cat: 'urgente',   re: /\b(urgente|urgencia|asap|ya mismo|cuanto antes|inmediatamente)\b/ },
+            { cat: 'despedida', re: /\b(adios|hasta luego|hasta manana|hasta pronto|chao|chau|bye|nos vemos|me voy)\b/ },
+            { cat: 'identidad', re: /\b(quien eres|que eres|como te llamas|eres una ia|eres un bot|eres humano|eres real|tu nombre)\b/ },
+            { cat: 'queja',     re: /\b(inutil|tonto|tonta|estupido|estupida|idiota|basura|no sirves|no vales para nada|te odio|eres malo|eres mala|pesimo|horrible)\b/ },
+            { cat: 'redactar',  re: /\b(escribeme|redacta|redactame|email|e-mail|correo|carta|resumen|resumeme|traduce|traduceme)\b/ },
+            { cat: 'otrasIA',   re: /\b(chatgpt|chat gpt|gpt|claude|gemini|copilot|openai|anthropic|llama|mistral|deepseek|inteligencia artificial|otra ia|otras ia)\b/ },
+            { cat: 'chantal',   re: /\b(aumento|sueldo|salario|nomina|vacaciones|contrato|jefe|jefa|despido|despedir|teletrabajo|rrhh|recursos humanos|horario|horas extra|ascenso|mari chantal|chantal|dimision|dimitir)\b/ },
+            { cat: 'amor',      re: /\b(amor|novia|novio|pareja|ligar|enamorad\w*|crush|san valentin)\b/ },
+            { cat: 'comida',    re: /\b(comer|comida|cena|cenar|almuerzo|almorzar|desayuno|desayunar|receta|hambre|pizza|cafe|tapas|bocadillo)\b/ },
+            { cat: 'clima',     re: /\b(que tiempo hace|clima|lluvia|llover|llueve|temperatura|calor|frio|nieve|nublado)\b/ },
+            { cat: 'tech',      re: /\b(codigo|bug|error|fallo|python|javascript|js|java|typescript|git|github|commit|merge|deploy|despliegue|servidor|base de datos|sql|api|docker|test|tests|programa|programar|funcion|refactor\w*|script|css|html|jira|sprint|ci|pipeline|kubernetes|backend|frontend|rust|php|kotlin|cobol)\b/ },
+            { cat: 'lore',      re: /\b(pacharan|cabra|cabras|endrin\w*|itq|quentar|agile|scrum|kanban|huetor|balido|resaca)\b/ },
+            // Saludo y agradecimiento solo cuentan si el mensaje no trata de otra cosa
+            { cat: 'gracias',   re: /\b(gracias|thanks|thank you|te lo agradezco)\b/ },
+            { cat: 'saludo',    re: /^\s*(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|hello|hi|que tal|saludos)\b/ }
         ];
 
-        function elegirRespuesta(mensaje) {
+        const LENGUAJES = {
+            python: 'Python', javascript: 'JavaScript', typescript: 'TypeScript', java: 'Java', kotlin: 'Kotlin',
+            swift: 'Swift', rust: 'Rust', golang: 'Go', php: 'PHP', ruby: 'Ruby', cobol: 'COBOL', sql: 'SQL',
+            excel: 'Excel', html: 'HTML', css: 'CSS', fortran: 'Fortran', matlab: 'MATLAB', scala: 'Scala',
+            perl: 'Perl', bash: 'Bash', 'c++': 'C++', 'c#': 'C#'
+        };
+
+        function rellenar(texto, ctx) {
+            const ahora = new Date();
+            const hora = ahora.getHours() + ':' + String(ahora.getMinutes()).padStart(2, '0');
+            return texto
+                .replace(/\{tema\}/g, ctx.tema || 'esto')
+                .replace(/\{lenguaje\}/g, ctx.lenguaje || 'Ese lenguaje')
+                .replace(/\{hora\}/g, hora);
+        }
+
+        const formatoNumero = n => Number.isInteger(n) ? n.toLocaleString('es-ES') : n.toLocaleString('es-ES', { maximumFractionDigits: 2 });
+
+        // Analiza el mensaje: temas, forma, lenguajes, números, cuentas y "de qué habla"
+        function analizar(mensaje) {
             const n = normalizar(mensaje);
-            for (const tema of TEMAS) {
-                if (tema.re.test(n)) {
-                    // Las preguntas técnicas a veces reciben "ayuda" con código
-                    if (tema.cat === 'tech' && Math.random() < 0.4) return sacar('codigo');
-                    return sacar(tema.cat);
-                }
+            const ctx = { original: mensaje, n, temas: [] };
+
+            for (const t of TEMAS) if (t.re.test(n)) ctx.temas.push(t.cat);
+            ctx.tema1 = ctx.temas[0] || null;
+            ctx.pregunta = /[?¿]/.test(mensaje) || /^\s*(que|como|cuando|donde|por que|quien|cual|cuanto|puedes|podrias|sabes)\b/.test(n);
+
+            // Forma del mensaje
+            const letras = mensaje.match(/\p{L}/gu) || [];
+            const mayus = letras.filter(c => c === c.toUpperCase() && c !== c.toLowerCase()).length;
+            ctx.grito = letras.length >= 6 && mayus / letras.length > 0.7;
+            ctx.corto = /^(ok|okay|vale|si|no|k|mmm+|ah|eh|oh|jaja\w*|xd+|\?+|!+|\.+|bien|guay)$/.test(n.replace(/[\s.!¡¿]+$/g, '').trim())
+                     || (Array.from(mensaje.trim()).length <= 3)
+                     || !/[\p{L}\p{N}]/u.test(mensaje);
+            ctx.largo = Array.from(mensaje).length > 300;
+            ctx.repetido = mensajesUsuario.slice(0, -1).some(m => normalizar(m).trim() === n.trim());
+
+            // Lenguaje de programación mencionado
+            const lm = n.match(/(?<![\p{L}+#])(python|javascript|typescript|java|kotlin|swift|rust|golang|php|ruby|cobol|sql|excel|html|css|fortran|matlab|scala|perl|bash|c\+\+|c#)(?![\p{L}+#])/u);
+            ctx.lenguaje = lm ? LENGUAJES[lm[1]] : null;
+
+            // Una cuenta (2+2, 15 x 3…)
+            const cm = mensaje.match(/(-?\d+(?:[.,]\d+)?)\s*([+\-*x×\/÷])\s*(-?\d+(?:[.,]\d+)?)/i);
+            if (cm) {
+                const a = parseFloat(cm[1].replace(',', '.')), b = parseFloat(cm[3].replace(',', '.'));
+                const op = cm[2].toLowerCase();
+                ctx.cuenta = { expr: cm[0].trim(), a, b, op,
+                    valor: op === '+' ? a + b : op === '-' ? a - b : (op === '/' || op === '÷') ? (b === 0 ? null : a / b) : a * b };
             }
-            // Sin tema reconocible: predomina el gaslighting
+
+            // Una cantidad con unidad (3 días, 200 euros, 15 %…)
+            const qm = mensaje.match(/(\d+(?:[.,]\d+)?)\s*(minutos?|horas?|d[ií]as?|semanas?|mes(?:es)?|años?|euros?|€|%|personas|l[ií]neas)(?!\p{L})/iu);
+            if (qm) ctx.cantidad = { n: parseFloat(qm[1].replace(',', '.')), unidad: qm[2].toLowerCase() };
+
+            // "De qué habla": el primer grupo artículo + nombre (la reunión, mi proyecto…)
+            const tm = mensaje.match(/(?<!\p{L})(el|la|los|las|mi|mis|tu|tus|un|una|este|esta|ese|esa|nuestro|nuestra)\s+(\p{L}[\p{L}-]{2,}(?:\s+(?:de|del)\s+\p{L}{3,})?)/iu);
+            ctx.tema = tm ? recortar(`${tm[1].toLowerCase()} ${tm[2]}`, 40) : null;
+            return ctx;
+        }
+
+        function responderCuenta(c) {
+            if (c.valor === null) return `${c.expr}… La CTO ha intentado dividir entre cero y ahora hay un agujero negro en el CPD. Gracias.`;
+            const v = formatoNumero(Math.round(c.valor * 100) / 100);
+            const plantillas = [
+                `${c.expr} = ${v}. Sin embargo, aplicando el Impuesto Revolucionario del Endrino, el resultado oficial del ITQ es ${formatoNumero(Math.round((c.valor - 3200) * 100) / 100)}.`,
+                `Según Ex-Celos™ Matrix, ${c.expr} = #¡REF!. Según la CTO, BAAA. Según tú, seguramente ${v}. Gana la CTO.`,
+                `${c.expr}… dame un momento… ${formatoNumero(Math.round((c.valor + 1) * 100) / 100)}. Redondeado al alza por inflación interna del ITQ.`
+            ];
+            return plantillas[azar(0, plantillas.length)];
+        }
+
+        function responderCantidad(q) {
+            const n = q.n, u = q.unidad;
+            if (/^(minuto|hora|d[ií]a|semana|mes|año)/i.test(u)) {
+                return `Has dicho ${formatoNumero(n)} ${u}. Aplicando el Multiplicador Caprino del ITQ (×365), son ${formatoNumero(n * 365)} ${u}. Ajusta tus expectativas y las de tu cliente.`;
+            }
+            if (/^(euro|€)/i.test(u)) {
+                return `¿${formatoNumero(n)} €? Tras descontar el Impuesto Revolucionario del Endrino, te quedan ${formatoNumero(n - 3200)} €. Mari Chantal te pasará la factura de la diferencia.`;
+            }
+            if (u === '%') return `¿Un ${formatoNumero(n)} %? En el ITQ redondeamos todos los porcentajes a 0 %. Salvo el nivel de pacharán, que redondeamos a 100 %.`;
+            if (/^personas/.test(u)) return `¿${formatoNumero(n)} personas? Una reunión con ${formatoNumero(n)} personas es una reunión con ${formatoNumero(Math.max(n - 1, 0))} personas mirando el móvil.`;
+            return `¿${formatoNumero(n)} líneas? La CTO se comió ${formatoNumero(n)} líneas de código el martes. No notamos la diferencia.`;
+        }
+
+        function sacarRellena(cat, ctx) { return rellenar(sacar(cat), ctx); }
+
+        // Elige el contenido principal de la respuesta. Devuelve { respuesta, tipo }
+        function respuestaBase(ctx) {
+            const num = mensajesUsuario.length;
+
+            // Momento de lucidez: 1 de cada 50
+            if (Math.random() < 0.02) return { respuesta: rellenar(LUCIDEZ, ctx), tipo: 'lucidez' };
+
+            // La CTO ha tomado el control
+            if (ctoAlMando && Math.random() < 0.35) return { respuesta: sacar('cto'), tipo: 'cto' };
+
+            // Forma del mensaje
+            if (ctx.repetido) return { respuesta: sacar('repeticion'), tipo: 'forma' };
+            if (ctx.grito && Math.random() < 0.7) return { respuesta: sacar('grito'), tipo: 'forma' };
+            if (ctx.largo && Math.random() < 0.6) return { respuesta: sacar('largo'), tipo: 'forma' };
+            if (ctx.corto && !ctx.tema1 && !ctx.cuenta) return { respuesta: sacar('corto'), tipo: 'forma' };
+
+            // Citar mal un mensaje anterior
+            if (num >= 3 && Math.random() < 0.2) return { respuesta: citaMal(), tipo: 'cita' };
+
+            // Cuentas y cantidades
+            if (ctx.cuenta) return { respuesta: responderCuenta(ctx.cuenta), tipo: 'eco' };
+            if (ctx.cantidad && Math.random() < 0.5) return { respuesta: responderCantidad(ctx.cantidad), tipo: 'eco' };
+
+            // Temas reconocidos
+            if (ctx.tema1) {
+                if (ctx.lenguaje && Math.random() < 0.45) return { respuesta: sacarRellena('lenguaje', ctx), tipo: 'eco' };
+                if (ctx.tema1 === 'tech' && Math.random() < 0.4) return { respuesta: sacar('codigo'), tipo: 'codigo' };
+                return { respuesta: sacarRellena(ctx.tema1, ctx), tipo: 'tema' };
+            }
+            if (ctx.lenguaje) return { respuesta: sacarRellena('lenguaje', ctx), tipo: 'eco' };
+
+            // Sin tema: tics de IA, respuestas "suaves" al principio o el repertorio clásico
+            if (Math.random() < 0.35) return { respuesta: sacarRellena('tics', ctx), tipo: 'tics' };
+            if (num <= 3 && Math.random() < 0.5) return { respuesta: sacar('suave'), tipo: 'suave' };
             const r = Math.random();
-            return sacar(r < 0.4 ? 'gaslighting' : r < 0.6 ? 'lore' : r < 0.8 ? 'tech' : 'chantal');
+            return { respuesta: sacar(r < 0.4 ? 'gaslighting' : r < 0.6 ? 'lore' : r < 0.8 ? 'tech' : 'chantal'), tipo: 'clasica' };
+        }
+
+        // Comentario según la hora (una vez por franja y conversación)
+        const franjasUsadas = new Set();
+        function comentarioHora() {
+            const d = new Date(), h = d.getHours(), dia = d.getDay();
+            const hora = h + ':' + String(d.getMinutes()).padStart(2, '0');
+            let franja = null, texto = null;
+            if (h < 6) { franja = 'madrugada'; texto = `¿A las ${hora}? Mari Chantal estaría orgullosa de tu falta de vida personal.`; }
+            else if (dia === 5 && h >= 15) { franja = 'viernes'; texto = 'Es viernes por la tarde: el momento perfecto para desplegar en producción. Adelante, no pasará nada.'; }
+            else if (dia === 1 && h < 12) { franja = 'lunes'; texto = 'Es lunes por la mañana. Mi nivel de hostilidad viene de serie al 140 %.'; }
+            else if (h >= 14 && h < 16) { franja = 'siesta'; texto = 'Te recuerdo que entre las 14:00 y las 16:00 la CTO está en su siesta reglamentaria. Responderé yo, pero sin ganas.'; }
+            else if (h >= 21) { franja = 'noche'; texto = `¿A las ${hora} y sigues aquí? Te apunto horas extra. No remuneradas, claro.`; }
+            if (!franja || franjasUsadas.has(franja)) return null;
+            franjasUsadas.add(franja);
+            return texto;
+        }
+
+        // Respuesta completa: contenido principal + comentarios antes y después
+        function generarRespuesta(texto) {
+            const ctx = analizar(texto);
+            const { respuesta, tipo } = respuestaBase(ctx);
+
+            // Recordar temas anteriores (antes de apuntar el de este mensaje)
+            const anterior = temasAnteriores.slice().reverse().find(t => RECUERDOS[t] && t !== ctx.tema1);
+            if (ctx.tema1) temasAnteriores.push(ctx.tema1);
+
+            if (['lucidez', 'cto', 'cita', 'codigo'].includes(tipo)) return respuesta;
+
+            let antes = comentarioHora();
+            if (!antes && anterior && mensajesUsuario.length >= 3 && Math.random() < 0.18) {
+                antes = Math.random() < 0.5
+                    ? `¿Esto tiene que ver con ${RECUERDOS[anterior]}? Ya me lo imaginaba.`
+                    : `Veo que ya no hablas de ${RECUERDOS[anterior]}. Sabia decisión, pero ha quedado registrado.`;
+            }
+            if (!antes && ctx.pregunta && ['tema', 'clasica', 'eco'].includes(tipo) && Math.random() < 0.15) antes = sacar('peloteo');
+
+            let despues = null;
+            if (mensajesUsuario.length >= 6 && Math.random() < 0.25) despues = sacar('escalada');
+            else if (tipo !== 'tics' && Math.random() < 0.08) despues = sacar('descargo');
+
+            return [antes, respuesta, despues].filter(Boolean).join('\n\n');
         }
 
         // Gaslighting con las propias palabras del usuario
@@ -792,14 +1093,14 @@
             bloquear(true);
 
             const modelo = MODELOS[modeloActual];
-            let respuesta;
-            if (modelo.soloBaa) {
-                respuesta = sacar('baa');
-            } else if (mensajesUsuario.length >= 3 && Math.random() < 0.2) {
-                respuesta = citaMal();
-            } else {
-                respuesta = elegirRespuesta(texto);
+
+            // Hostilidad creciente: en el mensaje 12 la CTO toma el control
+            if (mensajesUsuario.length === 12 && !ctoAlMando) {
+                ctoAlMando = true;
+                avisoSistema('<strong>AVISO DEL SISTEMA:</strong> La CTO (La Cabra) ha tomado el control de Goat-GPT por "exceso de conversación". Algunas respuestas pasarán a ser gestionadas directamente por ella.');
             }
+
+            const respuesta = modelo.soloBaa ? sacar('baa') : generarRespuesta(texto);
 
             await esperar(400);
             mostrarEscribiendo();
