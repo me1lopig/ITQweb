@@ -1233,3 +1233,139 @@ body::before {
     border-style: solid;
     transform: scale(1.1);
 }
+
+/* ============================================
+   Utilidades (antes estilos en línea de index.html)
+   ============================================ */
+.section-dark { background-color: var(--bg-darker); }
+.text-center { text-align: center; }
+
+.section-subtitle { font-size: 2.5rem; margin-bottom: 20px; }
+.section-intro {
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+    color: var(--text-muted);
+}
+.section-intro-lg { text-align: center; font-size: 1.1rem; }
+.section-cta { text-align: center; margin-top: 40px; }
+.section-title-accent {
+    text-align: center;
+    color: var(--pacharan-red);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+/* Fundadora */
+.col p.founder-name { color: #fff; font-size: 1.2rem; font-weight: 300; margin-bottom: 5px; }
+.col p.founder-role {
+    color: var(--pacharan-red);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.col p.founder-profile-title { color: #fff; font-size: 1rem; margin-bottom: 15px; }
+
+/* Botón con aspecto de enlace (acciones sin destino real) */
+.link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: var(--pacharan-red);
+    text-decoration: underline;
+    cursor: pointer;
+}
+.link-btn:hover { color: #fff; }
+
+button.card-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+}
+
+/* Carreras */
+.card.card-side { border-top: none; border-left: 3px solid var(--pacharan-red); }
+
+/* Tecnología */
+.col.tech-card {
+    text-align: center;
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 8px;
+    border-bottom: 3px solid var(--pacharan-red);
+}
+.tech-card-title { color: #fff; font-size: 1.8rem; margin-bottom: 15px; }
+.btn.btn-small { padding: 10px 20px; font-size: 10px; }
+.btn.btn-accent { border-color: var(--pacharan-red); color: var(--pacharan-red); }
+
+/* Testimonios: avatar con iniciales (sustituye a via.placeholder.com) */
+.testimonial-avatar {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--pacharan-red);
+    background: var(--pacharan-red);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+/* Promo Goat-GPT */
+.goatgpt-promo {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--pacharan-red);
+    padding: 50px;
+    margin-top: 40px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.goatgpt-title { font-size: 2.5rem; color: #fff; margin-bottom: 20px; }
+.goatgpt-badge { font-size: 1rem; color: var(--pacharan-red); vertical-align: super; }
+.goatgpt-text {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+    line-height: 1.6;
+}
+.goatgpt-cta {
+    background-color: transparent;
+    color: #fff;
+    border: 2px solid var(--pacharan-red);
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.goatgpt-cta:hover { background-color: var(--pacharan-red); }
+.goatgpt-disclaimer { font-size: 0.8rem; color: #555; margin-top: 20px; font-style: italic; }
+
+/* Contacto */
+.contact-title { font-size: 2rem; margin-bottom: 20px; }
+.contact-text { color: var(--text-muted); margin-bottom: 20px; }
+.contact-email {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    font-family: monospace;
+    text-shadow: 0 0 10px var(--pacharan-red);
+    word-break: break-word;
+}
+
+@media (max-width: 768px) {
+    /* El botón ☰ se queda arriba; el menú se despliega debajo */
+    header nav { order: 4; flex-wrap: wrap; }
+    .goatgpt-promo { padding: 30px 20px; }
+    .goatgpt-title, .section-subtitle { font-size: 2rem; }
+}

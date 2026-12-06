@@ -49,6 +49,11 @@ function initSystemStatusBar() {
             <span class="status-label">Cabras en línea:</span>
             <span class="status-value" id="cabras-value">${ITQConfig.cabrasOnline}</span>
         </div>
+        <div class="status-item">
+            <span class="status-icon">📡</span>
+            <span class="status-label">Estado:</span>
+            <span class="status-value" id="estado-value">${ITQConfig.sistemaStatus}</span>
+        </div>
     `;
     
     // Insertar después del header
@@ -85,6 +90,7 @@ function updateSystemStatus() {
         'Error 404: Café no encontrado'
     ];
     ITQConfig.sistemaStatus = statuses[Math.floor(Math.random() * statuses.length)];
+    document.getElementById('estado-value').textContent = ITQConfig.sistemaStatus;
 }
 
 // ============================================
@@ -213,9 +219,7 @@ function initAchievements() {
             }
         });
     });
-    
-    // Mostrar notificación de logros
-    setInterval(checkNewAchievements, 10000);
+
 }
 
 function unlockAchievement(key) {
@@ -252,10 +256,6 @@ function showAchievementNotification(achievement) {
             notification.remove();
         }, 500);
     }, 5000);
-}
-
-function checkNewAchievements() {
-    // Podríamos añadir más lógica aquí para verificar logros
 }
 
 // ============================================
@@ -354,58 +354,63 @@ document.addEventListener('DOMContentLoaded', () => {
     initRandomSounds();
     initMicroInteractions();
     initShameWall();
-    
-    // Contador de tiempo en la página
-    setTimeout(() => {
-        unlockAchievement('resistente_pacharan');
-    }, 300000); // 5 minutos
 });
 
 // ============================================
 // Funciones Auxiliares
 // ============================================
 
-// Smooth scroll mejorado
+// Scroll suave (href="#" vuelve arriba en lugar de lanzar un error de selector)
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
         e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
+        if (href === '#') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+        const target = document.getElementById(href.slice(1));
         if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     });
 });
 
-// Mobile menu (ya existente, pero mejorado)
+// Menú móvil
 const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-if (mobileMenuBtn) {
+const mainNav = document.querySelector('header nav');
+if (mobileMenuBtn && mainNav) {
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
     mobileMenuBtn.addEventListener('click', function() {
-        const nav = document.querySelector('header nav');
-        nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
-        
+        const abierto = mainNav.classList.toggle('active');
+        mobileMenuBtn.setAttribute('aria-expanded', String(abierto));
+
         // Efecto de balido al abrir menú móvil
-        if (nav.style.display === 'flex') {
-            const audio = new Audio('balido.mp3');
-            audio.play().catch(e => {});
+        if (abierto) {
+            new Audio('balido.mp3').play().catch(() => {});
         }
+    });
+
+    // Cerrar el menú al elegir una sección
+    mainNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mainNav.classList.remove('active');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
     });
 }
 
-// Balido button (mejorado)
+// Botón de balido de contacto
 const balidoBtn = document.getElementById('balido-btn');
 if (balidoBtn) {
     balidoBtn.addEventListener('click', function() {
-        const audio = new Audio('balido.mp3'); 
-        audio.play().catch(e => {
+        new Audio('balido.mp3').play().catch(() => {
             alert('Error: El audio no se puede reproducir. La cabra está dormida.');
         });
-        
+
         setTimeout(function() {
             alert('Transmisión enviada. La cabra balará su respuesta en un plazo de 4 a 6 años fiscales.');
-        }, 1000); 
+        }, 1000);
     });
 }
 

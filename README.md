@@ -10,29 +10,36 @@ Una parodia del mundo de la tecnología, la consultoría corporativa y las metod
 
 ```
 ITQweb/
-├── index.html              # Página principal (versión 2.0 con blog integrado)
+├── index.html              # Página principal (web del ITQ)
 ├── README.md               # Este archivo
 ├── LICENSE                 # Apache License 2.0
-├── balido.mp3              # Audio de cabra para el botón de contacto
+├── balido.mp3              # Audio de cabra (contacto, menú móvil y balidos aleatorios)
 ├── fundadora.jpg           # Imagen de la Dra. Mari Chantal (CEO y Arquitecta del Caos)
-├── .gitignore              # Archivos ignorados por Git
-├── favicon.ico             # Icono del sitio (opcional)
-├── favicon.svg             # Icono del sitio en formato SVG
-├── blog/                   # Blog satírico
-│   ├── index.html          # Página principal del blog (con secciones de categorías)
-│   ├── agile-vs-pacharan.html # Artículo: Agile vs. P.A.C.H.A.R.A.N.
-│   ├── alerta-codigo-filtrado.html # Artículo: Código de P.A.C.H.A.R.A.N. filtrado
-│   ├── blockchain.html     # Artículo: Blockchain en tu empresa
-│   ├── endrin-os-2.html     # Artículo: Lanzamiento de Endrin-OS 2.0
-│   ├── pacharan-framework.html # Artículo: Framework P.A.C.H.A.R.A.N. + Excel
-│   ├── procrastinacion-productiva.html # Artículo: El arte de la procrastinación
-│   ├── scrum-cabras.html   # Artículo: Scrum en una granja de cabras
-│   └── balido.mp3          # Audio para el blog
-├── styles/                 # Hojas de estilo
-│   ├── main.css            # Estilos de la página principal
+├── favicon.svg             # Icono del sitio
+├── sitemap.xml             # Mapa del sitio para buscadores
+├── robots.txt              # Instrucciones para robots (y advertencias caprinas)
+├── netlify.toml            # Configuración por si se despliega en Netlify
+├── js/
+│   ├── main.js             # Interactividad de la portada: barra de estado, modo resaca,
+│   │                       # logros, muro de la vergüenza, menú móvil y balidos
+│   └── excuses.html        # Generador de Excusas Corporativas
+├── styles/
+│   ├── main.css            # Estilos de la portada y del generador de excusas
 │   └── blog.css            # Estilos del blog
-└── v2/                     # Versión alternativa de la página principal
-    └── index.html          # Versión 2.0 de la página principal
+├── blog/
+│   ├── index.html          # Portada del blog (con secciones de categorías)
+│   ├── agile-vs-pacharan.html
+│   ├── alerta-codigo-filtrado.html
+│   ├── blockchain.html
+│   ├── endrin-os-2.html
+│   ├── itq-404.html        # Instrucción Técnica ITQ-404
+│   ├── pacharan-framework.html
+│   ├── procrastinacion-productiva.html
+│   ├── scrum-cabras.html
+│   └── balido.mp3
+├── images/                 # Imágenes
+└── Portal_v01/ Portal_v02/ Goat_GTP/ Goat_GPT_2/
+                            # Proyectos paralelos (ITQ Hub, Goat-GPT)
 ```
 
 ---
@@ -75,6 +82,13 @@ ITQweb/
 ### 🚨 Noticias Urgentes
 7. **[ALERTA: Se ha filtrado el código de P.A.C.H.A.R.A.N. en GitHub](blog/alerta-codigo-filtrado.html)**
    - No pasa nada, nadie lo entenderá (ni nosotros).
+
+### 📜 Normativa
+8. **[Instrucción Técnica ITQ-404](blog/itq-404.html)**
+   - Normativa para código con interacción mínima del usuario final.
+
+### 🎭 Herramientas
+- **[Generador de Excusas Corporativas](js/excuses.html)**: excusas por categoría, historial y opción de copiar o compartir.
 
 ---
 
@@ -121,7 +135,7 @@ php -S localhost:8000
 ### Añadir nuevos artículos al blog
 1. Crea un nuevo archivo HTML en la carpeta `blog/` (ej: `nuevo-articulo.html`).
 2. Usa la plantilla de los artículos existentes (o inventa la tuya, total, aquí todo vale).
-3. Añade el enlace en `blog/index.html` y en la sección de blog de `index.html`.
+3. Añade el enlace en `blog/index.html`, en la sección de blog de `index.html` y en `sitemap.xml`.
 4. **Importante**: Asegúrate de que el artículo incluya al menos:
    - Un `alert` con un mensaje satírico.
    - Una referencia al pacharán, las cabras o el caos corporativo.
@@ -140,9 +154,9 @@ Modifica las variables CSS en `:root` en los archivos:
 4. Asegúrate de que los enlaces no lleven a ningún lado (opcional, pero recomendado).
 
 ### Añadir botones que no funcionan
-Todos los botones en el ITQ deben tener un `onclick` con un `alert`. Ejemplo:
+Todos los botones en el ITQ deben tener un `onclick` con un `alert`. Usa siempre `<button type="button">` (no `<a>` sin `href`) para que se pueda llegar a ellos con el teclado. Ejemplo:
 ```html
-<button class="btn" onclick="alert('Error 404: La funcionalidad no encontrada. Inténtalo de nuevo nunca.')">Haz clic aquí</button>
+<button type="button" class="btn" onclick="alert('Error 404: La funcionalidad no encontrada. Inténtalo de nuevo nunca.')">Haz clic aquí</button>
 ```
 
 ---

@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Generador de Excusas Corporativas del ITQ - Porque siempre necesitas una excusa">
+    <!-- Open Graph / SEO -->
+    <meta property="og:title" content="Generador de Excusas | ITQ - Instituto Tecnológico de Quentar">
+    <meta property="og:description" content="Generador de Excusas Corporativas del ITQ - Porque siempre necesitas una excusa">
+    <meta property="og:image" content="https://me1lopig.github.io/ITQweb/fundadora.jpg">
+    <meta property="og:url" content="https://me1lopig.github.io/ITQweb/js/excuses.html">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
     <title>Generador de Excusas | ITQ - Instituto Tecnológico de Quentar</title>
     <link rel="stylesheet" href="../styles/main.css">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -101,6 +108,7 @@
             padding: 10px 20px;
             border-radius: 20px;
             color: var(--text-muted);
+            font-family: inherit;
             font-size: 0.9rem;
             cursor: pointer;
             transition: all 0.3s;
@@ -169,6 +177,8 @@
             border-radius: 4px;
             transition: all 0.3s;
             margin: 0 10px;
+            font: inherit;
+            cursor: pointer;
         }
         
         .share-btn:hover {
@@ -195,18 +205,18 @@
 <body>
     <header>
         <a href="../index.html" class="logo">ITQ <span>Quentar</span></a>
-        <nav>
+        <nav id="main-nav">
             <a href="../index.html#perspectiva">Perspectiva</a>
             <a href="../index.html#fundadora">La Fundadora</a>
             <a href="../index.html#carreras">Carreras</a>
             <a href="../index.html#tecnologia">Tecnología</a>
             <a href="../index.html#soluciones">Soluciones</a>
             <a href="../index.html#contacto">Contacto</a>
-            <a href="index.html">Blog</a>
-            <a href="itq-404.html">ITQ-404</a>
+            <a href="../blog/">Blog</a>
+            <a href="../blog/itq-404.html">ITQ-404</a>
             <a href="excuses.html" class="active">Generador de Excusas</a>
         </nav>
-        <button class="mobile-menu-btn" aria-label="Menú">☰</button>
+        <button class="mobile-menu-btn" aria-label="Menú" aria-controls="main-nav" aria-expanded="false">☰</button>
     </header>
 
     <div class="excuse-container">
@@ -223,15 +233,15 @@
                 Haz click en el botón para generar una excusa...
             </div>
             
-            <button class="generate-excuse-btn" onclick="generateAndShowExcuse()">
+            <button type="button" class="generate-excuse-btn" onclick="generateAndShowExcuse()">
                 ¡Necesito una Excusa!
             </button>
             
             <div class="excuse-options">
-                <span class="excuse-option active" data-type="all" onclick="setExcuseType('all')">Todas</span>
-                <span class="excuse-option" data-type="tecnica" onclick="setExcuseType('tecnica')">Técnicas</span>
-                <span class="excuse-option" data-type="reunion" onclick="setExcuseType('reunion')">Reuniones</span>
-                <span class="excuse-option" data-type="personal" onclick="setExcuseType('personal')">Personales</span>
+                <button type="button" class="excuse-option active" data-type="all" onclick="setExcuseType('all')">Todas</button>
+                <button type="button" class="excuse-option" data-type="tecnica" onclick="setExcuseType('tecnica')">Técnicas</button>
+                <button type="button" class="excuse-option" data-type="reunion" onclick="setExcuseType('reunion')">Reuniones</button>
+                <button type="button" class="excuse-option" data-type="personal" onclick="setExcuseType('personal')">Personales</button>
             </div>
         </div>
 
@@ -242,8 +252,8 @@
 
         <div class="share-excuse">
             <p>¿Te gustó tu excusa? ¡Compártela con el mundo!</p>
-            <a href="#" class="share-btn" onclick="shareOnTwitter()">Compartir en Twitter</a>
-            <a href="#" class="share-btn" onclick="copyToClipboard()">Copiar al Portapapeles</a>
+            <button type="button" class="share-btn" onclick="shareOnTwitter()">Compartir en Twitter</button>
+            <button type="button" class="share-btn" onclick="copyToClipboard()">Copiar al Portapapeles</button>
         </div>
     </div>
 
@@ -306,7 +316,11 @@
 
         // Cargar historial del localStorage
         if (localStorage.getItem('itq_excuse_history')) {
-            excuseHistory = JSON.parse(localStorage.getItem('itq_excuse_history'));
+            try {
+                excuseHistory = JSON.parse(localStorage.getItem('itq_excuse_history')) || [];
+            } catch (e) {
+                excuseHistory = [];
+            }
             updateHistory();
         }
 
@@ -327,9 +341,12 @@
             return excuses[Math.floor(Math.random() * excuses.length)];
         }
 
-        function generateAndShowExcuse() {
+        function generateAndShowExcuse(registrar = true) {
             const excuse = generateExcuse();
             document.getElementById('excuse-output').textContent = excuse;
+
+            // La excusa de bienvenida no se guarda ni cuenta para el logro
+            if (!registrar) return;
             
             // Añadir al historial
             excuseHistory.unshift({
@@ -353,7 +370,7 @@
             const count = parseInt(localStorage.getItem('itq_excusas_count') || '0') + 1;
             localStorage.setItem('itq_excusas_count', count);
             
-            if (count >= 3) {
+            if (count === 3) {
                 alert('🏆 ¡Logro Desbloqueado: Experto en Excusas!');
             }
         }
@@ -364,7 +381,11 @@
             
             excuseHistory.forEach((item, index) => {
                 const li = document.createElement('li');
-                li.innerHTML = `<strong>${item.text}</strong><br><small>${item.date}</small>`;
+                const texto = document.createElement('strong');
+                texto.textContent = item.text;
+                const fecha = document.createElement('small');
+                fecha.textContent = item.date;
+                li.append(texto, document.createElement('br'), fecha);
                 historyList.appendChild(li);
             });
         }
@@ -387,14 +408,15 @@
 
         // Inicializar
         document.addEventListener('DOMContentLoaded', () => {
-            // Generar excusa inicial
-            generateAndShowExcuse();
+            // Mostrar una excusa de bienvenida (sin registrarla)
+            generateAndShowExcuse(false);
         });
 
         // Mobile menu
-        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
-            const nav = document.querySelector('header nav');
-            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        menuBtn.addEventListener('click', function() {
+            const abierto = document.getElementById('main-nav').classList.toggle('active');
+            menuBtn.setAttribute('aria-expanded', String(abierto));
         });
     </script>
 </body>
