@@ -38,8 +38,8 @@ ITQweb/
 │   ├── scrum-cabras.html
 │   └── balido.mp3
 ├── images/                 # Imágenes
-└── v0/ v1/ v2/ Portal_v01/ Portal_v02/ Goat_GTP/ Goat_GPT_2/
-                            # Versiones antiguas y proyectos paralelos (ITQ Hub, Goat-GPT)
+└── Portal_v01/ Portal_v02/ Goat_GTP/ Goat_GPT_2/
+                            # Proyectos paralelos (ITQ Hub, Goat-GPT)
 ```
 
 ---

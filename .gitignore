@@ -30,8 +30,6 @@ temp/
 *.tmp
 
 # Old versions (kept for reference but can be ignored)
-v0/
-v1/
 Portal_v01/
 Portal_v02/
 Goat_GTP/
