@@ -29,6 +29,3 @@ tmp/
 temp/
 *.tmp
 
-# Old versions (kept for reference but can be ignored)
-Goat_GTP/
-Goat_GPT_2/

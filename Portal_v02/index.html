@@ -329,8 +329,17 @@
             const maxX = box.right - 10 - (baseLeft + rect.width);
             const minY = Math.max(-60, box.top + 10 - baseTop);
             const maxY = Math.min(60, box.bottom - 10 - (baseTop + rect.height));
-            const x = Math.round(minX + Math.random() * Math.max(0, maxX - minX));
-            const y = Math.round(minY + Math.random() * Math.max(0, maxY - minY));
+            // Busca un hueco que no quede escondido detrás del botón de "Sí"
+            const confirmBtn = btn.parentElement.querySelector('.modal-btn.confirm');
+            const c = confirmBtn ? confirmBtn.getBoundingClientRect() : null;
+            let x = 0, y = 0;
+            for (let intento = 0; intento < 20; intento++) {
+                x = Math.round(minX + Math.random() * Math.max(0, maxX - minX));
+                y = Math.round(minY + Math.random() * Math.max(0, maxY - minY));
+                const l = baseLeft + x, t = baseTop + y;
+                const tapa = c && l < c.right && l + rect.width > c.left && t < c.bottom && t + rect.height > c.top;
+                if (!tapa) break;
+            }
             btn.style.transform = `translate(${x}px, ${y}px)`;
         }
 
