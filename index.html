@@ -19,6 +19,7 @@
     
     <title>ITQ - Instituto Tecnológico de Quentar | Cofradía Tecnológica</title>
     <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
@@ -38,7 +39,7 @@
             <a href="blog/itq-404.html">ITQ-404</a>
             <a href="#contacto">Contacto</a>
         </nav>
-        <button class="mobile-menu-btn" aria-label="Menú" aria-controls="main-nav" aria-expanded="false">☰</button>
+        <button type="button" class="mobile-menu-btn" aria-label="Menú" aria-controls="main-nav" aria-expanded="false">☰</button>
     </header>
 
     <section class="hero">
@@ -47,7 +48,7 @@
         <div class="hero-buttons">
             <a href="#soluciones" class="btn">Explorar el Abismo</a>
             <a href="blog/" class="btn btn-outline">Visitar el Blog</a>
-            <button class="btn no-click-btn" id="no-click-btn">NO HACER CLICK</button>
+            <button type="button" class="btn no-click-btn" id="no-click-btn">NO HACER CLICK</button>
         </div>
     </section>
 
@@ -129,7 +130,7 @@
             </div>
         </div>
         <br><br>
-        <button class="btn" onclick="alert('Error de sintaxis: Tu currículum ha sido masticado por el Lead Developer (La Cabra).')">Enviar Currículum</button>
+        <button type="button" class="btn" onclick="alert('Error de sintaxis: Tu currículum ha sido masticado por el Lead Developer (La Cabra).')">Enviar Currículum</button>
     </section>
 
     <section id="tecnologia" class="section">
@@ -138,19 +139,19 @@
             <div class="col tech-card">
                 <h3 class="tech-card-title">Framework P.A.C.H.A.R.A.N.</h3>
                 <p>Programación Anárquica Con Horarios Aleatorios y Rendimiento Altamente Nulo. Si un código funciona a la primera, no lo has hecho bien, carece de alma.</p>
-                <button class="btn btn-small" onclick="alert('Documentación no encontrada. El desarrollador se ofendió y la borró.')">Ver Documentation</button>
+                <button type="button" class="btn btn-small" onclick="alert('Documentación no encontrada. El desarrollador se ofendió y la borró.')">Ver Documentation</button>
             </div>
 
             <div class="col tech-card">
                 <h3 class="tech-card-title">Endrin-OS</h3>
                 <p>Sistema operativo destilado que a las dos horas de funcionar se pone en modo resaca. Maximiza la ineficiencia mediante latencia inducida.</p>
-                <button class="btn btn-small" onclick="alert('Descarga fallida: Tu disco duro no tiene suficiente nivel de alcohol en placa.')">Descargar ISO</button>
+                <button type="button" class="btn btn-small" onclick="alert('Descarga fallida: Tu disco duro no tiene suficiente nivel de alcohol en placa.')">Descargar ISO</button>
             </div>
 
             <div class="col tech-card">
                 <h3 class="tech-card-title">Cloud Caprino Distribuido</h3>
                 <p>Los servidores están a lomos de cabra en la Sierra de Huétor. Almacenamiento basado en la rumia. Alta latencia garantizada, pero 100% ecológico.</p>
-                <button class="btn btn-small" onclick="alert('Petición de Ping... Ping... Ping... Tiempo de espera agotado. La cabra se ha dormido.')">Hacer Ping al Servidor</button>
+                <button type="button" class="btn btn-small" onclick="alert('Petición de Ping... Ping... Ping... Tiempo de espera agotado. La cabra se ha dormido.')">Hacer Ping al Servidor</button>
             </div>
 
             <div class="col tech-card">
@@ -456,7 +457,7 @@
             Commits recientes de nuestro repositorio. Porque en el ITQ, hasta el control de versiones es caótico.
         </p>
         
-        <div class="shame-wall-card" id="shame-wall">
+        <div class="shame-wall-card" id="shame-wall-list">
             <!-- Se llenará con JavaScript -->
         </div>
     </section>
@@ -468,7 +469,7 @@
         
         <p class="contact-email">institutotecnologicodequentar@gmail.com</p>
         
-        <button class="btn" id="balido-btn">Emitir Balido de Contacto</button>
+        <button type="button" class="btn" id="balido-btn">Emitir Balido de Contacto</button>
     </section>
 
     <footer>

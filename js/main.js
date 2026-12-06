@@ -99,6 +99,7 @@ function updateSystemStatus() {
 function initResacaMode() {
     const resacaBtn = document.createElement('button');
     resacaBtn.id = 'resaca-mode-btn';
+    resacaBtn.type = 'button';
     resacaBtn.className = 'resaca-mode-btn';
     resacaBtn.innerHTML = '<span class="btn-text">Activar Modo Resaca</span><span class="btn-subtext">(No recomendado para HR)</span>';
     resacaBtn.onclick = toggleResacaMode;
@@ -140,55 +141,6 @@ function toggleResacaMode() {
 }
 
 // ============================================
-// Generador de Excusas Corporativas
-// ============================================
-function initExcuseGenerator() {
-    // Crear sección si no existe
-    const excuseSection = document.getElementById('excuse-generator');
-    if (!excuseSection) return;
-    
-    const excuseBtn = excuseSection.querySelector('.generate-excuse-btn');
-    const excuseOutput = excuseSection.querySelector('.excuse-output');
-    
-    if (excuseBtn && excuseOutput) {
-        excuseBtn.onclick = () => {
-            const excuse = generateExcuse();
-            excuseOutput.textContent = excuse;
-            
-            // Contar excusas generadas para logros
-            const excusasCount = parseInt(localStorage.getItem('itq_excusas_count') || '0') + 1;
-            localStorage.setItem('itq_excusas_count', excusasCount);
-            
-            if (excusasCount >= 3) {
-                unlockAchievement('experto_excusas');
-            }
-        };
-    }
-}
-
-const excuses = [
-    "El servidor está pastando. Volveré en 3 horas (o nunca).",
-    "Estoy en una reunión de Scrum con las cabras. No puedo atender ahora.",
-    "El código está en modo resaca. Necesita tiempo para recuperarse.",
-    "La base de datos se ha comido un balido. Estamos reiniciando.",
-    "El cliente no sabe lo que quiere. Estoy esperando que se decida.",
-    "Mi conexión a internet pasa por una cabra. Hay latencia.",
-    "Estoy documentando el código... en servilletas de bar.",
-    "El framework P.A.C.H.A.R.A.N. requiere pacharán para funcionar. Estoy reabasteciendo.",
-    "El becario ha borrado el repositorio. Estamos recuperando datos.",
-    "La Dra. Mari Chantal me ha asignado a un proyecto más importante: beber pacharán.",
-    "El sistema está optimizado para el caos. No es un bug, es una feature.",
-    "Estoy en modo focus: ignorando todos los mensajes.",
-    "El deploy falló porque el servidor está a lomos de una cabra que se durmió.",
-    "Estoy esperando a que el café haga efecto. O a que el pacharán lo haga.",
-    "El error 404 es en realidad el código de éxito en el ITQ."
-];
-
-function generateExcuse() {
-    return excuses[Math.floor(Math.random() * excuses.length)];
-}
-
-// ============================================
 // Sistema de Logros (Achievements)
 // ============================================
 function initAchievements() {
@@ -203,6 +155,11 @@ function initAchievements() {
         unlockAchievement('cabra_novata');
     }
     
+    // Logro del Generador de Excusas (js/excuses.html solo lleva la cuenta en itq_excusas_count)
+    if (parseInt(localStorage.getItem('itq_excusas_count') || '0', 10) >= 3) {
+        unlockAchievement('experto_excusas');
+    }
+
     // Verificar tiempo en la página (5 minutos)
     setTimeout(() => {
         unlockAchievement('resistente_pacharan');
@@ -315,7 +272,7 @@ function initMicroInteractions() {
 // Muro de la Vergüenza (GitHub Commits)
 // ============================================
 function initShameWall() {
-    const shameWall = document.getElementById('shame-wall');
+    const shameWall = document.getElementById('shame-wall-list');
     if (!shameWall) return;
     
     const commits = [
@@ -349,7 +306,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Inicializar todas las funcionalidades
     initSystemStatusBar();
     initResacaMode();
-    initExcuseGenerator();
     initAchievements();
     initRandomSounds();
     initMicroInteractions();
