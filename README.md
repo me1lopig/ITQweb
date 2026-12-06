@@ -1,207 +1,243 @@
-# ITQweb - Instituto Tecnológico de Quentar
+# 🐐 ITQweb · Instituto Tecnológico de Quentar
 
-> **Web satírica inspirada en el canal de YouTube [ITQuentar](https://www.youtube.com/@ITQuentar/videos)**
+> **"El Caos es nuestro Colega™"**
 
-Una parodia del mundo de la tecnología, la consultoría corporativa y las metodologías ágiles, con un toque de humor, mucho pacharán y un enfoque único en el **caos corporativo como modelo de negocio**.
+Web satírica del **Instituto Tecnológico de Quentar (ITQ)**, una consultora tecnológica ficticia que ha convertido el caos corporativo en modelo de negocio. Parodia la consultoría, las metodologías ágiles, la cultura startup y la jerga de empresa, con mucho pacharán y una cabra como Lead Developer.
+
+Está inspirada en el canal de YouTube **[ITQuentar](https://www.youtube.com/@ITQuentar/videos)**.
+
+🌐 **Web publicada:** <https://me1lopig.github.io/ITQweb/>
 
 ---
 
-## 📁 Estructura del Proyecto
+## 📚 Índice
+
+- [Qué hay en la web](#-qué-hay-en-la-web)
+- [La web principal](#-la-web-principal)
+- [El blog](#-el-blog)
+- [Generador de Excusas](#-generador-de-excusas-corporativas)
+- [ITQ Hub](#-itq-hub)
+- [Goat-GPT](#-goat-gpt-enterprise)
+- [Estructura del repositorio](#-estructura-del-repositorio)
+- [Probar en local](#-probar-en-local)
+- [Cómo añadir contenido](#-cómo-añadir-contenido)
+- [Convenciones del código](#-convenciones-del-código)
+- [Despliegue](#-despliegue)
+- [Pendientes conocidos](#-pendientes-conocidos)
+- [Licencia y créditos](#-licencia-y-créditos)
+
+---
+
+## 🗺 Qué hay en la web
+
+| Sección | Ruta | Qué es |
+|---|---|---|
+| **Web principal** | [`/`](https://me1lopig.github.io/ITQweb/) | Web corporativa del ITQ: la fundadora, carreras, tecnología, soluciones, testimonios y casos de éxito (fracasos épicos) |
+| **Blog** | [`/blog/`](https://me1lopig.github.io/ITQweb/blog/) | 8 artículos satíricos sobre metodologías, tecnología y cultura ITQ |
+| **Generador de Excusas** | [`/js/excuses.html`](https://me1lopig.github.io/ITQweb/js/excuses.html) | Excusas corporativas por categoría, con historial |
+| **ITQ Hub** | [`/Portal_v02/`](https://me1lopig.github.io/ITQweb/Portal_v02/) | Intranet de "aplicaciones corporativas" donde el botón de cancelar huye y la terminal no perdona una errata |
+| **Goat-GPT** | [`/Goat_GPT_2/`](https://me1lopig.github.io/ITQweb/Goat_GPT_2/) | Parodia de chat de IA entrenada "con posos de pacharán y desprecio corporativo" |
+
+Todo es **HTML, CSS y JavaScript sin frameworks, sin dependencias y sin paso de compilación**. Basta con abrir los archivos en un servidor estático.
+
+---
+
+## 🏢 La web principal
+
+`index.html` + `styles/main.css` + `js/main.js`
+
+**Secciones:** Perspectiva · La Fundadora (CV de la Dra. Mari Chantal) · Carreras ("Buscamos Becarios Perpetuos") · Tecnología (Framework P.A.C.H.A.R.A.N., Endrin-OS, Cloud Caprino, Goat-GPT) · Soluciones · Testimonios · Casos de Éxito · Blog · Ecosistema (Goat-GPT e ITQ Hub) · Muro de la Vergüenza · Contacto.
+
+**Interactividad (`js/main.js`):**
+
+- **Barra de estado del sistema**: servidores caprinos, latencia, nivel de pacharán, cabras en línea y estado. Cambia cada 5 segundos.
+- **Modo Resaca**: emborrona la web. Se recuerda entre visitas. No disponible en móvil.
+- **Logros**: 🏆 *Cabra Novata*, *Resistente al Pacharán* (5 minutos en la web), *Héroe del Caos* (5 clics en botones), *Experto en Excusas* y *Superviviente de la Resaca*.
+- **Botón "NO HACER CLICK"**, que se mueve de vez en cuando, y efecto *glitch* aleatorio en algunos títulos.
+- **Balidos**: al abrir el menú móvil, en el botón de contacto y, de vez en cuando, por sorpresa.
+- **Muro de la Vergüenza**: commits ficticios del "repositorio" del ITQ.
+- Una docena de alertas humorísticas en botones que, por supuesto, no hacen nada útil (y más en el blog).
+
+---
+
+## 📝 El blog
+
+`blog/` + `styles/blog.css`
+
+| Categoría | Artículo |
+|---|---|
+| 🐐 Metodologías | [Agile vs. P.A.C.H.A.R.A.N.: por qué tu equipo necesita menos reuniones y más pacharán](blog/agile-vs-pacharan.html) |
+| 🐐 Metodologías | [Cómo implementar Scrum en una granja de cabras](blog/scrum-cabras.html) |
+| 💻 Tecnología | [Cómo implementar Blockchain en tu empresa (sin que nadie note la diferencia)](blog/blockchain.html) |
+| 💻 Tecnología | [Lanzamos Endrin-OS 2.0: ahora con 30% más latencia y 100% más resaca](blog/endrin-os-2.html) |
+| 💻 Tecnología | [El Framework P.A.C.H.A.R.A.N. ahora es compatible con Excel](blog/pacharan-framework.html) |
+| 🍷 Cultura ITQ | [El arte de la procrastinación productiva](blog/procrastinacion-productiva.html) |
+| 🚨 Noticias Urgentes | [ALERTA: se ha filtrado el código de P.A.C.H.A.R.A.N. en GitHub](blog/alerta-codigo-filtrado.html) |
+| 📜 Normativa | [Instrucción Técnica ITQ-404: código con interacción mínima del usuario final](blog/itq-404.html) |
+
+---
+
+## 🎭 Generador de Excusas Corporativas
+
+`js/excuses.html` (página independiente que usa `styles/main.css`)
+
+Genera excusas técnicas, de reuniones o personales (o de cualquier tipo), guarda las 10 últimas en un historial y permite copiarlas al portapapeles o compartirlas en Twitter/X. A la tercera excusa se desbloquea el logro *Experto en Excusas*.
+
+---
+
+## 🏭 ITQ Hub
+
+`Portal_v02/index.html` (un solo archivo con su propio CSS y JS)
+
+El "Des-Workspace Enterprise" del ITQ: un portal de aplicaciones corporativas en el que **todas funcionan perfectamente... salvo cuando intentas decir que no**. El botón de cancelar huye del ratón, del dedo y del teclado.
+
+| Aplicación | Parodia de | Qué pasa |
+|---|---|---|
+| 📊 SAP-enco Enterprise | SAP | Te propone donar el superávit al Fondo de Pacharán |
+| 🗂️ Jira-Lag™ | Jira | Guardia de fin de semana porque la CTO muerde un cable |
+| 🔥 HerdMatch Corporate | Tinder | Match con La Cabra (CTO). Esta ventana no se puede cerrar |
+| 📝 Word-Parda Cloud | Word | Sustituye tu informe por "BAAAA" |
+| 📈 Ex-Celos™ Matrix | Excel | Una `=SUMA()` que se descuenta de las nóminas |
+| 📉 Power-Pointless Pro | PowerPoint | Inserta una foto de la CTO masticando cables |
+| 📟 Endrin-OS Terminal | Terminal Linux | Ver abajo |
+
+**Terminal de Endrin-OS.** Escribe `help` para ver los comandos: `ls`, `resaca-check`, `becario-status`, `agile-ban`, `pacharan-order`, `parda-get install`, `kill` y `clear`. Hay algún comando oculto más. Tiene historial con ↑ y ↓. ⚠️ **Cualquier comando desconocido provoca un KERNEL PANIC** que purga el portal entero. Se recupera recargando la página.
+
+---
+
+## 🤖 Goat-GPT Enterprise
+
+`Goat_GPT_2/index.html` (un solo archivo con su propio CSS y JS)
+
+Una imitación de la interfaz de ChatGPT en la que la IA del ITQ responde con unas 80 frases de *gaslighting* corporativo, revisiones de código despiadadas y amenazas de Mari Chantal, con efecto de escritura letra a letra. Los botones de nuevo chat, historial y ajustes también tienen sorpresa.
+
+> La web principal enlaza a la copia desplegada en <https://goatgpt.netlify.app/>.
+
+---
+
+## 📁 Estructura del repositorio
 
 ```
 ITQweb/
-├── index.html              # Página principal (web del ITQ)
-├── README.md               # Este archivo
-├── LICENSE                 # Apache License 2.0
-├── balido.mp3              # Audio de cabra (contacto, menú móvil y balidos aleatorios)
-├── fundadora.jpg           # Imagen de la Dra. Mari Chantal (CEO y Arquitecta del Caos)
-├── favicon.svg             # Icono del sitio
-├── sitemap.xml             # Mapa del sitio para buscadores
-├── robots.txt              # Instrucciones para robots (y advertencias caprinas)
-├── netlify.toml            # Configuración por si se despliega en Netlify
+├── index.html                 # Web principal
 ├── js/
-│   ├── main.js             # Interactividad de la portada: barra de estado, modo resaca,
-│   │                       # logros, muro de la vergüenza, menú móvil y balidos
-│   └── excuses.html        # Generador de Excusas Corporativas
+│   ├── main.js                # Interactividad de la web principal
+│   └── excuses.html           # Generador de Excusas Corporativas
 ├── styles/
-│   ├── main.css            # Estilos de la portada y del generador de excusas
-│   └── blog.css            # Estilos del blog
+│   ├── main.css               # Estilos de la web principal y del generador
+│   └── blog.css               # Estilos del blog
 ├── blog/
-│   ├── index.html          # Portada del blog (con secciones de categorías)
-│   ├── agile-vs-pacharan.html
-│   ├── alerta-codigo-filtrado.html
-│   ├── blockchain.html
-│   ├── endrin-os-2.html
-│   ├── itq-404.html        # Instrucción Técnica ITQ-404
-│   ├── pacharan-framework.html
-│   ├── procrastinacion-productiva.html
-│   ├── scrum-cabras.html
+│   ├── index.html             # Portada del blog
+│   ├── *.html                 # 8 artículos
 │   └── balido.mp3
-├── images/                 # Imágenes
-├── Portal_v02/
-│   └── index.html          # ITQ Hub: portal de aplicaciones corporativas
-│                           # (SAP-enco, Jira-Lag, HerdMatch… y terminal Endrin-OS)
-└── Goat_GPT_2/            # Goat-GPT (parodia de chat de IA)
+├── Portal_v02/index.html      # ITQ Hub
+├── Goat_GPT_2/index.html      # Goat-GPT
+├── fundadora.jpg              # Foto de la Dra. Mari Chantal (también imagen para redes)
+├── balido.mp3                 # El balido oficial
+├── favicon.svg / favicon.ico
+├── images/                    # Imágenes (ver "Pendientes")
+├── sitemap.xml                # Mapa del sitio para buscadores
+├── robots.txt
+├── googlea5da5b5b1423e411.html  # Verificación de Google Search Console
+├── netlify.toml               # Configuración por si se despliega en Netlify
+├── LICENSE                    # Apache License 2.0
+└── README.md
 ```
 
----
-
-## 🌟 Características
-
-- **Diseño Dark Mode**: Estilo oscuro con toques de **rojo pacharán** (#8b0029), inspirado en el endrino y el caos corporativo.
-- **Responsive**: Adaptado a móviles, tablets y escritorio. Porque el caos debe ser accesible desde cualquier dispositivo.
-- **Blog Integrado**: Sección de blog con artículos satíricos sobre tecnología, metodologías inútiles y el **Pacharán como combustible creativo**.
-  - **Categorías organizadas**: Metodologías, Tecnología, Cultura ITQ y Noticias Urgentes.
-- **Interactividad**: Botones con efectos hover, audio de cabra, alertas humorísticas y **funcionalidades que no funcionan (a propósito)**.
-- **Navegación fluida**: Scroll suave, menú sticky y enlaces que a veces llevan a algún lado.
-- **Personajes icónicos**: La **Dra. Mari Chantal**, CEO y Arquitecta del Caos, preside el liderazgo ágil (o no tan ágil).
+Las versiones antiguas (`v0`–`v2`, `Portal_v01`, `Goat_GTP`) se eliminaron en diciembre de 2026 y siguen disponibles en el historial de Git.
 
 ---
 
-## 📝 Artículos del Blog
+## 💻 Probar en local
 
-### 🐐 Metodologías
-1. **[Agile vs. P.A.C.H.A.R.A.N.: Por qué tu equipo necesita menos reuniones y más pacharán](blog/agile-vs-pacharan.html)**
-   - Comparativa entre metodologías ágiles y el **Framework P.A.C.H.A.R.A.N.** (Programación Anárquica Con Horarios Aleatorios y Rendimiento Altamente Nulo).
+No hace falta instalar nada. Desde la carpeta del repositorio:
 
-2. **[Cómo implementar Scrum en una granja de cabras](blog/scrum-cabras.html)**
-   - Lecciones aprendidas (y balidos escuchados) al aplicar Scrum en un entorno caprino.
-
-### 💻 Tecnología
-3. **[Cómo implementar Blockchain en tu empresa (sin que nadie note la diferencia)](blog/blockchain.html)**
-   - Guía para usar la palabra "Blockchain" sin implementar nada. Spoiler: No necesitas Blockchain, necesitas una excusa.
-
-4. **[Lanzamos Endrin-OS 2.0: Ahora con 30% más latencia y 100% más resaca](blog/endrin-os-2.html)**
-   - El sistema operativo que se reinicia automáticamente cuando detecta que el usuario está sobrio.
-
-5. **[El Framework P.A.C.H.A.R.A.N. ahora es compatible con Excel](blog/pacharan-framework.html)**
-   - Programación anárquica en hojas de cálculo. Porque hasta el caos necesita una hoja de Excel.
-
-### 🍷 Cultura ITQ
-6. **[El arte de la procrastinación productiva](blog/procrastinacion-productiva.html)**
-   - Cómo hacer que tu jefe crea que estás trabajando (mientras navegas por Reddit).
-
-### 🚨 Noticias Urgentes
-7. **[ALERTA: Se ha filtrado el código de P.A.C.H.A.R.A.N. en GitHub](blog/alerta-codigo-filtrado.html)**
-   - No pasa nada, nadie lo entenderá (ni nosotros).
-
-### 📜 Normativa
-8. **[Instrucción Técnica ITQ-404](blog/itq-404.html)**
-   - Normativa para código con interacción mínima del usuario final.
-
-### 🎭 Herramientas
-- **[Generador de Excusas Corporativas](js/excuses.html)**: excusas por categoría, historial y opción de copiar o compartir.
-- **[ITQ Hub](Portal_v02/)**: portal de aplicaciones corporativas donde el botón de "Cancelar" huye y la terminal de Endrin-OS no perdona una errata (prueba `help`).
-
----
-
-## 🛠 Tecnologías Usadas
-
-- **Frontend**: HTML5, CSS3, JavaScript vanilla (porque los frameworks son para débiles).
-- **Diseño**: CSS Grid, Flexbox, animaciones CSS y **estilos que nadie entiende pero funcionan**.
-- **Audio**: Reproducción de audio con la API de HTML5 (para el balido de la cabra).
-- **Sin dependencias**: Todo el código es autónomo, sin frameworks ni librerías externas. Porque en el ITQ, **reinventar la rueda es un deporte nacional**.
-
----
-
-## 📤 Cómo Desplegar
-
-### Opción 1: GitHub Pages (recomendado para el caos controlado)
-1. Sube el repositorio a GitHub.
-2. Ve a **Settings > Pages**.
-3. Selecciona la rama `main` y la carpeta `/ (root)`.
-4. Tu sitio estará disponible en `https://[tu-usuario].github.io/ITQweb/`.
-   - *Nota: Si el sitio no carga, es porque el servidor está pastando. Inténtalo más tarde.*
-
-### Opción 2: Netlify/Vercel (para los que prefieren el caos automatizado)
-1. Conecta tu repositorio de GitHub a Netlify o Vercel.
-2. Configura el deploy automático.
-3. ¡Listo! Tu sitio se desplegará automáticamente (o no, dependiendo del humor de la cabra).
-
-### Opción 3: Servidor Local (para pruebas en el abismo)
 ```bash
-# Usando Python (recomendado para desarrolladores que no saben lo que hacen)
-python -m http.server 8000
-
-# Usando Node.js (para los que prefieren npm)
-npx serve
-
-# Usando PHP (porque sí)
-php -S localhost:8000
+python -m http.server 8000      # o: npx serve   ·   o: php -S localhost:8000
 ```
-*Advertencia: Si el servidor local no funciona, es porque el código está escrito bajo los efectos del pacharán.*
 
----
+y abre <http://localhost:8000>.
 
-## 🎨 Personalización (o cómo liarla más)
+> Mejor usar un servidor que abrir `index.html` con doble clic: así funcionan bien las rutas relativas, el audio y el almacenamiento local.
 
-### Añadir nuevos artículos al blog
-1. Crea un nuevo archivo HTML en la carpeta `blog/` (ej: `nuevo-articulo.html`).
-2. Usa la plantilla de los artículos existentes (o inventa la tuya, total, aquí todo vale).
-3. Añade el enlace en `blog/index.html`, en la sección de blog de `index.html` y en `sitemap.xml`.
-4. **Importante**: Asegúrate de que el artículo incluya al menos:
-   - Un `alert` con un mensaje satírico.
-   - Una referencia al pacharán, las cabras o el caos corporativo.
+**Reiniciar logros y preferencias.** La web guarda su estado en el `localStorage` del navegador, en estas claves: `itq_achievements`, `itq_button_clicks`, `itq_resaca_mode`, `itq_excusas_count` e `itq_excuse_history`. Para empezar de cero, ejecuta en la consola del navegador:
 
-### Cambiar colores (si te atreves)
-Modifica las variables CSS en `:root` en los archivos:
-- `styles/main.css` (para la página principal).
-- `styles/blog.css` (para el blog).
-
-*Recomendación: Usa el código de color `#8b0029` (rojo pacharán) para mantener la esencia ITQ.*
-
-### Añadir más secciones (porque el caos nunca es suficiente)
-1. Duplica la estructura de las secciones existentes en `index.html`.
-2. Añade un título con emojis (obligatorio).
-3. Incluye al menos una frase que no tenga sentido pero suene profesional.
-4. Asegúrate de que los enlaces no lleven a ningún lado (opcional, pero recomendado).
-
-### Añadir botones que no funcionan
-Todos los botones en el ITQ deben tener un `onclick` con un `alert`. Usa siempre `<button type="button">` (no `<a>` sin `href`) para que se pueda llegar a ellos con el teclado. Ejemplo:
-```html
-<button type="button" class="btn" onclick="alert('Error 404: La funcionalidad no encontrada. Inténtalo de nuevo nunca.')">Haz clic aquí</button>
+```js
+Object.keys(localStorage).filter(k => k.startsWith('itq_')).forEach(k => localStorage.removeItem(k));
 ```
 
 ---
 
-## 🐐 Contribuir (si te atreves)
+## ✍️ Cómo añadir contenido
 
-Las contribuciones son bienvenidas, pero **no nos hacemos responsables de los daños mentales** que pueda causar trabajar en este proyecto. Para contribuir:
+### Un artículo nuevo en el blog
+1. Copia un artículo existente de `blog/` como plantilla (ej. `blog/nuevo-articulo.html`).
+2. Cambia `<title>`, la `description` y las etiquetas `og:` del `<head>`, la categoría, la fecha y el contenido.
+3. Enlázalo en **tres sitios**:
+   - `blog/index.html` (en su categoría)
+   - la sección Blog de `index.html` (si debe salir en portada)
+   - `sitemap.xml`
+4. Si usas imágenes, guárdalas en `images/` y comprueba que existen. Una ruta rota deja un hueco en el artículo.
+5. Requisito editorial del ITQ: al menos un botón con su `alert` satírico y una referencia al pacharán, las cabras o el caos corporativo.
 
-1. Haz un fork del repositorio (si GitHub no está pastando).
-2. Crea una rama con tu feature (`git checkout -b feature/caos-nuevo`).
-3. Commitea tus cambios con un mensaje que no tenga sentido (`git commit -m 'Fix: Arreglé lo que no estaba roto'`).
-4. Haz push a la rama (`git push origin feature/caos-nuevo`).
-5. Abre un Pull Request y reza para que la Dra. Mari Chantal no lo rechace.
+### Una aplicación nueva en el ITQ Hub
+1. Añade una tarjeta `.app-card` en `Portal_v02/index.html` con su botón `openModal('clave')`.
+2. Añade la entrada `clave` en el objeto `appConfigs` (título, descripción y botones).
+3. Añade el mensaje de confirmación en `triggerAction()`.
 
-*Nota: Las contribuciones pueden ser ignoradas, borradas o convertidas en memes sin previo aviso.*
+### Un comando nuevo en la terminal de Endrin-OS
+Añade un bloque `if (lowerCmd === 'mi-comando') { … return; }` en `executeCommand()`, antes del *fallback* del KERNEL PANIC, y documéntalo en la ayuda de `help`.
+
+### Una respuesta nueva para Goat-GPT
+Añade una cadena al array `goatResponses` de `Goat_GPT_2/index.html`.
 
 ---
 
-## 📜 Licencia (o la falta de ella)
+## 🧭 Convenciones del código
 
-Este proyecto está bajo la **Apache License 2.0**, lo que significa que puedes hacer lo que quieras con él, siempre y cuando no nos culpes cuando algo salga mal. Ver el archivo [LICENSE](LICENSE) para más detalles (o no, total, nadie lo lee).
-
-*Disclaimer: El ITQ no se hace responsable de:
-- La pérdida de productividad.
-- La adicción al pacharán.
-- El síndrome del impostor.
-- Las cabras que hackean tus sistemas.*
+- **Sin frameworks ni dependencias.** Si algo necesita una librería, probablemente no lo necesita.
+- **Botones de broma con `<button type="button">`**, nunca `<a>` sin `href`, para que funcionen con el teclado:
+  ```html
+  <button type="button" class="btn" onclick="alert('Error 404: Funcionalidad no encontrada. Inténtalo de nuevo nunca.')">Haz clic aquí</button>
+  ```
+- **Nada de estilos en línea** en la web principal: usa clases en `styles/main.css`. Allí hay utilidades listas (`.section-intro`, `.btn-small`, `.tech-card`…).
+- **Colores en variables CSS** dentro de `:root`. El color de la casa es el **rojo pacharán `#8b0029`** (`--pacharan-red`).
+- **Rutas relativas** (`../styles/…`, `blog/…`) para que todo funcione igual en GitHub Pages, en Netlify y en local.
+- Cada evento se registra **una sola vez**. La lógica de la web principal vive en `js/main.js`; no la dupliques en `<script>` dentro del HTML.
+- Todo el texto, en español y con el tono del ITQ.
 
 ---
 
-## 🎭 Créditos (o a quién culpar)
+## 🚀 Despliegue
 
-- **Inspiración**: Canal de YouTube [ITQuentar](https://www.youtube.com/@ITQuentar/videos). Sin ellos, este caos no sería posible.
-- **Diseño**: Estilo oscuro con toques de humor corporativo, **rojo pacharán** y un 30% de latencia visual.
-- **Contenido**: Parodia de las metodologías ágiles, la consultoría tecnológica, la cultura startup y **todo lo que está mal en el mundo del desarrollo de software**.
-- **Personajes**: 
+**GitHub Pages (el actual).** Se publica desde la rama `main`, carpeta raíz, en <https://me1lopig.github.io/ITQweb/>. Cada fusión en `main` se publica sola en uno o dos minutos.
+
+**Netlify (opcional).** El repositorio incluye `netlify.toml`, con cabeceras de seguridad y de caché. Ojo: marca CSS y JS como `immutable` durante un año. Si se despliega allí, conviene versionar los nombres de archivo (ej. `main.css?v=2`) para que los cambios lleguen a los visitantes.
+
+---
+
+## 🧹 Pendientes conocidos
+
+- **`fundadora.jpg` pesa 2,4 MB** y hay una copia idéntica sin usar en `images/`. Comprimirla (por ejemplo, a WebP de unos 800 px) aceleraría mucho la portada.
+- **`favicon.ico` está vacío** (0 bytes). Los navegadores usan `favicon.svg`.
+- Las carpetas `Portal_v02/` y `Goat_GPT_2/` mantienen su nombre para no romper las URL publicadas. Si se renombran (ej. `hub/`, `goat-gpt/`), hay que actualizar los enlaces de `index.html`, `sitemap.xml` y este README.
+
+---
+
+## 📜 Licencia y créditos
+
+Publicado bajo la **[Apache License 2.0](LICENSE)**: puedes usarlo, modificarlo y redistribuirlo, siempre que no culpes a la cabra cuando algo salga mal.
+
+- **Inspiración:** el canal de YouTube [ITQuentar](https://www.youtube.com/@ITQuentar/videos).
+- **Reparto:**
   - **Dra. Mari Chantal**: CEO, Chief Visionary Dictator y Arquitecta del Caos.
-  - **La Cabra**: Lead Developer y responsable de la latencia en los servidores.
-  - **El Endrino**: Fuel oficial del ITQ.
+  - **La Cabra**: Lead Developer, CTO y responsable de la latencia en los servidores.
+  - **El Endrino**: combustible oficial del ITQ.
 
-*Especial agradecimiento a todas las empresas que han inspirado este proyecto sin saberlo (y sin quererlo).*
+*El ITQ no se hace responsable de la pérdida de productividad, la adicción al pacharán, el síndrome del impostor ni de las cabras que hackeen tus sistemas.*
+
+Toda semejanza con empresas reales es pura coincidencia (o no).
 
 ---
 
-> **"El Caos es nuestro Colega™"** — ITQ, 2026
+> **"Si el código compila a la primera, algo has hecho mal."** — Dicho popular del ITQ, según Goat-GPT
