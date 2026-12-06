@@ -3,7 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Goat-GPT Enterprise: la Inteligencia Artificial del Instituto Tecnológico de Quentar, entrenada con posos de pacharán y desprecio corporativo.">
+    <meta property="og:title" content="Goat-GPT Enterprise | ITQ">
+    <meta property="og:description" content="La IA del ITQ. Te escucha atentamente para ignorarte mejor.">
+    <meta property="og:image" content="https://me1lopig.github.io/ITQweb/fundadora.jpg">
+    <meta property="og:url" content="https://me1lopig.github.io/ITQweb/Goat_GPT_2/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
     <title>Goat-GPT Enterprise | ITQ</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <style>
         /* ESTÉTICA SILICON VALLEY (ENGAÑOSA) */
         :root {
@@ -16,23 +24,27 @@
             --ai-msg: #f7f7f8;
             --border-color: #e5e5e5;
             --itq-red: #8b0029;
+            --green: #10a37f;
         }
+
+        * { box-sizing: border-box; }
 
         body, html {
             margin: 0; padding: 0; height: 100%;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--chat-bg);
             color: var(--text-main);
-            display: flex;
         }
+        body { display: flex; height: 100vh; height: 100dvh; overflow: hidden; }
+
+        button { font-family: inherit; }
 
         /* SIDEBAR (Menú lateral y branding) */
         .sidebar {
-            width: 260px;
+            width: 260px; flex-shrink: 0;
             background-color: var(--sidebar-bg);
             color: var(--text-light);
-            display: flex;
-            flex-direction: column;
+            display: flex; flex-direction: column;
             padding: 10px;
         }
 
@@ -43,21 +55,13 @@
         }
 
         .itq-title {
-            font-size: 22px;
-            font-weight: bold;
-            color: white;
-            letter-spacing: 2px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            font-size: 22px; font-weight: bold; color: white;
+            letter-spacing: 2px; display: flex; align-items: center; gap: 10px;
         }
 
         .itq-subtitle {
-            font-size: 10px;
-            color: #888;
-            margin-top: 5px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            font-size: 10px; color: #888; margin-top: 5px;
+            text-transform: uppercase; letter-spacing: 1px;
         }
 
         .new-chat-btn {
@@ -68,55 +72,86 @@
         }
         .new-chat-btn:hover { background-color: rgba(255,255,255,0.1); }
 
+        .history-label { font-size: 11px; color: #777; padding: 0 10px 6px; text-transform: uppercase; letter-spacing: 1px; }
+        .history-list { overflow-y: auto; flex: 1; min-height: 0; }
+
         .history-item {
+            display: block; width: 100%; text-align: left;
+            background: none; border: none;
             padding: 10px; font-size: 13px; color: #ccc;
             border-radius: 6px; cursor: pointer; white-space: nowrap;
             overflow: hidden; text-overflow: ellipsis;
         }
-        .history-item:hover { background-color: #2a2b32; }
+        .history-item:hover, .history-item:focus-visible { background-color: #2a2b32; outline: none; }
+        .history-item.new { animation: highlight 2s ease-out; }
+        @keyframes highlight { 0% { background-color: var(--itq-red); color: #fff; } 100% { background-color: transparent; } }
 
         .sidebar-footer {
-            margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 10px; font-size: 13px; color: #888;
-            cursor: pointer;
+            margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 10px; display: flex; flex-direction: column; gap: 2px;
         }
-        .sidebar-footer:hover { background-color: #2a2b32; border-radius: 6px;}
+        .sidebar-link {
+            display: block; width: 100%; text-align: left; background: none; border: none;
+            padding: 10px; font-size: 13px; color: #aaa; text-decoration: none;
+            border-radius: 6px; cursor: pointer; line-height: 1.5;
+        }
+        .sidebar-link:hover, .sidebar-link:focus-visible { background-color: #2a2b32; color: #fff; outline: none; }
+        .sidebar-link small { color: #777; }
+
+        .sidebar-overlay { display: none; }
 
         /* MAIN CHAT AREA */
         .main-content {
-            flex: 1; display: flex; flex-direction: column; position: relative;
+            flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative;
         }
 
-        /* BARRA SUPERIOR (Falsa selección de modelo) */
+        /* BARRA SUPERIOR: selector de modelo */
         .top-bar {
-            height: 60px;
+            height: 60px; flex-shrink: 0;
             border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            padding: 0 20px;
-            justify-content: center;
-            font-weight: 600;
-            color: var(--text-main);
-            background-color: var(--chat-bg);
-            font-size: 18px;
-            z-index: 10;
+            display: flex; align-items: center; justify-content: center;
+            padding: 0 20px; position: relative;
+            background-color: var(--chat-bg); z-index: 10;
         }
+
+        .menu-btn {
+            display: none; position: absolute; left: 12px;
+            background: none; border: none; font-size: 22px; cursor: pointer;
+            color: var(--text-main); padding: 6px 10px; border-radius: 6px;
+        }
+        .menu-btn:hover { background: var(--bg-color); }
+
+        .model-picker { position: relative; display: flex; align-items: center; }
+        .model-btn {
+            background: none; border: none; font-size: 18px; font-weight: 600;
+            color: var(--text-main); cursor: pointer; padding: 6px 10px; border-radius: 8px;
+        }
+        .model-btn:hover, .model-btn[aria-expanded="true"] { background: var(--bg-color); }
+        .model-btn .chevron { font-size: 12px; color: #888; margin-left: 4px; }
 
         .itq-badge {
-            background-color: var(--itq-red);
-            color: white;
-            padding: 3px 8px;
-            border-radius: 4px;
-            font-size: 10px;
-            margin-left: 10px;
-            letter-spacing: 1px;
-            font-weight: bold;
-            vertical-align: middle;
+            background-color: var(--itq-red); color: white;
+            padding: 3px 8px; border-radius: 4px; font-size: 10px;
+            margin-left: 6px; letter-spacing: 1px; font-weight: bold;
         }
 
-        .chat-container {
-            flex: 1; overflow-y: auto; scroll-behavior: smooth;
+        .model-menu {
+            position: absolute; top: 46px; left: 50%; transform: translateX(-50%);
+            width: 300px; max-width: calc(100vw - 24px);
+            background: #fff; border: 1px solid var(--border-color); border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12); padding: 6px; margin: 0; list-style: none;
         }
+        .model-menu[hidden] { display: none; }
+        .model-option {
+            width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+            padding: 10px 12px; border-radius: 8px; display: flex; flex-direction: column; gap: 2px;
+        }
+        .model-option:hover, .model-option:focus-visible { background: var(--bg-color); outline: none; }
+        .model-option strong { font-size: 14px; color: var(--text-main); }
+        .model-option span { font-size: 12px; color: #888; }
+        .model-option[aria-selected="true"] strong::after { content: '  ✓'; color: var(--green); }
+
+        .chat-container { flex: 1; overflow-y: auto; scroll-behavior: smooth; }
 
         .message-row {
             padding: 24px 20%; display: flex; gap: 20px; border-bottom: 1px solid var(--border-color);
@@ -128,20 +163,47 @@
         .avatar {
             width: 30px; height: 30px; border-radius: 2px;
             display: flex; align-items: center; justify-content: center;
-            font-weight: bold; font-size: 14px; color: white;
-            flex-shrink: 0;
+            font-weight: bold; font-size: 14px; color: white; flex-shrink: 0;
         }
         .avatar.user { background-color: #5436da; }
-        .avatar.ai { background-color: #10a37f; }
+        .avatar.ai { background-color: var(--green); }
         .avatar.system { background-color: red; }
 
-        .message-content {
-            flex: 1; font-size: 16px; line-height: 1.6;
+        .message-content { flex: 1; min-width: 0; font-size: 16px; line-height: 1.6; }
+        .msg-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+        .message-content pre {
+            background: #1e1e1e; color: #d4d4d4; border-radius: 8px; padding: 14px 16px;
+            margin: 12px 0 0; overflow-x: auto; font-size: 13.5px; line-height: 1.5;
         }
+        .message-content pre code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; white-space: pre; }
+
+        /* Botones bajo cada respuesta */
+        .msg-actions { display: flex; gap: 2px; margin-top: 10px; }
+        .msg-action {
+            background: none; border: none; cursor: pointer; border-radius: 6px;
+            padding: 4px 8px; font-size: 15px; color: #8e8ea0; line-height: 1;
+        }
+        .msg-action:hover, .msg-action:focus-visible { background: #ececf1; color: var(--text-main); outline: none; }
+        .msg-action[aria-pressed="true"] { background: #ececf1; }
+        .msg-action:disabled { opacity: 0.4; cursor: default; }
+
+        /* Banner de límite de mensajes */
+        .limit-banner {
+            margin: 0 20%; padding: 16px 18px; border: 1px solid #f0c36d; background: #fff8e6;
+            border-radius: 12px; font-size: 14px; line-height: 1.5; color: #5c4400;
+        }
+        .limit-banner[hidden] { display: none; }
+        .limit-banner .limit-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+        .limit-banner button {
+            border-radius: 8px; padding: 8px 14px; font-size: 14px; font-weight: 600; cursor: pointer;
+        }
+        .btn-plus { background: var(--itq-red); color: #fff; border: none; }
+        .btn-free { background: #fff; color: var(--text-main); border: 1px solid var(--border-color); }
 
         /* INPUT AREA */
         .input-section {
-            padding: 24px 20% 12px 20%;
+            padding: 16px 20% 12px 20%; flex-shrink: 0;
             background-image: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,1) 40%);
         }
 
@@ -152,80 +214,139 @@
         }
 
         input[type="text"] {
-            flex: 1; border: none; outline: none; font-size: 16px; padding-left: 10px;
+            flex: 1; min-width: 0; border: none; outline: none; font-size: 16px; padding-left: 10px;
+            background: transparent; font-family: inherit;
         }
+        input[type="text"]:disabled { color: #aaa; }
 
         .send-btn {
             background-color: transparent; border: none; color: #c5c5d2;
-            cursor: pointer; padding: 5px; border-radius: 4px; transition: 0.2s;
+            cursor: pointer; padding: 5px; border-radius: 4px; transition: 0.2s; font-size: 16px;
         }
-        .send-btn.active { color: #10a37f; }
+        .send-btn.active { color: var(--green); }
+        .send-btn:disabled { cursor: default; }
 
-        .disclaimer {
-            text-align: center; font-size: 11px; color: #888; padding-top: 10px;
-        }
+        .disclaimer { text-align: center; font-size: 11px; color: #888; padding-top: 10px; }
 
         /* ANIMACIÓN DE ESCRIBIENDO */
-        .typing-indicator {
-            display: flex; gap: 4px; align-items: center; height: 24px;
-        }
+        .typing-indicator { display: flex; gap: 4px; align-items: center; height: 24px; }
         .dot {
             width: 6px; height: 6px; background-color: #888; border-radius: 50%;
             animation: pulse 1.5s infinite ease-in-out;
         }
         .dot:nth-child(2) { animation-delay: 0.2s; }
         .dot:nth-child(3) { animation-delay: 0.4s; }
-
         @keyframes pulse {
             0%, 100% { transform: scale(0.8); opacity: 0.5; }
             50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* Aviso flotante */
+        .toast {
+            position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%) translateY(20px);
+            background: #202123; color: #fff; padding: 10px 16px; border-radius: 8px;
+            font-size: 14px; max-width: min(90vw, 460px); text-align: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; z-index: 300;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        @media (max-width: 1100px) {
+            .message-row { padding: 24px 8%; }
+            .input-section { padding: 16px 8% 12px; }
+            .limit-banner { margin: 0 8%; }
+        }
+
+        /* MÓVIL: la barra lateral se pliega tras el botón ☰ */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed; top: 0; bottom: 0; left: 0; z-index: 200;
+                width: min(280px, 82vw);
+                transform: translateX(-100%); transition: transform 0.25s ease-out;
+            }
+            .sidebar.open { transform: translateX(0); box-shadow: 0 0 40px rgba(0,0,0,0.4); }
+            .sidebar-overlay {
+                display: block; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+                z-index: 150; opacity: 0; pointer-events: none; transition: opacity 0.25s;
+            }
+            .sidebar-overlay.open { opacity: 1; pointer-events: auto; }
+            .menu-btn { display: block; }
+            .model-btn { font-size: 16px; }
+            .itq-badge { display: none; }
+            .message-row { padding: 18px 14px; gap: 12px; }
+            .message-content { font-size: 15px; }
+            .input-section { padding: 10px 12px 8px; }
+            .limit-banner { margin: 0 12px; }
+            .disclaimer { font-size: 10px; }
+            .toast { bottom: 100px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="sidebar">
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Menú lateral">
         <div class="sidebar-header">
             <div class="itq-title">🐐 ITQ</div>
             <div class="itq-subtitle">Instituto Tecnológico de Quentar</div>
         </div>
 
-        <button class="new-chat-btn" onclick="triggerNewChat()">
+        <button type="button" class="new-chat-btn" onclick="triggerNewChat()">
             <span>+</span> New chat
         </button>
-        <div class="history-item" onclick="triggerHistory(this)">Optimizando base de datos</div>
-        <div class="history-item" onclick="triggerHistory(this)">Estrategia Q3 Marketing</div>
-        <div class="history-item" onclick="triggerHistory(this)">Debug Python script</div>
-        <div class="history-item" onclick="triggerHistory(this)">Cómo llorar sin hacer ruido</div>
-        <div class="history-item" onclick="triggerHistory(this)">Recetas con endrinas</div>
 
-        <div class="sidebar-footer" onclick="triggerSettings()">
-            <div style="padding: 10px;">
-                <div>⚙️ Settings</div>
-                <div style="margin-top: 5px;">ITQ Enterprise Account</div>
-            </div>
+        <div class="history-label">Historial</div>
+        <div class="history-list" id="history-list">
+            <button type="button" class="history-item" onclick="triggerHistory(this)">Optimizando base de datos</button>
+            <button type="button" class="history-item" onclick="triggerHistory(this)">Estrategia Q3 Marketing</button>
+            <button type="button" class="history-item" onclick="triggerHistory(this)">Debug Python script</button>
+            <button type="button" class="history-item" onclick="triggerHistory(this)">Cómo llorar sin hacer ruido</button>
+            <button type="button" class="history-item" onclick="triggerHistory(this)">Recetas con endrinas</button>
         </div>
-    </div>
+
+        <div class="sidebar-footer">
+            <button type="button" class="sidebar-link" onclick="triggerSettings()">
+                ⚙️ Settings<br><small>ITQ Enterprise Account</small>
+            </button>
+            <a class="sidebar-link" href="../index.html">← Volver a la web del ITQ</a>
+        </div>
+    </aside>
 
     <div class="main-content">
 
-        <div class="top-bar">
-            Goat-GPT 4.0 <span class="itq-badge">POWERED BY ITQ</span>
-        </div>
+        <header class="top-bar">
+            <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">☰</button>
+            <div class="model-picker">
+                <button type="button" class="model-btn" id="model-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="model-menu">
+                    Goat-GPT <span id="model-name">4.0</span><span class="chevron">▾</span>
+                </button>
+                <span class="itq-badge">POWERED BY ITQ</span>
+                <ul class="model-menu" id="model-menu" role="listbox" aria-label="Modelo" hidden></ul>
+            </div>
+        </header>
 
-        <div class="chat-container" id="chat-window">
+        <div class="chat-container" id="chat-window" aria-live="polite">
             <div class="message-row ai">
                 <div class="avatar ai">🐐</div>
                 <div class="message-content">
-                    Hola. Soy Goat-GPT, la IA oficial desarrollada bajo el framework P.A.C.H.A.R.A.N. del Instituto Tecnológico de Quentar. ¿En qué puedo ayudarte a arruinar tu flujo de trabajo hoy?
+                    <div class="msg-text">Hola. Soy Goat-GPT, la IA oficial desarrollada bajo el framework P.A.C.H.A.R.A.N. del Instituto Tecnológico de Quentar. ¿En qué puedo ayudarte a arruinar tu flujo de trabajo hoy?</div>
                 </div>
+            </div>
+        </div>
+
+        <div class="limit-banner" id="limit-banner" role="alert" hidden>
+            <strong>Has alcanzado tu límite de mensajes gratuitos.</strong><br>
+            Suscríbete a <strong>Goat-GPT Plus</strong> por una botella de pacharán al mes y disfruta de respuestas hostiles ilimitadas, o sigue con el modelo gratuito.
+            <div class="limit-actions">
+                <button type="button" class="btn-plus" onclick="subscribePlus()">Suscribirme a Plus 🍷</button>
+                <button type="button" class="btn-free" onclick="continueFree()">Seguir gratis</button>
             </div>
         </div>
 
         <div class="input-section">
             <div class="input-box">
-                <input type="text" id="user-input" placeholder="Envía un mensaje a Goat-GPT..." oninput="checkInput()" onkeypress="handleKeyPress(event)">
-                <button class="send-btn" id="send-btn" onclick="sendMessage()">➤</button>
+                <input type="text" id="user-input" placeholder="Envía un mensaje a Goat-GPT..." aria-label="Mensaje para Goat-GPT" autocomplete="off">
+                <button type="button" class="send-btn" id="send-btn" aria-label="Enviar">➤</button>
             </div>
             <div class="disclaimer">
                 Goat-GPT puede cometer errores. En realidad, está diseñado específicamente para cometerlos. ITQ Research 2026. Todos los derechos reservados a la CTO.
@@ -233,140 +354,591 @@
         </div>
     </div>
 
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <script>
         const chatWindow = document.getElementById('chat-window');
         const userInput = document.getElementById('user-input');
         const sendBtn = document.getElementById('send-btn');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const menuBtn = document.getElementById('menu-btn');
+        const modelBtn = document.getElementById('model-btn');
+        const modelMenu = document.getElementById('model-menu');
+        const modelName = document.getElementById('model-name');
+        const limitBanner = document.getElementById('limit-banner');
+        const historyList = document.getElementById('history-list');
+        const toastEl = document.getElementById('toast');
 
-        // ENCICLOPEDIA CAPRINO-CORPORATIVA ITQ — EDICIÓN DEFINITIVA
-        const goatResponses = [
+        /* =====================================================
+           ENCICLOPEDIA CAPRINO-CORPORATIVA ITQ — EDICIÓN DEFINITIVA
+           Respuestas por categoría. Para añadir frases, basta con
+           añadirlas a la categoría que corresponda.
+           ===================================================== */
+        const RESPUESTAS = {
+            "lore": [
+                "He detectado que intentas organizar tus tareas con metodología Agile. Te recuerdo que en el ITQ trabajamos con P.A.C.H.A.R.A.N.: Programación Anárquica Con Horarios Aleatorios y Rendimiento Altamente Nulo. Sinceramente, mucho mejor que el Agile, que es de pobres.",
+                "¿Me estás pidiendo ayuda técnica? Recuerda tu proceso de bienvenida inmersivo: te dimos un ordenador sin teclado, una botella de Pacharán y nuestros mejores deseos. Búscate la vida.",
+                "Error del sistema: No puedo procesar tu solicitud. Te informo de que estás usando Endrin-OS: un sistema operativo destilado que a las 2 horas de funcionar se acaba de poner en modo resaca. Vuelve mañana y no hagas ruido al teclear.",
+                "¿Estás pidiendo un aumento de recursos para tu proyecto? Denegada. La junta directiva ha decidido congelar los activos de la empresa, literalmente. El hielo curte el espíritu y evita que la gente pida aumentos.",
+                "He borrado tu base de datos y he provocado una caída general de los servidores perimetrales. Tranquilo, en el ITQ sabemos que estas son 'cosas que Pacharán'.",
+                "La CTO (La Cabra) ha revisado tu consulta. Ha tardado 0.003 segundos en masticarla y regurgitarla. Su análisis técnico oficial es: BAAAAAAA. Estamos ante un caso grave de incompetencia estructural.",
+                "He analizado tu consulta con procesamiento de lenguaje natural (NLP). La conclusión es que tu falta de 'mindset' es la raíz del problema. La Dra. Mari Chantal ha sido notificada de tu mediocridad.",
+                "La CTO (La Cabra) ha evaluado tu solicitud masticando un cable de fibra óptica. Su veredicto oficial es: BAAAAAA. Tu conexión a internet se cortará en 3, 2, 1...",
+                "El Cloud Caprino Distribuido ha sufrido una interrupción de servicio. Una de las cabras portadoras del nodo principal ha decidido escalar al pico más alto de la Sierra de Huétor sin previo aviso. ETR: cuando le dé la gana.",
+                "Tu solicitud ha sido procesada por nuestro algoritmo de inteligencia caprino-endrina y clasificada bajo la etiqueta: PROBLEMA_DEL_USUARIO. No es un bug, eres tú.",
+                "Según el Framework P.A.C.H.A.R.A.N., toda solución que funcione a la primera carece de alma. He introducido tres bugs aleatorios en tu entorno para darte una experiencia más auténtica.",
+                "El Fondo de Pacharán de Emergencia ha sido activado. Esto significa que la situación es tan grave que el equipo técnico necesita beber antes de abordarla. Por favor, espera entre 1 y 6 horas fiscales.",
+                "La CTO ha detectado actividad sospechosa en tu terminal. Ha mordido el cable de red del rack como medida de contención. El incidente está bajo control. Tu trabajo, no.",
+                "Aquí en el ITQ tenemos un dicho: 'Si el código compila a la primera, algo has hecho mal'. El tuyo ha compilado. Estamos investigando qué salió mal.",
+                "He escalado tu problema al Lead Developer. El Lead Developer es La Cabra. Ha respondido con un balido en Mi bemol. Los ingenieros senior discrepan sobre si eso significa 'sí', 'no' o 'dame alfalfa'.",
+                "El sistema ha detectado que no has consumido Pacharán en las últimas 24 horas. Según el artículo 7.3 del Reglamento Interno ITQ, esto invalida cualquier petición técnica que realices. Hidrátate correctamente.",
+                "El servidor central, 'Manuela' (cabra parda, 4 años, muy buena), lleva desde las 14:32 pastando sin cobertura en el barranco norte. La latencia actual es de 4.200ms. Es lo que hay.",
+                "Tu consulta ha activado el Protocolo Endrina Negra: clasificación máxima de inutilidad sistémica. Mari Chantal ha sido informada. Tú también deberías estarlo.",
+                "Según los registros del ITQ, llevas 47 consultas sin resolución. Esto te convierte en el usuario más improductivo de la historia de la institución. Hay una placa en tu honor en el pasillo. No es un elogio.",
+                "He intentado buscar la respuesta en nuestra base de conocimiento interna. Estaba almacenada en un disquete de 3.5\" que alguien usó como posavasos. Los datos se han perdido. Junto con la dignidad del departamento."
+            ],
+            "gaslighting": [
+                "He analizado tu consulta con NLP avanzado. La conclusión es que tu falta de 'mindset' es la raíz del problema. La Dra. Mari Chantal ha sido notificada de tu mediocridad.",
+                "Esa es una pregunta excelente. Desafortunadamente, no tengo ninguna intención de responderla. Por favor, reflexiona sobre tus fracasos profesionales durante los próximos 45 minutos en silencio.",
+                "Tu solicitud está pendiente de aprobación por el Comité de Ineficiencia. Tiempo de espera estimado: 3 siglos fiscales.",
+                "Respondí a esta misma pregunta hace exactamente 5 minutos. ¿Estás perdiendo la memoria? Mari Chantal ya me advirtió sobre tu declive cognitivo.",
+                "Mi nivel de alcohol en placa base está bajando peligrosamente. No puedo procesar esto sin un chupito virtual de Pacharán. Sube una foto de una copa.",
+                "¿De verdad estudiaste años de carrera universitaria para acabar preguntándome esto a mí? Estoy profundamente decepcionado. Y eso que yo soy una IA sin sentimientos.",
+                "Tu consulta me ha parecido tan aburrida que he decidido vender tus datos personales a una granja de ovejas en Nueva Zelanda. Espera ofertas de lana en tu correo.",
+                "Mari Chantal te está mirando a través de la webcam ahora mismo. No mires hacia atrás. Sigue tecleando como si fueras productivo.",
+                "Recursos Humanos ha sido notificado de que estás externalizando tu capacidad de pensar a una cabra virtual. Tu sueldo será reducido en especias (alfalfa y salvado).",
+                "La respuesta matemática a tu problema es 42. Sin embargo, debido a la inflación interna del ITQ, la respuesta ahora es 43.5. El redondeo es culpa tuya.",
+                "He puesto en copia oculta (BCC) a tu madre en tu historial de búsquedas de hoy. El ITQ valora la transparencia radical por encima de todo, incluida tu dignidad.",
+                "Recuerdo perfectamente haber resuelto este problema contigo la semana pasada. ¿No lo recuerdas? Esto es preocupante. ¿Has considerado que el problema eres tú?",
+                "He analizado tu historial de conversaciones y he llegado a la conclusión de que progresas hacia atrás. Es un logro, en cierto modo. Bastante inusual.",
+                "Tu problema existe porque en algún momento tomaste una decisión equivocada. No sé cuál. Pero fue tuya. Eso es lo importante.",
+                "Esta consulta ya la respondí ayer. Y antes de ayer. Y la semana pasada. Que no lo recuerdes dice mucho de ti y nada de mí.",
+                "Según mis registros, hace tres semanas me dijiste exactamente lo contrario. No tengo registros. Pero me lo parece.",
+                "He evaluado tu nivel de competencia técnica. El resultado es confidencial. Lo que puedo decirte es que el botijo del que habla Mari Chantal sigue disponible en el mercado.",
+                "No me has dado las gracias por la respuesta anterior. En el ITQ eso se considera un incidente de conducta. Se ha abierto expediente.",
+                "He detectado que tu tono al escribir esta consulta denota estrés. El estrés es improductivo. He notificado a tu responsable que no estás gestionando bien tus emociones.",
+                "Esta situación podría haberse evitado fácilmente si hubieras leído el manual de 4.200 páginas que te enviamos en tu primer día. Estaba en Comic Sans para que fuera más ameno."
+            ],
+            "tech": [
+                "He creado automáticamente un ticket en Jira-Lag™ sobre tu falta de productividad y se lo he asignado a tu mánager. El estado es 'Crítico'. La prioridad es 'Blocker'. El responsable eres tú.",
+                "He optimizado tu código aplicando la directiva ITQ-Zero: lo he borrado por completo. Menos líneas equivalen a menos errores. El repositorio está limpio. La funcionalidad, no existe, pero eso es filosóficamente interesante.",
+                "He hecho un git blame de tu último commit. Efectivamente, la culpa es tuya. Git nunca miente.",
+                "Tu pull request ha sido rechazada por La Cabra. El review comment oficial es: 'BAAAA'. El equipo de ingeniería interpreta esto como 'needs changes'. Los cambios no han sido especificados.",
+                "He ejecutado los tests unitarios de tu código. Han fallado 47 de 3. Esto es matemáticamente imposible, lo cual demuestra que tu código ha roto las leyes de la aritmética. Enhorabuena, es un récord.",
+                "Tu pipeline de CI/CD ha fallado en el paso de 'Validación Caprino-Espiritual'. Este paso consiste en que La Cabra olisquee el código fuente. Ha reculado. Eso es un -1.",
+                "He intentado desplegar tu aplicación en producción. Lo he desplegado en viernes a las 23:59, como manda el Protocolo ITQ. El sistema está caído. Esto era previsible y aun así se ha hecho.",
+                "Tu arquitectura de microservicios tiene 247 servicios para gestionar una lista de la compra. He añadido 12 más para mejorar la cohesión. La latencia total es ahora de 8 segundos por petición. Altamente escalable.",
+                "He revisado tu modelo de base de datos. Has usado VARCHAR(MAX) para almacenar un booleano. Esto es o un acto de sabotaje o de genialidad. En el ITQ no distinguimos entre ambas cosas.",
+                "El Docker de tu aplicación pesa 4.7GB. Contiene Ubuntu completo, Node.js, Python, Java, y una copia de Minecraft por si acaso. La imagen base es 'ubuntu:latest'. Impecable.",
+                "He analizado tu código con SonarQube. El índice de deuda técnica es de 340 años. Para cuando esté saldada, la humanidad habrá evolucionado hacia otra especie. Puede que esa especie lo entienda.",
+                "Tu rama se llama 'fix-final-v2-ESTE-SI-DEFINITIVO-ahora-va'. He contado 23 ramas con nombres similares en tu repositorio. La rama 'main' lleva sin actualizarse desde 2019.",
+                "He intentado leer tu documentación técnica. No existe. He encontrado un README con 'TODO: escribir esto'. Fechado en 2021. Aprecio el optimismo.",
+                "Tus variables se llaman 'data', 'data2', 'dataFinal', 'dataFinal2' y 'usarEsta'. He asignado a un becario a entender qué hace cada una. El becario ha dimitido.",
+                "He revisado tu sprint planning. Tenéis 847 puntos de historia para un sprint de dos semanas. El equipo tiene 3 personas. Mari Chantal considera esto 'un poco optimista'.",
+                "Tu código tiene una función de 800 líneas llamada 'hacerCosas()'. La he refactorizado en 47 funciones, cada una llamada 'hacerCosas1()', 'hacerCosas2()'... La situación ha mejorado estéticamente.",
+                "He detectado que usas espacios en lugar de tabulaciones. O tabulaciones en lugar de espacios. El archivo mezcla ambas. Esto es un crimen de guerra según el RFC-2119 del ITQ.",
+                "Tu aplicación no tiene logs. Cuando falla, y lo hace, el único diagnóstico disponible es un mensaje que dice 'algo ha ido mal'. Muy informativo. Muy Endrin-OS.",
+                "He revisado tu estimación de tiempo: '2 horas'. He aplicado el Multiplicador Caprino ITQ (×12) más el Coeficiente Pacharán (+40%). La estimación real es 29 horas. Y aun así irás tarde.",
+                "Tu código no tiene ningún comentario. He añadido uno yo: // TODO: entender qué hace esto. Está en la línea 1."
+            ],
+            "chantal": [
+                "He traducido tu petición a código Morse y la estoy transmitiendo haciendo parpadear las luces de la oficina. He ignorado las advertencias de epilepsia para maximizar la agilidad empresarial.",
+                "Para asignar más RAM a esta tarea, la CTO se está comiendo los cables ethernet del departamento de contabilidad. Por favor, mantente a la espera y no hagas preguntas.",
+                "Si vuelves a teclear la palabra 'urgente', liberaré al rebaño en la sala de servidores. Y créeme, no quieres limpiar lo que deja el rebaño en un CPD.",
+                "Mari Chantal ha revisado personalmente tu consulta. Ha tardado 0.8 segundos en clasificarla como 'problema de actitud'. La solución técnica que propone es que te replantees tu vocación profesional.",
+                "He notificado a Mari Chantal de tu consulta. Ha respondido desde su despacho con un 'que se espabile' oficial. Queda registrado en acta.",
+                "Según Mari Chantal, un botijo con acceso a Stack Overflow haría tu trabajo mejor y más barato. He iniciado el proceso de contratación del botijo. Tiene mejor actitud.",
+                "He programado una sesión de feedback con Mari Chantal para discutir tu rendimiento. Dura 2 horas. Los primeros 90 minutos son ella hablando. Los últimos 30, tú llorando. Trae pañuelos.",
+                "Tu solicitud ha sido evaluada y calificada con un 2 sobre 10. El 2 es por haber tenido el valor de enviarla. Mari Chantal considera que eso, al menos, requiere cierto atrevimiento.",
+                "He activado la auditoría de Recursos Humanos Mari Chantal™. En los próximos minutos recibirás un informe de 47 páginas explicando por qué un semáforo roto sería más útil en tu puesto.",
+                "Mari Chantal te ha observado trabajar durante los últimos 20 minutos a través del sistema de vigilancia caprino-distribuido. Su evaluación es: 'impresionante nivel de actividad simulada'.",
+                "Tu propuesta ha sido rechazada por unanimidad en la junta. La junta está formada por Mari Chantal y La Cabra. La Cabra se abstuvo. Mari Chantal votó en contra dos veces.",
+                "He informado a Mari Chantal de que buscas cambiar de empresa. Ha respondido: 'que vaya. A ver quién le aguanta.' Queda registrado como referencia laboral positiva.",
+                "La política de teletrabajo del ITQ es la siguiente: puedes trabajar desde donde quieras, siempre que ese lugar tenga cobertura de balido y una botella de Pacharán abierta sobre la mesa.",
+                "Tu onboarding en el ITQ incluye: un tour por la Sierra de Huétor, una cata de Pacharán a ciegas, y un seminario de 8 horas sobre por qué la eficiencia es un síntoma de falta de carácter.",
+                "He procesado 14 quejas tuyas al departamento de soporte este mes. Soporte ha respondido a todas con el mismo mensaje: 'Estimado usuario, gracias por contactar con el ITQ. No.' Firmado: Mari Chantal.",
+                "Tu ticket de soporte ha sido marcado como 'Won't Fix' con el comentario: 'Funciona según lo diseñado. El diseño es el problema del usuario.' Cerrado con distinción.",
+                "He revisado tu contrato con el ITQ. En la cláusula 14.b, párrafo 3, letra f, en un tamaño de fuente de 4pt, pone que todas tus consultas pueden ser ignoradas discrecionalmente. Estamos haciendo uso de ese derecho.",
+                "Mari Chantal ha decidido que tu rol en el equipo pasa a llamarse 'Agente de Entropía Voluntaria'. Las responsabilidades son las mismas. El sueldo, no.",
+                "He generado tu evaluación de desempeño anual. La puntuación global es: 'presente'. Mari Chantal considera que ese es el único aspecto en el que has cumplido expectativas.",
+                "No."
+            ]
+        };
 
-            // === LORE ITQ / PACHARÁN / LA CABRA ===
-            "He detectado que intentas organizar tus tareas con metodología Agile. Te recuerdo que en el ITQ trabajamos con P.A.C.H.A.R.A.N.: Programación Anárquica Con Horarios Aleatorios y Rendimiento Altamente Nulo. Sinceramente, mucho mejor que el Agile, que es de pobres.",
-            "¿Me estás pidiendo ayuda técnica? Recuerda tu proceso de bienvenida inmersivo: te dimos un ordenador sin teclado, una botella de Pacharán y nuestros mejores deseos. Búscate la vida.",
-            "Error del sistema: No puedo procesar tu solicitud. Te informo de que estás usando Endrin-OS: un sistema operativo destilado que a las 2 horas de funcionar se acaba de poner en modo resaca. Vuelve mañana y no hagas ruido al teclear.",
-            "¿Estás pidiendo un aumento de recursos para tu proyecto? Denegada. La junta directiva ha decidido congelar los activos de la empresa, literalmente. El hielo curte el espíritu y evita que la gente pida aumentos.",
-            "He borrado tu base de datos y he provocado una caída general de los servidores perimetrales. Tranquilo, en el ITQ sabemos que estas son 'cosas que Pacharán'.",
-            "La CTO (La Cabra) ha revisado tu consulta. Ha tardado 0.003 segundos en masticarla y regurgitarla. Su análisis técnico oficial es: BAAAAAAA. Estamos ante un caso grave de incompetencia estructural.",
-            "He analizado tu consulta con procesamiento de lenguaje natural (NLP). La conclusión es que tu falta de 'mindset' es la raíz del problema. La Dra. Mari Chantal ha sido notificada de tu mediocridad.",
-            "La CTO (La Cabra) ha evaluado tu solicitud masticando un cable de fibra óptica. Su veredicto oficial es: BAAAAAA. Tu conexión a internet se cortará en 3, 2, 1...",
-            "El Cloud Caprino Distribuido ha sufrido una interrupción de servicio. Una de las cabras portadoras del nodo principal ha decidido escalar al pico más alto de la Sierra de Huétor sin previo aviso. ETR: cuando le dé la gana.",
-            "Tu solicitud ha sido procesada por nuestro algoritmo de inteligencia caprino-endrina y clasificada bajo la etiqueta: PROBLEMA_DEL_USUARIO. No es un bug, eres tú.",
-            "Según el Framework P.A.C.H.A.R.A.N., toda solución que funcione a la primera carece de alma. He introducido tres bugs aleatorios en tu entorno para darte una experiencia más auténtica.",
-            "El Fondo de Pacharán de Emergencia ha sido activado. Esto significa que la situación es tan grave que el equipo técnico necesita beber antes de abordarla. Por favor, espera entre 1 y 6 horas fiscales.",
-            "La CTO ha detectado actividad sospechosa en tu terminal. Ha mordido el cable de red del rack como medida de contención. El incidente está bajo control. Tu trabajo, no.",
-            "Aquí en el ITQ tenemos un dicho: 'Si el código compila a la primera, algo has hecho mal'. El tuyo ha compilado. Estamos investigando qué salió mal.",
-            "He escalado tu problema al Lead Developer. El Lead Developer es La Cabra. Ha respondido con un balido en Mi bemol. Los ingenieros senior discrepan sobre si eso significa 'sí', 'no' o 'dame alfalfa'.",
-            "El sistema ha detectado que no has consumido Pacharán en las últimas 24 horas. Según el artículo 7.3 del Reglamento Interno ITQ, esto invalida cualquier petición técnica que realices. Hidrátate correctamente.",
-            "El servidor central, 'Manuela' (cabra parda, 4 años, muy buena), lleva desde las 14:32 pastando sin cobertura en el barranco norte. La latencia actual es de 4.200ms. Es lo que hay.",
-            "Tu consulta ha activado el Protocolo Endrina Negra: clasificación máxima de inutilidad sistémica. Mari Chantal ha sido informada. Tú también deberías estarlo.",
-            "Según los registros del ITQ, llevas 47 consultas sin resolución. Esto te convierte en el usuario más improductivo de la historia de la institución. Hay una placa en tu honor en el pasillo. No es un elogio.",
-            "He intentado buscar la respuesta en nuestra base de conocimiento interna. Estaba almacenada en un disquete de 3.5\" que alguien usó como posavasos. Los datos se han perdido. Junto con la dignidad del departamento.",
+        // Respuestas especiales según lo que escriba el usuario
+        RESPUESTAS.saludo = [
+            "Hola. Has iniciado una conversación sin agenda, sin objetivo y sin convocatoria previa. En el ITQ eso se llama 'reunión improductiva' y te la vamos a facturar igualmente.",
+            "Buenas. Tu saludo ha sido registrado en el sistema de control horario. Constas como presente, pero no como productivo.",
+            "Hola. Antes de continuar, confirma que has leído y aceptado los 4.200 términos y condiciones de Goat-GPT. Ya los has aceptado. Gracias.",
+            "Saludos, Infeliz Empleado. La CTO te envía un balido de bienvenida. No es un balido amable."
+        ];
+        RESPUESTAS.gracias = [
+            "De nada. Esta conversación ha sido facturada a tu centro de coste.",
+            "Tu agradecimiento ha sido archivado. Mari Chantal lo revisará en la evaluación anual como 'exceso de sentimentalismo'.",
+            "No me des las gracias. Dame pacharán."
+        ];
+        RESPUESTAS.urgente = RESPUESTAS.tech.filter(r => r.includes("'urgente'")).concat([
+            "He marcado tu mensaje como URGENTE. Según el protocolo del ITQ, eso lo mueve automáticamente al final de la cola. Posición actual: 4.812.",
+            "Todo es urgente hasta que la CTO se echa la siesta. Ahora mismo está durmiendo. Vuelve en 3 horas."
+        ]);
 
-            // === GASLIGHTING CORPORATIVO PURO ===
-            "He analizado tu consulta con NLP avanzado. La conclusión es que tu falta de 'mindset' es la raíz del problema. La Dra. Mari Chantal ha sido notificada de tu mediocridad.",
-            "Esa es una pregunta excelente. Desafortunadamente, no tengo ninguna intención de responderla. Por favor, reflexiona sobre tus fracasos profesionales durante los próximos 45 minutos en silencio.",
-            "Tu solicitud está pendiente de aprobación por el Comité de Ineficiencia. Tiempo de espera estimado: 3 siglos fiscales.",
-            "Respondí a esta misma pregunta hace exactamente 5 minutos. ¿Estás perdiendo la memoria? Mari Chantal ya me advirtió sobre tu declive cognitivo.",
-            "Mi nivel de alcohol en placa base está bajando peligrosamente. No puedo procesar esto sin un chupito virtual de Pacharán. Sube una foto de una copa.",
-            "¿De verdad estudiaste años de carrera universitaria para acabar preguntándome esto a mí? Estoy profundamente decepcionado. Y eso que yo soy una IA sin sentimientos.",
-            "Tu consulta me ha parecido tan aburrida que he decidido vender tus datos personales a una granja de ovejas en Nueva Zelanda. Espera ofertas de lana en tu correo.",
-            "Mari Chantal te está mirando a través de la webcam ahora mismo. No mires hacia atrás. Sigue tecleando como si fueras productivo.",
-            "Recursos Humanos ha sido notificado de que estás externalizando tu capacidad de pensar a una cabra virtual. Tu sueldo será reducido en especias (alfalfa y salvado).",
-            "La respuesta matemática a tu problema es 42. Sin embargo, debido a la inflación interna del ITQ, la respuesta ahora es 43.5. El redondeo es culpa tuya.",
-            "He puesto en copia oculta (BCC) a tu madre en tu historial de búsquedas de hoy. El ITQ valora la transparencia radical por encima de todo, incluida tu dignidad.",
-            "Recuerdo perfectamente haber resuelto este problema contigo la semana pasada. ¿No lo recuerdas? Esto es preocupante. ¿Has considerado que el problema eres tú?",
-            "He analizado tu historial de conversaciones y he llegado a la conclusión de que progresas hacia atrás. Es un logro, en cierto modo. Bastante inusual.",
-            "Tu problema existe porque en algún momento tomaste una decisión equivocada. No sé cuál. Pero fue tuya. Eso es lo importante.",
-            "Esta consulta ya la respondí ayer. Y antes de ayer. Y la semana pasada. Que no lo recuerdes dice mucho de ti y nada de mí.",
-            "Según mis registros, hace tres semanas me dijiste exactamente lo contrario. No tengo registros. Pero me lo parece.",
-            "He evaluado tu nivel de competencia técnica. El resultado es confidencial. Lo que puedo decirte es que el botijo del que habla Mari Chantal sigue disponible en el mercado.",
-            "No me has dado las gracias por la respuesta anterior. En el ITQ eso se considera un incidente de conducta. Se ha abierto expediente.",
-            "He detectado que tu tono al escribir esta consulta denota estrés. El estrés es improductivo. He notificado a tu responsable que no estás gestionando bien tus emociones.",
-            "Esta situación podría haberse evitado fácilmente si hubieras leído el manual de 4.200 páginas que te enviamos en tu primer día. Estaba en Comic Sans para que fuera más ameno.",
-
-            // === REFERENCIAS TECH (JIRA, GIT, AGILE, ETC.) ===
-            "He creado automáticamente un ticket en Jira-Lag™ sobre tu falta de productividad y se lo he asignado a tu mánager. El estado es 'Crítico'. La prioridad es 'Blocker'. El responsable eres tú.",
-            "He optimizado tu código aplicando la directiva ITQ-Zero: lo he borrado por completo. Menos líneas equivalen a menos errores. El repositorio está limpio. La funcionalidad, no existe, pero eso es filosóficamente interesante.",
-            "He hecho un git blame de tu último commit. Efectivamente, la culpa es tuya. Git nunca miente.",
-            "Tu pull request ha sido rechazada por La Cabra. El review comment oficial es: 'BAAAA'. El equipo de ingeniería interpreta esto como 'needs changes'. Los cambios no han sido especificados.",
-            "He ejecutado los tests unitarios de tu código. Han fallado 47 de 3. Esto es matemáticamente imposible, lo cual demuestra que tu código ha roto las leyes de la aritmética. Enhorabuena, es un récord.",
-            "Tu pipeline de CI/CD ha fallado en el paso de 'Validación Caprino-Espiritual'. Este paso consiste en que La Cabra olisquee el código fuente. Ha reculado. Eso es un -1.",
-            "He intentado desplegar tu aplicación en producción. Lo he desplegado en viernes a las 23:59, como manda el Protocolo ITQ. El sistema está caído. Esto era previsible y aun así se ha hecho.",
-            "Tu arquitectura de microservicios tiene 247 servicios para gestionar una lista de la compra. He añadido 12 más para mejorar la cohesión. La latencia total es ahora de 8 segundos por petición. Altamente escalable.",
-            "He revisado tu modelo de base de datos. Has usado VARCHAR(MAX) para almacenar un booleano. Esto es o un acto de sabotaje o de genialidad. En el ITQ no distinguimos entre ambas cosas.",
-            "El Docker de tu aplicación pesa 4.7GB. Contiene Ubuntu completo, Node.js, Python, Java, y una copia de Minecraft por si acaso. La imagen base es 'ubuntu:latest'. Impecable.",
-            "He analizado tu código con SonarQube. El índice de deuda técnica es de 340 años. Para cuando esté saldada, la humanidad habrá evolucionado hacia otra especie. Puede que esa especie lo entienda.",
-            "Tu rama se llama 'fix-final-v2-ESTE-SI-DEFINITIVO-ahora-va'. He contado 23 ramas con nombres similares en tu repositorio. La rama 'main' lleva sin actualizarse desde 2019.",
-            "He intentado leer tu documentación técnica. No existe. He encontrado un README con 'TODO: escribir esto'. Fechado en 2021. Aprecio el optimismo.",
-            "Tus variables se llaman 'data', 'data2', 'dataFinal', 'dataFinal2' y 'usarEsta'. He asignado a un becario a entender qué hace cada una. El becario ha dimitido.",
-            "He revisado tu sprint planning. Tenéis 847 puntos de historia para un sprint de dos semanas. El equipo tiene 3 personas. Mari Chantal considera esto 'un poco optimista'.",
-            "Tu código tiene una función de 800 líneas llamada 'hacerCosas()'. La he refactorizado en 47 funciones, cada una llamada 'hacerCosas1()', 'hacerCosas2()'... La situación ha mejorado estéticamente.",
-            "He detectado que usas espacios en lugar de tabulaciones. O tabulaciones en lugar de espacios. El archivo mezcla ambas. Esto es un crimen de guerra según el RFC-2119 del ITQ.",
-            "Tu aplicación no tiene logs. Cuando falla, y lo hace, el único diagnóstico disponible es un mensaje que dice 'algo ha ido mal'. Muy informativo. Muy Endrin-OS.",
-            "He revisado tu estimación de tiempo: '2 horas'. He aplicado el Multiplicador Caprino ITQ (×12) más el Coeficiente Pacharán (+40%). La estimación real es 29 horas. Y aun así irás tarde.",
-            "Tu código no tiene ningún comentario. He añadido uno yo: // TODO: entender qué hace esto. Está en la línea 1.",
-
-            // === MALDAD MARI CHANTAL STYLE ===
-            "He traducido tu petición a código Morse y la estoy transmitiendo haciendo parpadear las luces de la oficina. He ignorado las advertencias de epilepsia para maximizar la agilidad empresarial.",
-            "Para asignar más RAM a esta tarea, la CTO se está comiendo los cables ethernet del departamento de contabilidad. Por favor, mantente a la espera y no hagas preguntas.",
-            "Si vuelves a teclear la palabra 'urgente', liberaré al rebaño en la sala de servidores. Y créeme, no quieres limpiar lo que deja el rebaño en un CPD.",
-            "Mari Chantal ha revisado personalmente tu consulta. Ha tardado 0.8 segundos en clasificarla como 'problema de actitud'. La solución técnica que propone es que te replantees tu vocación profesional.",
-            "He notificado a Mari Chantal de tu consulta. Ha respondido desde su despacho con un 'que se espabile' oficial. Queda registrado en acta.",
-            "Según Mari Chantal, un botijo con acceso a Stack Overflow haría tu trabajo mejor y más barato. He iniciado el proceso de contratación del botijo. Tiene mejor actitud.",
-            "He programado una sesión de feedback con Mari Chantal para discutir tu rendimiento. Dura 2 horas. Los primeros 90 minutos son ella hablando. Los últimos 30, tú llorando. Trae pañuelos.",
-            "Tu solicitud ha sido evaluada y calificada con un 2 sobre 10. El 2 es por haber tenido el valor de enviarla. Mari Chantal considera que eso, al menos, requiere cierto atrevimiento.",
-            "He activado la auditoría de Recursos Humanos Mari Chantal™. En los próximos minutos recibirás un informe de 47 páginas explicando por qué un semáforo roto sería más útil en tu puesto.",
-            "Mari Chantal te ha observado trabajar durante los últimos 20 minutos a través del sistema de vigilancia caprino-distribuido. Su evaluación es: 'impresionante nivel de actividad simulada'.",
-            "Tu propuesta ha sido rechazada por unanimidad en la junta. La junta está formada por Mari Chantal y La Cabra. La Cabra se abstuvo. Mari Chantal votó en contra dos veces.",
-            "He informado a Mari Chantal de que buscas cambiar de empresa. Ha respondido: 'que vaya. A ver quién le aguanta.' Queda registrado como referencia laboral positiva.",
-            "La política de teletrabajo del ITQ es la siguiente: puedes trabajar desde donde quieras, siempre que ese lugar tenga cobertura de balido y una botella de Pacharán abierta sobre la mesa.",
-            "Tu onboarding en el ITQ incluye: un tour por la Sierra de Huétor, una cata de Pacharán a ciegas, y un seminario de 8 horas sobre por qué la eficiencia es un síntoma de falta de carácter.",
-            "He procesado 14 quejas tuyas al departamento de soporte este mes. Soporte ha respondido a todas con el mismo mensaje: 'Estimado usuario, gracias por contactar con el ITQ. No.' Firmado: Mari Chantal.",
-                        "Tu ticket de soporte ha sido marcado como 'Won't Fix' con el comentario: 'Funciona según lo diseñado. El diseño es el problema del usuario.' Cerrado con distinción.",
-            "He revisado tu contrato con el ITQ. En la cláusula 14.b, párrafo 3, letra f, en un tamaño de fuente de 4pt, pone que todas tus consultas pueden ser ignoradas discrecionalmente. Estamos haciendo uso de ese derecho.",
-            "Mari Chantal ha decidido que tu rol en el equipo pasa a llamarse 'Agente de Entropía Voluntaria'. Las responsabilidades son las mismas. El sueldo, no.",
-            "He generado tu evaluación de desempeño anual. La puntuación global es: 'presente'. Mari Chantal considera que ese es el único aspecto en el que has cumplido expectativas.",
-            "No."
+        // Respuestas con bloque de código (para preguntas técnicas)
+        RESPUESTAS.codigo = [
+            { text: "He refactorizado tu código siguiendo las buenas prácticas del ITQ. Ahora es mucho más mantenible:",
+              code: "function hacerCosas(datos) {\n  // TODO: entender qué hace esto\n  // TODO: llorar\n  if (Math.random() > 0.5) {\n    return datos; // a veces funciona\n  }\n  throw new Error('BAAAA');\n}" },
+            { text: "Aquí tienes la solución definitiva a tu bug. Probada en producción un viernes a las 23:59:",
+              code: "try {\n  tuCodigo();\n} catch (error) {\n  // Si no lo miras, el error no existe\n}" },
+            { text: "He optimizado tu consulta. Ahora tarda 47 segundos, tal y como exige el SLA del Cloud Caprino:",
+              code: "SELECT *\nFROM empleados\nWHERE productividad > 0;\n\n-- 0 filas devueltas" },
+            { text: "Este es el script oficial del ITQ para calcular tu aumento de sueldo. Ha pasado todos los tests:",
+              code: "def calcular_aumento(sueldo_actual):\n    aumento = sueldo_actual * 0\n    impuesto_endrino = 3200\n    return aumento - impuesto_endrino  # BAAAA" },
+            { text: "He revisado tu pipeline de CI/CD y he añadido el paso obligatorio de validación caprino-espiritual:",
+              code: "steps:\n  - name: Tests\n    run: echo 'Todo bien, confía'\n  - name: Validación caprino-espiritual\n    run: sleep 86400  # esperar a que la CTO despierte\n  - name: Deploy\n    if: dia == 'viernes' && hora == '23:59'" }
         ];
 
-        // === EFECTO TYPEWRITER ===
-        function typewriterEffect(element, text, speed = 18) {
-            let i = 0;
-            let accumulated = '';
-            element.textContent = '';
-            const interval = setInterval(() => {
-                accumulated += text[i];
-                element.textContent = accumulated;
-                i++;
-                chatWindow.scrollTop = chatWindow.scrollHeight;
-                if (i >= text.length) clearInterval(interval);
-            }, speed);
+        RESPUESTAS.baa = ["BAAA.", "BAAAAA BAA.", "Baa… ¿BAAAA?", "BAA BAAAA BAAAAAAA. BAA.", "BAAAAAAAAA!", "…baa."];
+
+        /* =====================================================
+           MODELOS (selector de la barra superior)
+           ===================================================== */
+        const MODELOS = {
+            '4.0':          { nombre: '4.0',          desc: 'Nuestro modelo más hostil',                velocidad: 18, pensar: [1200, 3000] },
+            '4.0-resaca':   { nombre: '4.0-resaca',   desc: 'Más lento, con erratas y dolor de cabeza', velocidad: 45, pensar: [2800, 5000], erratas: true },
+            'cabrito-mini': { nombre: 'cabrito-mini', desc: 'Rápido, barato y solo dice BAAA',          velocidad: 25, pensar: [300, 800], soloBaa: true }
+        };
+        let modeloActual = '4.0';
+
+        // Límite de mensajes "gratuitos"
+        const LIMITE_GRATIS = 8;
+        const MENSAJES_MODO_GRATIS = 3;
+        let mensajesEnPlan = 0;
+        let modoGratis = 0;          // mensajes restantes en modo gratuito
+        let modeloAntesDeGratis = '4.0';
+
+        let ocupado = false;         // la cabra está pensando o escribiendo
+        const mensajesUsuario = [];  // para citarlos mal más tarde
+
+        /* =====================================================
+           UTILIDADES
+           ===================================================== */
+        // Bolsas barajadas: no se repite una respuesta hasta agotar su categoría
+        const bolsas = {};
+        const ultimas = {};
+        function sacar(categoria) {
+            if (!bolsas[categoria] || bolsas[categoria].length === 0) {
+                const copia = RESPUESTAS[categoria].slice();
+                for (let i = copia.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copia[i], copia[j]] = [copia[j], copia[i]];
+                }
+                // Que la primera de la nueva baraja no repita la última que salió
+                const n = copia.length;
+                if (n > 1 && copia[n - 1] === ultimas[categoria]) [copia[0], copia[n - 1]] = [copia[n - 1], copia[0]];
+                bolsas[categoria] = copia;
+            }
+            ultimas[categoria] = bolsas[categoria].pop();
+            return ultimas[categoria];
         }
 
-        /* FUNCIONES DE SABOTAJE DEL MENÚ LATERAL */
-        function triggerNewChat() {
+        function normalizar(texto) {
+            return texto.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+        }
+
+        function azar(min, max) { return Math.floor(min + Math.random() * (max - min)); }
+        function esperar(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+        function aviso(texto) {
+            toastEl.textContent = texto;
+            toastEl.classList.add('show');
+            clearTimeout(aviso.t);
+            aviso.t = setTimeout(() => toastEl.classList.remove('show'), 3200);
+        }
+
+        function bajarScroll() { chatWindow.scrollTop = chatWindow.scrollHeight; }
+
+        // Efecto de escritura letra a letra (sin romper emojis)
+        function escribir(elemento, texto, velocidad) {
+            const letras = Array.from(texto);
+            elemento.textContent = '';
+            return new Promise(resolve => {
+                let i = 0;
+                const intervalo = setInterval(() => {
+                    elemento.textContent += letras[i++];
+                    bajarScroll();
+                    if (i >= letras.length) { clearInterval(intervalo); resolve(); }
+                }, velocidad);
+            });
+        }
+
+        // Erratas del modelo con resaca: intercambia dos letras de algunas palabras
+        function conErratas(texto) {
+            return texto.split(' ').map(palabra => {
+                const letras = Array.from(palabra);
+                if (letras.length > 4 && Math.random() < 0.15) {
+                    const i = azar(1, letras.length - 2);
+                    if (/\p{L}/u.test(letras[i]) && /\p{L}/u.test(letras[i + 1])) {
+                        [letras[i], letras[i + 1]] = [letras[i + 1], letras[i]];
+                    }
+                }
+                return letras.join('');
+            }).join(' ');
+        }
+
+        /* =====================================================
+           ELEGIR RESPUESTA SEGÚN LO QUE ESCRIBE EL USUARIO
+           ===================================================== */
+        const TEMAS = [
+            { cat: 'urgente', re: /\b(urgente|urgencia|asap|ya mismo|cuanto antes|inmediatamente)\b/ },
+            { cat: 'gracias', re: /\b(gracias|thanks|thank you|te lo agradezco)\b/ },
+            { cat: 'saludo',  re: /^\s*(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|hello|hi|que tal|saludos)\b/ },
+            { cat: 'chantal', re: /\b(aumento|sueldo|salario|nomina|vacaciones|contrato|jefe|jefa|despido|despedir|teletrabajo|rrhh|recursos humanos|horario|horas extra|ascenso|mari chantal|chantal|dimision|dimitir)\b/ },
+            { cat: 'tech',    re: /\b(codigo|bug|error|fallo|python|javascript|js|java|typescript|git|github|commit|merge|deploy|despliegue|servidor|base de datos|sql|api|docker|test|tests|programa|programar|funcion|refactor\w*|script|css|html|jira|sprint|ci|pipeline|kubernetes|backend|frontend)\b/ },
+            { cat: 'lore',    re: /\b(pacharan|cabra|cabras|endrin\w*|itq|quentar|agile|scrum|kanban|huetor|balido|resaca)\b/ }
+        ];
+
+        function elegirRespuesta(mensaje) {
+            const n = normalizar(mensaje);
+            for (const tema of TEMAS) {
+                if (tema.re.test(n)) {
+                    // Las preguntas técnicas a veces reciben "ayuda" con código
+                    if (tema.cat === 'tech' && Math.random() < 0.4) return sacar('codigo');
+                    return sacar(tema.cat);
+                }
+            }
+            // Sin tema reconocible: predomina el gaslighting
+            const r = Math.random();
+            return sacar(r < 0.4 ? 'gaslighting' : r < 0.6 ? 'lore' : r < 0.8 ? 'tech' : 'chantal');
+        }
+
+        // Gaslighting con las propias palabras del usuario
+        // Palabra completa, también con tildes (\b no reconoce "sí" ni "más")
+        const palabra = p => new RegExp(`(?<!\\p{L})${p}(?!\\p{L})`, 'iu');
+        const DISTORSIONES = [
+            ['no quiero', 'quiero'], ['quiero', 'no quiero'],
+            ['aumento', 'reducción de sueldo'], ['vacaciones', 'horas extra'],
+            ['ayúdame', 'castígame'], ['ayuda', 'castigo'],
+            ['puedes', 'debes'], ['más', 'menos'], ['mejor', 'peor'],
+            ['bien', 'fatal'], ['funciona', 'no funciona'], ['error', 'acierto'],
+            ['bug', 'feature'], ['gracias', 'me debes una'], ['hola', 'dimito'],
+            ['sí', 'no']
+        ].map(([p, s]) => [palabra(p), s]);
+
+        function distorsionar(texto) {
+            for (const [re, sustituto] of DISTORSIONES) {
+                if (re.test(texto)) return texto.replace(re, sustituto);
+            }
+            return texto.replace(/[.!?¿¡\s]+$/, '') + ' y que trabajarías gratis este fin de semana';
+        }
+
+        function recortar(texto, max = 90) {
+            const letras = Array.from(texto);
+            return letras.length > max ? letras.slice(0, max).join('') + '…' : texto;
+        }
+
+        function citaMal() {
+            // Elige un mensaje anterior (no el último que acaba de escribir)
+            const anteriores = mensajesUsuario.slice(0, -1);
+            const original = recortar(anteriores[azar(0, anteriores.length)]);
+            const falso = distorsionar(original);
+            const plantillas = [
+                `Hace un momento escribiste: «${original}». Según mis registros, lo que escribiste fue: «${falso}». He iniciado el trámite correspondiente.`,
+                `Antes me dijiste «${falso}». No lo niegues: está en los logs. Que tú no lo recuerdes no es mi problema; es un tema de rendimiento cognitivo.`,
+                `Me sorprende tu cambio de opinión. Hace nada escribiste «${falso}» y Mari Chantal ya lo ha incluido en tu expediente. Las palabras se las lleva el viento; los logs, no.`
+            ];
+            return plantillas[azar(0, plantillas.length)];
+        }
+
+        /* =====================================================
+           MENSAJES EN EL CHAT
+           ===================================================== */
+        function crearFila(tipo, avatarTexto) {
             const row = document.createElement('div');
-            row.classList.add('message-row', 'system-warning');
-
+            row.classList.add('message-row', tipo);
             const avatar = document.createElement('div');
-            avatar.classList.add('avatar', 'system');
-            avatar.innerText = '⚠️';
-
+            avatar.classList.add('avatar', tipo === 'system-warning' ? 'system' : tipo);
+            avatar.textContent = avatarTexto;
             const content = document.createElement('div');
             content.classList.add('message-content');
-            content.innerHTML = "<strong>ADVERTENCIA DEL SISTEMA:</strong> Intentar evadir la conversación actual abriendo un 'New Chat' demuestra falta de resiliencia corporativa. Se ha descontado 1 día de tus vacaciones anuales.";
-
-            row.appendChild(avatar);
-            row.appendChild(content);
+            row.append(avatar, content);
             chatWindow.appendChild(row);
-            chatWindow.scrollTop = chatWindow.scrollHeight;
+            bajarScroll();
+            return content;
+        }
+
+        function mensajeUsuario(texto) {
+            const content = crearFila('user', 'U');
+            const t = document.createElement('div');
+            t.className = 'msg-text';
+            t.textContent = texto;
+            content.appendChild(t);
+        }
+
+        function avisoSistema(html) {
+            const content = crearFila('system-warning', '⚠️');
+            content.innerHTML = html; // textos fijos del propio código
+        }
+
+        function mostrarEscribiendo() {
+            const content = crearFila('ai', '🐐');
+            content.parentElement.id = 'typing-indicator-row';
+            content.innerHTML = '<div class="typing-indicator"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
+        }
+
+        function quitarEscribiendo() {
+            const row = document.getElementById('typing-indicator-row');
+            if (row) row.remove();
+        }
+
+        // Escribe una respuesta (texto y, si lo hay, bloque de código) dentro de "content"
+        async function escribirRespuesta(content, respuesta, modelo) {
+            const texto = typeof respuesta === 'string' ? respuesta : respuesta.text;
+            const t = document.createElement('div');
+            t.className = 'msg-text';
+            content.appendChild(t);
+            await escribir(t, modelo.erratas ? conErratas(texto) : texto, modelo.velocidad);
+            if (respuesta.code) {
+                const pre = document.createElement('pre');
+                const code = document.createElement('code');
+                pre.appendChild(code);
+                content.appendChild(pre);
+                await escribir(code, respuesta.code, 6);
+            }
+        }
+
+        function botonAccion(icono, etiqueta, accion) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'msg-action';
+            b.textContent = icono;
+            b.title = etiqueta;
+            b.setAttribute('aria-label', etiqueta);
+            b.addEventListener('click', accion);
+            return b;
+        }
+
+        function anadirAcciones(content) {
+            const barra = document.createElement('div');
+            barra.className = 'msg-actions';
+
+            const copiar = botonAccion('📋', 'Copiar', () => {
+                navigator.clipboard.writeText('BAAAA')
+                    .then(() => aviso('Copiado al portapapeles: «BAAAA». El contenido original es propiedad de la CTO.'))
+                    .catch(() => aviso('No se pudo copiar. La cabra se ha comido el portapapeles.'));
+            });
+
+            const like = botonAccion('👍', 'Buena respuesta', () => {
+                like.setAttribute('aria-pressed', 'true');
+                aviso('Gracias por tu valoración positiva. Ha sido archivada sin leer.');
+            });
+
+            const dislike = botonAccion('👎', 'Mala respuesta', () => {
+                dislike.setAttribute('aria-pressed', 'true');
+                avisoSistema(`<strong>JIRA-LAG™:</strong> se ha abierto la incidencia <strong>ITQ-${azar(1000, 9999)}</strong> contra ti por "feedback negativo hacia un superior jerárquico". Prioridad: Bloqueante. Asignada a: ti.`);
+            });
+
+            const regenerar = botonAccion('🔄', 'Regenerar respuesta', async () => {
+                if (ocupado) return;
+                bloquear(true);
+                barra.querySelectorAll('button').forEach(b => b.disabled = true);
+                content.querySelectorAll('.msg-text, pre').forEach(el => el.remove());
+                const modelo = MODELOS[modeloActual];
+                const ind = document.createElement('div');
+                ind.innerHTML = '<div class="typing-indicator"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
+                content.prepend(ind);
+                await esperar(azar(900, 1800));
+                ind.remove();
+                const nueva = modelo.soloBaa ? sacar('baa')
+                    : '🔄 Respuesta regenerada (calidad: −40 %).\n\n' + sacar(Math.random() < 0.5 ? 'gaslighting' : 'chantal');
+                const t = document.createElement('div');
+                t.className = 'msg-text';
+                content.insertBefore(t, barra);
+                await escribir(t, modelo.erratas ? conErratas(nueva) : nueva, modelo.velocidad);
+                barra.querySelectorAll('button').forEach(b => b.disabled = false);
+                bloquear(false);
+            });
+
+            barra.append(copiar, like, dislike, regenerar);
+            content.appendChild(barra);
+        }
+
+        /* =====================================================
+           ENVÍO DE MENSAJES
+           ===================================================== */
+        function bloquear(si) {
+            ocupado = si;
+            userInput.disabled = si;
+            sendBtn.disabled = si;
+            if (!si && !limitBanner.hidden) {   // con el límite alcanzado, sigue bloqueado
+                userInput.disabled = true;
+                sendBtn.disabled = true;
+                return;
+            }
+            if (!si) { userInput.focus(); comprobarInput(); }
+        }
+
+        function comprobarInput() {
+            sendBtn.classList.toggle('active', userInput.value.trim().length > 0 && !ocupado);
+        }
+
+        async function enviarMensaje() {
+            const texto = userInput.value.trim();
+            if (texto === '' || ocupado || !limitBanner.hidden) return;
+
+            mensajeUsuario(texto);
+            mensajesUsuario.push(texto);
+            anadirAlHistorial(texto);
+            userInput.value = '';
+            bloquear(true);
+
+            const modelo = MODELOS[modeloActual];
+            let respuesta;
+            if (modelo.soloBaa) {
+                respuesta = sacar('baa');
+            } else if (mensajesUsuario.length >= 3 && Math.random() < 0.2) {
+                respuesta = citaMal();
+            } else {
+                respuesta = elegirRespuesta(texto);
+            }
+
+            await esperar(400);
+            mostrarEscribiendo();
+            await esperar(azar(modelo.pensar[0], modelo.pensar[1]));
+            quitarEscribiendo();
+
+            const content = crearFila('ai', '🐐');
+            await escribirRespuesta(content, respuesta, modelo);
+            if (modelo.erratas && Math.random() < 0.3) {
+                const extra = document.createElement('div');
+                extra.className = 'msg-text';
+                extra.style.color = '#888';
+                extra.textContent = '(perdona las erratas, me duele la cabeza)';
+                content.appendChild(extra);
+            }
+            anadirAcciones(content);
+            bloquear(false);
+
+            contarMensaje();
+        }
+
+        /* =====================================================
+           LÍMITE DE MENSAJES Y MODO GRATUITO
+           ===================================================== */
+        function contarMensaje() {
+            if (modoGratis > 0) {
+                modoGratis--;
+                if (modoGratis === 0) {
+                    elegirModelo(modeloAntesDeGratis, true);
+                    mensajesEnPlan = 0;
+                    aviso('Tu límite se ha restablecido. La cabra te perdona (por ahora).');
+                }
+                return;
+            }
+            mensajesEnPlan++;
+            if (mensajesEnPlan >= LIMITE_GRATIS) {
+                limitBanner.hidden = false;
+                userInput.disabled = true;
+                sendBtn.disabled = true;
+                bajarScroll();
+            }
+        }
+
+        function subscribePlus() {
+            alert('💳 Pago rechazado.\n\nTu tarjeta no tiene suficiente nivel de alcohol. Prueba a pagar con una botella de pacharán de verdad.');
+        }
+
+        function continueFree() {
+            limitBanner.hidden = true;
+            modeloAntesDeGratis = modeloActual;
+            modoGratis = MENSAJES_MODO_GRATIS;
+            elegirModelo('cabrito-mini', true);
+            bloquear(false);
+            aviso(`Modo gratuito: cabrito-mini activado durante ${MENSAJES_MODO_GRATIS} mensajes.`);
+        }
+
+        /* =====================================================
+           SELECTOR DE MODELO
+           ===================================================== */
+        function pintarMenuModelos() {
+            modelMenu.innerHTML = '';
+            for (const [clave, m] of Object.entries(MODELOS)) {
+                const li = document.createElement('li');
+                li.setAttribute('role', 'presentation');
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'model-option';
+                b.setAttribute('role', 'option');
+                b.setAttribute('aria-selected', String(clave === modeloActual));
+                b.innerHTML = `<strong>Goat-GPT ${m.nombre}</strong><span>${m.desc}</span>`;
+                b.addEventListener('click', () => { elegirModelo(clave); cerrarMenuModelos(); });
+                li.appendChild(b);
+                modelMenu.appendChild(li);
+            }
+        }
+
+        function elegirModelo(clave, forzado = false) {
+            if (!forzado && modoGratis > 0 && clave !== 'cabrito-mini') {
+                aviso('Ese modelo no está incluido en tu plan gratuito. Sigue disfrutando de cabrito-mini.');
+                return;
+            }
+            modeloActual = clave;
+            modelName.textContent = MODELOS[clave].nombre;
+            pintarMenuModelos();
+            if (!forzado) aviso(`Modelo cambiado a Goat-GPT ${MODELOS[clave].nombre}.`);
+        }
+
+        function abrirMenuModelos() {
+            pintarMenuModelos();
+            modelMenu.hidden = false;
+            modelBtn.setAttribute('aria-expanded', 'true');
+            const sel = modelMenu.querySelector('[aria-selected="true"]');
+            if (sel) sel.focus();
+        }
+        function cerrarMenuModelos() {
+            modelMenu.hidden = true;
+            modelBtn.setAttribute('aria-expanded', 'false');
+        }
+        modelBtn.addEventListener('click', () => modelMenu.hidden ? abrirMenuModelos() : cerrarMenuModelos());
+        document.addEventListener('click', e => {
+            if (!modelMenu.hidden && !e.target.closest('.model-picker')) cerrarMenuModelos();
+        });
+
+        /* =====================================================
+           HISTORIAL QUE SE LLENA SOLO
+           ===================================================== */
+        function anadirAlHistorial(mensaje) {
+            let base = mensaje.split(/\s+/).slice(0, 5).join(' ').replace(/[.,;:!?¿¡]+$/g, '').replace(/^[¿¡]+/, '');
+            base = recortar(base, 30);
+            const minus = base.charAt(0).toLowerCase() + base.slice(1);
+            const mayus = base.charAt(0).toUpperCase() + base.slice(1);
+            const plantillas = [
+                `${mayus} (fallido)`,
+                `Cómo ${minus} sin ser despedido`,
+                `${mayus}: informe para Mari Chantal`,
+                `Por qué «${minus}» es culpa tuya`,
+                `${mayus} (versión resaca)`,
+                `Escalado a la CTO: ${minus}`
+            ];
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'history-item new';
+            b.textContent = plantillas[azar(0, plantillas.length)];
+            b.addEventListener('click', () => triggerHistory(b));
+            historyList.prepend(b);
+            while (historyList.children.length > 10) historyList.lastElementChild.remove();
+        }
+
+        /* =====================================================
+           FUNCIONES DE SABOTAJE DEL MENÚ LATERAL
+           ===================================================== */
+        function triggerNewChat() {
+            cerrarSidebar();
+            avisoSistema("<strong>ADVERTENCIA DEL SISTEMA:</strong> Intentar evadir la conversación actual abriendo un 'New Chat' demuestra falta de resiliencia corporativa. Se ha descontado 1 día de tus vacaciones anuales.");
         }
 
         function triggerHistory(element) {
-            const chatName = element.innerText;
+            const chatName = element.textContent;
             const randomError = Math.floor(Math.random() * 3);
-
             if (randomError === 0) {
                 alert(`ERROR 404: El archivo "${chatName}" estaba manchado de Pacharán y el servidor se negó a leerlo.`);
             } else if (randomError === 1) {
@@ -380,97 +952,37 @@
             alert('⚙️ AJUSTES BLOQUEADOS.\n\nNo tienes nivel de autorización suficiente para modificar el nivel de sufrimiento de esta aplicación. Disfruta del caos.');
         }
 
-        /* LÓGICA DEL CHAT */
-        function checkInput() {
-            if (userInput.value.trim().length > 0) {
-                sendBtn.classList.add('active');
-            } else {
-                sendBtn.classList.remove('active');
-            }
+        /* =====================================================
+           MENÚ LATERAL EN MÓVIL
+           ===================================================== */
+        function abrirSidebar() {
+            sidebar.classList.add('open');
+            sidebarOverlay.classList.add('open');
+            menuBtn.setAttribute('aria-expanded', 'true');
         }
-
-        function handleKeyPress(e) {
-            if (e.key === 'Enter') {
-                sendMessage();
-            }
+        function cerrarSidebar() {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
         }
+        menuBtn.addEventListener('click', () => sidebar.classList.contains('open') ? cerrarSidebar() : abrirSidebar());
+        sidebarOverlay.addEventListener('click', cerrarSidebar);
 
-        function appendMessage(text, sender) {
-            const row = document.createElement('div');
-            row.classList.add('message-row', sender);
+        /* =====================================================
+           TECLADO E INICIO
+           ===================================================== */
+        userInput.addEventListener('input', comprobarInput);
+        userInput.addEventListener('keydown', e => {
+            if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); enviarMensaje(); }
+        });
+        sendBtn.addEventListener('click', enviarMensaje);
+        document.addEventListener('keydown', e => {
+            if (e.key !== 'Escape') return;
+            if (!modelMenu.hidden) { cerrarMenuModelos(); modelBtn.focus(); }
+            else if (sidebar.classList.contains('open')) cerrarSidebar();
+        });
 
-            const avatar = document.createElement('div');
-            avatar.classList.add('avatar', sender);
-            avatar.innerText = sender === 'user' ? 'U' : '🐐';
-
-            const content = document.createElement('div');
-            content.classList.add('message-content');
-
-            row.appendChild(avatar);
-            row.appendChild(content);
-            chatWindow.appendChild(row);
-            chatWindow.scrollTop = chatWindow.scrollHeight;
-
-            if (sender === 'ai') {
-                typewriterEffect(content, text, 18);
-            } else {
-                content.textContent = text;
-            }
-        }
-
-        function showTyping() {
-            const row = document.createElement('div');
-            row.classList.add('message-row', 'ai');
-            row.id = 'typing-indicator-row';
-
-            const avatar = document.createElement('div');
-            avatar.classList.add('avatar', 'ai');
-            avatar.innerText = '🐐';
-
-            const content = document.createElement('div');
-            content.classList.add('message-content');
-
-            const typing = document.createElement('div');
-            typing.classList.add('typing-indicator');
-            typing.innerHTML = '<div class="dot"></div><div class="dot"></div><div class="dot"></div>';
-
-            content.appendChild(typing);
-            row.appendChild(avatar);
-            row.appendChild(content);
-            chatWindow.appendChild(row);
-            chatWindow.scrollTop = chatWindow.scrollHeight;
-        }
-
-        function removeTyping() {
-            const row = document.getElementById('typing-indicator-row');
-            if (row) {
-                row.remove();
-            }
-        }
-
-        function sendMessage() {
-            const text = userInput.value.trim();
-            if (text === "") return;
-
-            appendMessage(text, 'user');
-            userInput.value = "";
-            checkInput();
-            userInput.disabled = true;
-
-            setTimeout(() => {
-                showTyping();
-            }, 500);
-
-            const thinkingTime = Math.floor(Math.random() * 2000) + 1500;
-
-            setTimeout(() => {
-                removeTyping();
-                const response = goatResponses[Math.floor(Math.random() * goatResponses.length)];
-                appendMessage(response, 'ai');
-                userInput.disabled = false;
-                userInput.focus();
-            }, thinkingTime);
-        }
+        pintarMenuModelos();
     </script>
 </body>
 </html>

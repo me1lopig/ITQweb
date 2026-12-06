@@ -109,7 +109,15 @@ El "Des-Workspace Enterprise" del ITQ: un portal de aplicaciones corporativas en
 
 `Goat_GPT_2/index.html` (un solo archivo con su propio CSS y JS)
 
-Una imitación de la interfaz de ChatGPT en la que la IA del ITQ responde con unas 80 frases de *gaslighting* corporativo, revisiones de código despiadadas y amenazas de Mari Chantal, con efecto de escritura letra a letra. Los botones de nuevo chat, historial y ajustes también tienen sorpresa.
+Una imitación de la interfaz de ChatGPT en la que la IA del ITQ **te escucha atentamente para ignorarte mejor**. Tiene casi 100 respuestas de *gaslighting* corporativo, revisiones de código despiadadas y amenazas de Mari Chantal, escritas letra a letra.
+
+- **Responde según el tema**: saludos, temas de RRHH (aumento, vacaciones, contrato…), preguntas técnicas (a veces con un "bloque de código" de regalo), urgencias, agradecimientos y temas del ITQ. Nunca repite una respuesta hasta agotar su categoría.
+- **Gaslighting con tus propias palabras**: de vez en cuando cita mal lo que escribiste antes.
+- **Selector de modelo**: *Goat-GPT 4.0*, *4.0-resaca* (lento y con erratas) y *cabrito-mini* (solo dice BAAA).
+- **Botones bajo cada respuesta**: 📋 copiar (copia "BAAAA"), 👍, 👎 (abre una incidencia en Jira-Lag™ contra ti) y 🔄 regenerar (da una respuesta peor).
+- **Límite de mensajes falso**: a los 8 mensajes te ofrece Goat-GPT Plus por una botella de pacharán al mes, o seguir gratis con cabrito-mini.
+- **Historial que se llena solo** con títulos absurdos sacados de tus mensajes.
+- Funciona en móvil, con la barra lateral plegable tras el botón ☰.
 
 > La web principal enlaza a la copia desplegada en <https://goatgpt.netlify.app/>.
 
@@ -189,7 +197,7 @@ Object.keys(localStorage).filter(k => k.startsWith('itq_')).forEach(k => localSt
 Añade un bloque `if (lowerCmd === 'mi-comando') { … return; }` en `executeCommand()`, antes del *fallback* del KERNEL PANIC, y documéntalo en la ayuda de `help`.
 
 ### Una respuesta nueva para Goat-GPT
-Añade una cadena al array `goatResponses` de `Goat_GPT_2/index.html`.
+Añade una cadena a la categoría que corresponda del objeto `RESPUESTAS` en `Goat_GPT_2/index.html`: `lore`, `gaslighting`, `tech`, `chantal`, `saludo`, `gracias`, `urgente` o `baa`. Para una respuesta con código, añade `{ text: '…', code: '…' }` a `RESPUESTAS.codigo`. Las palabras clave que eligen cada categoría están en `TEMAS`.
 
 ---
 
