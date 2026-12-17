@@ -16,6 +16,7 @@ Está inspirada en el canal de YouTube **[ITQuentar](https://www.youtube.com/@IT
 - **ITQ Hub**: el botón de cancelar ya no se puede pulsar. Huye antes de que el puntero lo toque, salta a cualquier sitio de la ventana y tampoco se activa con el teclado.
 - **Blog**: nuevo artículo destacado, *Lanzamos el Campus PACHAROS*, también en portada.
 - **Muro de la Vergüenza**: nuevos commits de La Cabra y la Dra. Mari Chantal sobre los lanzamientos.
+- **Web principal**: el Muro de la Vergüenza recupera su título, «Modo Resaca» ya no tapa el logo, los botones del hero se alinean, el texto rojo cumple el contraste WCAG AA, `fundadora.jpg` pasa de 2,4 MB a 125 KB y `favicon.ico` deja de estar vacío.
 - **Repositorio**: deja de publicarse en GitHub Pages y queda solo como almacén. Los enlaces internos usan rutas relativas y se ha retirado `sitemap.xml`.
 
 ---
