@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PACHAROS: el campus virtual de formación obligatoria del Instituto Tecnológico de Quentar. Vídeos que no se pueden saltar, test imposibles y certificados que no valen para nada.">
+    <meta property="og:title" content="PACHAROS | Campus Virtual del ITQ">
+    <meta property="og:description" content="Plataforma de Aprendizaje Corporativo Hostil, Adoctrinamiento y Reciclaje Obligatorio Supervisado.">
+    <meta property="og:image" content="https://me1lopig.github.io/ITQweb/fundadora.jpg">
+    <meta property="og:url" content="https://me1lopig.github.io/ITQweb/Campus/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>PACHAROS | Campus Virtual del ITQ</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <style>
+        :root {
+            --itq-red: #8b0029;
+            --itq-red-dark: #5e001c;
+            --navy: #14213d;
+            --navy-2: #1d2d50;
+            --gold: #f2a900;
+            --bg: #f3f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --ok: #15803d;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg); color: var(--text); min-height: 100vh;
+        }
+        a { color: var(--itq-red); }
+        button { font-family: inherit; }
+
+        /* ---------- BANDA DE CUMPLIMIENTO ---------- */
+        .compliance-bar {
+            background: var(--itq-red); color: #fff; font-size: 13px; padding: 8px 20px;
+            display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; text-align: center;
+        }
+        .compliance-bar strong { font-variant-numeric: tabular-nums; }
+
+        /* ---------- CABECERA ---------- */
+        header {
+            background: #fff; border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; gap: 12px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand-logo { font-size: 28px; line-height: 1; display: flex; align-items: flex-end; white-space: nowrap; }
+        .brand-name { font-weight: 800; letter-spacing: 2px; font-size: 20px; color: var(--navy); }
+        .brand-sub { font-size: 11px; color: var(--muted); max-width: 330px; line-height: 1.3; }
+        .header-right { display: flex; align-items: center; gap: 16px; font-size: 14px; color: var(--muted); }
+        .bell { position: relative; background: none; border: none; font-size: 20px; cursor: pointer; padding: 4px; }
+        .bell-count {
+            position: absolute; top: -4px; right: -8px; background: var(--itq-red); color: #fff;
+            font-size: 10px; font-weight: 700; border-radius: 10px; padding: 1px 5px; font-variant-numeric: tabular-nums;
+        }
+        .avatar { width: 32px; height: 32px; border-radius: 50%; background: #cbd5e1; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #475569; }
+        .back-link { color: var(--muted); text-decoration: none; font-size: 13px; }
+        .back-link:hover { color: var(--itq-red); }
+
+        /* ---------- ESTRUCTURA ---------- */
+        .layout { display: flex; min-height: calc(100vh - 110px); }
+        nav.sidebar { width: 230px; background: var(--navy); color: #cbd5e1; padding: 20px 12px; flex-shrink: 0; }
+        .nav-item {
+            display: flex; align-items: center; gap: 10px; width: 100%; background: none; border: none; color: inherit;
+            padding: 11px 14px; border-radius: 8px; font-size: 14px; cursor: pointer; text-align: left;
+        }
+        .nav-item:hover { background: var(--navy-2); color: #fff; }
+        .nav-item.active { background: var(--itq-red); color: #fff; font-weight: 600; }
+        .nav-badge { margin-left: auto; background: var(--gold); color: var(--navy); border-radius: 10px; font-size: 11px; font-weight: 700; padding: 1px 7px; }
+        .sidebar-foot { margin-top: 30px; padding: 14px; font-size: 12px; line-height: 1.5; border-top: 1px solid var(--navy-2); color: #94a3b8; }
+        main { flex: 1; padding: 30px 4%; min-width: 0; }
+        .view { display: none; }
+        .view.active { display: block; }
+        h1 { font-size: 26px; margin: 0 0 6px; }
+        .lead { color: var(--muted); margin: 0 0 26px; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+        .btn {
+            background: var(--itq-red); color: #fff; border: none; border-radius: 8px; padding: 10px 18px;
+            font-weight: 600; font-size: 14px; cursor: pointer;
+        }
+        .btn:hover { background: var(--itq-red-dark); }
+        .btn.secondary { background: #e2e8f0; color: #334155; }
+        .btn.secondary:hover { background: #cbd5e1; }
+        .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+
+        /* ---------- PANEL ---------- */
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 26px; }
+        .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+        .stat-value { font-size: 26px; font-weight: 800; margin-top: 6px; font-variant-numeric: tabular-nums; }
+        .stat-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+        .stat-value.bad { color: var(--itq-red); }
+        .ring { --p: 12; width: 64px; height: 64px; border-radius: 50%; float: right;
+            background: conic-gradient(var(--itq-red) calc(var(--p) * 1%), #e2e8f0 0); display: grid; place-items: center; }
+        .ring::after { content: attr(data-label); width: 48px; height: 48px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+
+        .section-h { font-size: 18px; margin: 10px 0 14px; }
+        .courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+        .course { display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden; }
+        .course-top { display: flex; gap: 12px; align-items: flex-start; }
+        .course-icon { font-size: 30px; }
+        .course h3 { font-size: 16px; margin: 0 0 4px; }
+        .course p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.5; }
+        .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; margin-right: 4px; }
+        .tag.obl { background: #fde2e7; color: var(--itq-red); }
+        .tag.opt { background: #e0f2fe; color: #075985; }
+        .tag.lock { background: #e2e8f0; color: #475569; }
+        .bar { height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+        .bar > span { display: block; height: 100%; background: var(--itq-red); }
+        .course-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+        .course .btn { margin-top: auto; }
+        .course.locked { opacity: .75; }
+
+        /* ---------- REPRODUCTOR ---------- */
+        .player-wrap { max-width: 900px; }
+        .player { background: #0b1220; border-radius: 12px; overflow: hidden; color: #fff; }
+        .screen { aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; text-align: center; position: relative; }
+        .slide-count { position: absolute; top: 12px; left: 16px; font-size: 12px; color: #94a3b8; }
+        .watermark { position: absolute; bottom: 12px; right: 16px; font-size: 11px; color: #475569; }
+        .slide-text { font-size: clamp(16px, 2.4vw, 24px); max-width: 640px; line-height: 1.5; }
+        .slide-big { font-size: 54px; margin-bottom: 14px; }
+        .controls { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #111a2e; flex-wrap: wrap; }
+        .ctrl { background: none; border: 1px solid #334155; color: #fff; border-radius: 6px; padding: 6px 10px; cursor: pointer; font-size: 13px; }
+        .seek { flex: 1; min-width: 120px; height: 8px; background: #334155; border-radius: 4px; cursor: pointer; position: relative; }
+        .seek > span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--gold); border-radius: 4px; }
+        .time { font-size: 13px; font-variant-numeric: tabular-nums; color: #cbd5e1; }
+        select.ctrl { background: #111a2e; }
+        .player-info { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+        .player-info p { margin: 0; color: var(--muted); font-size: 13px; }
+
+        /* ---------- TEST ---------- */
+        .quiz { max-width: 760px; }
+        .quiz-head { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+        .quiz-timer { font-weight: 700; color: var(--itq-red); font-variant-numeric: tabular-nums; }
+        .question { font-size: 18px; font-weight: 600; margin: 0 0 18px; }
+        .options { display: grid; gap: 10px; }
+        .option {
+            text-align: left; background: #fff; border: 2px solid var(--border); border-radius: 10px; padding: 14px 16px;
+            font-size: 15px; cursor: pointer; color: var(--text);
+        }
+        .option:hover { border-color: var(--itq-red); }
+        .result { text-align: center; }
+        .grade { font-size: 64px; font-weight: 800; color: var(--itq-red); font-variant-numeric: tabular-nums; }
+
+        /* ---------- RANKING ---------- */
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+        th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+        td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        tr.me { background: #fff1f3; font-weight: 700; }
+        .badges { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+        .badge { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: flex; gap: 10px; align-items: center; font-size: 13px; max-width: 260px; }
+        .badge b { display: block; }
+        .badge .ico { font-size: 26px; }
+
+        /* ---------- FORO ---------- */
+        .thread { margin-bottom: 14px; }
+        .post { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
+        .post:first-of-type { border-top: none; }
+        .post .who { font-weight: 700; font-size: 14px; }
+        .post .when { font-size: 12px; color: var(--muted); margin-left: 6px; font-weight: 400; }
+        .post .txt { font-size: 14px; margin-top: 4px; line-height: 1.5; }
+        .post .pend { font-size: 12px; color: var(--itq-red); margin-top: 4px; }
+        .forum-form textarea, .survey textarea, input[type=text] {
+            width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font: inherit; font-size: 14px;
+        }
+        .forum-form textarea { min-height: 80px; margin: 8px 0; }
+
+        /* ---------- ENCUESTA ---------- */
+        .survey { max-width: 700px; }
+        .survey-q { margin-bottom: 22px; }
+        .survey-q label { display: block; font-weight: 600; margin-bottom: 8px; }
+        .slider-row { display: flex; align-items: center; gap: 12px; }
+        .slider-row input { flex: 1; accent-color: var(--itq-red); }
+        .slider-val { font-weight: 800; font-size: 20px; width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+        .survey textarea { min-height: 90px; }
+        .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+        /* ---------- CERTIFICADO ---------- */
+        .cert {
+            max-width: 760px; background: #fffdf6; border: 10px double var(--gold); padding: 40px 36px; text-align: center;
+            font-family: Georgia, "Times New Roman", serif; position: relative; overflow: hidden; margin-top: 18px;
+        }
+        .cert h2 { font-size: 30px; margin: 6px 0; color: var(--navy); letter-spacing: 1px; }
+        .cert .cert-name { font-size: 28px; font-style: italic; border-bottom: 1px solid #94a3b8; display: inline-block; padding: 0 20px 4px; margin: 14px 0; min-width: 260px; }
+        .cert p { line-height: 1.6; }
+        .cert .stamp {
+            display: inline-block; margin-top: 26px; transform: rotate(-5deg);
+            border: 4px solid rgba(139,0,41,.55); color: rgba(139,0,41,.55); font-family: inherit; font-weight: 800;
+            font-size: 17px; padding: 6px 14px; letter-spacing: 2px; white-space: nowrap; pointer-events: none; background: rgba(255,253,246,.6);
+        }
+        .signatures { display: flex; justify-content: space-around; margin-top: 30px; gap: 20px; flex-wrap: wrap; font-size: 13px; }
+        .signatures div { border-top: 1px solid #94a3b8; padding-top: 6px; min-width: 180px; }
+        .signatures .sig { font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive; font-style: italic; font-size: 26px; display: block; margin-bottom: 4px; }
+        .cert-form { display: flex; gap: 10px; max-width: 760px; flex-wrap: wrap; }
+        .cert-form input { flex: 1; min-width: 200px; }
+
+        /* ---------- MODAL Y AVISOS ---------- */
+        .overlay { position: fixed; inset: 0; background: rgba(15,23,42,.6); display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
+        .overlay.open { display: flex; }
+        .modal { background: #fff; border-radius: 14px; padding: 26px; max-width: 460px; width: 100%; text-align: center; }
+        .modal h3 { margin: 0 0 10px; }
+        .modal p { color: var(--muted); line-height: 1.6; font-size: 14px; }
+        .modal-actions { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+        .big-count { font-size: 46px; font-weight: 800; color: var(--itq-red); font-variant-numeric: tabular-nums; }
+        .toasts { position: fixed; bottom: 18px; right: 18px; display: flex; flex-direction: column; gap: 10px; z-index: 60; max-width: 360px; }
+        .toast { background: var(--navy); color: #fff; padding: 12px 16px; border-radius: 10px; font-size: 13px; line-height: 1.5; box-shadow: 0 10px 20px rgba(0,0,0,.2); border-left: 4px solid var(--gold); }
+
+        footer { text-align: center; font-size: 12px; color: var(--muted); padding: 20px; border-top: 1px solid var(--border); background: #fff; }
+
+        @media (max-width: 800px) {
+            .layout { flex-direction: column; }
+            nav.sidebar { width: 100%; padding: 8px; display: flex; overflow-x: auto; gap: 4px; }
+            .nav-item { white-space: nowrap; width: auto; padding: 9px 12px; }
+            .sidebar-foot { display: none; }
+            .brand-sub, .user-name { display: none; }
+            header { padding: 10px 14px; }
+            main { padding: 20px 14px; }
+            .cert { padding: 28px 16px; }
+        }
+        @media print {
+            body * { visibility: hidden; }
+            #cert, #cert * { visibility: visible; }
+            #cert { position: absolute; left: 0; top: 0; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="compliance-bar" role="status">
+        ⚠️ Formación obligatoria «<span id="due-course">Ciberseguridad</span>» vence en <strong id="due-clock">00:59</strong>.
+        El incumplimiento se notificará a RRHH, a La Cabra y a tu madre.
+    </div>
+
+    <header>
+        <div class="brand">
+            <span class="brand-logo" aria-hidden="true"><svg class="faro" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2 L4 6 L4 10 Z M20 2 L36 6 L36 10 Z" fill="#f2a900" opacity=".55"/><rect x="15" y="4" width="10" height="7" rx="1" fill="#f2a900"/><path d="M14 11 H26 L28 46 H12 Z" fill="#fff" stroke="#14213d" stroke-width="1.5"/><path d="M13.6 19 H26.4 L26.9 27 H13.1 Z M12.8 34 H27.2 L27.6 41 H12.4 Z" fill="#8b0029"/><rect x="9" y="45" width="22" height="3" rx="1" fill="#14213d"/></svg>🐐</span>
+            <div>
+                <div class="brand-name">PACHAROS</div>
+                <div class="brand-sub">Plataforma de Aprendizaje Corporativo Hostil, Adoctrinamiento y Reciclaje Obligatorio Supervisado</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="../" class="back-link">← Volver al ITQ</a>
+            <button class="bell" id="bell" aria-label="Notificaciones">🔔<span class="bell-count" id="bell-count">7</span></button>
+            <span class="user-name">Infeliz Empleado #4029</span>
+            <span class="avatar">U</span>
+        </div>
+    </header>
+
+    <div class="layout">
+        <nav class="sidebar" aria-label="Secciones del campus">
+            <button class="nav-item active" data-view="panel">🏠 Mi panel</button>
+            <button class="nav-item" data-view="cursos">📚 Mis cursos <span class="nav-badge">6</span></button>
+            <button class="nav-item" data-view="ranking">🏆 Ranking</button>
+            <button class="nav-item" data-view="foro">💬 Foro</button>
+            <button class="nav-item" data-view="encuesta">📝 Encuesta <span class="nav-badge">!</span></button>
+            <button class="nav-item" data-view="certificados">🎓 Certificados</button>
+            <div class="sidebar-foot">
+                El faro del conocimiento del ITQ. Ilumina tu camino profesional... con la luz apagada para ahorrar costes.
+            </div>
+        </nav>
+
+        <main>
+            <!-- ===== PANEL ===== -->
+            <section class="view active" id="view-panel">
+                <h1>Hola de nuevo, Infeliz Empleado #4029</h1>
+                <p class="lead">Tu formación es nuestra prioridad. Tu tiempo libre, también.</p>
+
+                <div class="stats">
+                    <div class="card">
+                        <div class="ring" id="ring" style="--p:12" data-label="12%"></div>
+                        <div class="stat-label">Cumplimiento formativo</div>
+                        <div class="stat-value bad" id="compliance-value">12%</div>
+                        <div class="stat-note">Mínimo exigido: 110%</div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-label">Horas de formación este año</div>
+                        <div class="stat-value">3 h 12 min</div>
+                        <div class="stat-note">Fuera de tu jornada, como manda el convenio del ITQ</div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-label">Racha de días seguidos</div>
+                        <div class="stat-value">0 🔥</div>
+                        <div class="stat-note">Se ha reiniciado porque has parpadeado</div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-label">Puntos de Sumisión</div>
+                        <div class="stat-value" id="points-panel">12</div>
+                        <div class="stat-note">Bajan solos. Es por tu bien.</div>
+                    </div>
+                </div>
+
+                <h2 class="section-h">Continúa donde lo dejaste (y donde lo dejarás otra vez)</h2>
+                <div class="courses" id="courses-panel"></div>
+            </section>
+
+            <!-- ===== CURSOS ===== -->
+            <section class="view" id="view-cursos">
+                <h1>Mis cursos</h1>
+                <p class="lead">Itinerario formativo asignado por la Dirección. No se aceptan devoluciones ni preguntas.</p>
+                <div class="courses" id="courses-all"></div>
+            </section>
+
+            <!-- ===== REPRODUCTOR ===== -->
+            <section class="view" id="view-player">
+                <div class="player-wrap">
+                    <button class="btn secondary" data-goto="cursos">← Mis cursos</button>
+                    <h1 id="player-title" style="margin-top:16px">Curso</h1>
+                    <p class="lead" id="player-lead">Unidad 1 de 1 · Vídeo obligatorio · No se puede adelantar</p>
+
+                    <div class="player">
+                        <div class="screen">
+                            <span class="slide-count" id="slide-count">Diapositiva 1 de 312</span>
+                            <div class="slide-big" id="slide-icon">🐐</div>
+                            <div class="slide-text" id="slide-text">Pulsa ▶ para comenzar tu formación obligatoria.</div>
+                            <span class="watermark">Contenido propiedad del ITQ · Grabado en una sola toma, sin guion</span>
+                        </div>
+                        <div class="controls">
+                            <button class="ctrl" id="play-btn" aria-label="Reproducir">▶</button>
+                            <div class="seek" id="seek" role="slider" aria-label="Progreso del vídeo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="seek-fill" style="width:0%"></span></div>
+                            <span class="time" id="time">00:00 / 47:13</span>
+                            <select class="ctrl" id="speed" aria-label="Velocidad">
+                                <option value="0.25">0,25×</option>
+                                <option value="0.5" selected>0,5×</option>
+                                <option value="1">1× (Premium)</option>
+                                <option value="2">2× (Directivos)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="player-info">
+                        <p>🔒 La evaluación se desbloquea al ver el 100&nbsp;% del vídeo con la pestaña activa y la mirada fija.</p>
+                        <button class="btn" id="to-quiz" disabled>Ir a la evaluación</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== TEST ===== -->
+            <section class="view" id="view-quiz">
+                <div class="quiz">
+                    <h1 id="quiz-title">Evaluación</h1>
+                    <p class="lead">Intento 1 de 1. Las respuestas correctas pueden variar de posición por motivos de seguridad.</p>
+                    <div class="card" id="quiz-box"></div>
+                </div>
+            </section>
+
+            <!-- ===== RANKING ===== -->
+            <section class="view" id="view-ranking">
+                <h1>Ranking de Sumisión</h1>
+                <p class="lead">La competitividad sana entre compañeros es uno de nuestros valores. La otra es la vigilancia.</p>
+                <div class="card">
+                    <table>
+                        <thead><tr><th>#</th><th>Empleado</th><th>Departamento</th><th style="text-align:right">Puntos de Sumisión</th></tr></thead>
+                        <tbody id="ranking-body"></tbody>
+                    </table>
+                </div>
+                <h2 class="section-h" style="margin-top:28px">Tus insignias</h2>
+                <div class="badges">
+                    <div class="badge"><span class="ico">🪑</span><span><b>Asistente pasivo</b>Has estado presente. Físicamente.</span></div>
+                    <div class="badge"><span class="ico">⏸️</span><span><b>Pausador compulsivo</b>Pausaste un vídeo obligatorio. Queda registrado.</span></div>
+                    <div class="badge"><span class="ico">🐑</span><span><b>Miembro del rebaño</b>Seguiste a la mayoría sin preguntar. Bien.</span></div>
+                    <div class="badge"><span class="ico">🔒</span><span><b>Excelencia</b>Insignia bloqueada. Requiere haber nacido en la Dirección.</span></div>
+                </div>
+            </section>
+
+            <!-- ===== FORO ===== -->
+            <section class="view" id="view-foro">
+                <h1>Foro del campus</h1>
+                <p class="lead">Un espacio seguro para resolver dudas. Todas las intervenciones se archivan para tu evaluación de desempeño.</p>
+                <div id="forum"></div>
+                <div class="card forum-form">
+                    <label for="forum-text"><b>Publicar una duda</b></label>
+                    <textarea id="forum-text" placeholder="Escribe tu duda. Recuerda: no existen preguntas tontas, solo empleados tontos."></textarea>
+                    <button class="btn" id="forum-send">Publicar</button>
+                </div>
+            </section>
+
+            <!-- ===== ENCUESTA ===== -->
+            <section class="view" id="view-encuesta">
+                <div class="survey">
+                    <h1>Encuesta de satisfacción obligatoria</h1>
+                    <p class="lead">Tu opinión es muy importante para nosotros. Por eso la hemos rellenado parcialmente por ti.</p>
+                    <div class="card">
+                        <div class="survey-q">
+                            <label for="s1">¿Cómo valoras la calidad de los contenidos?</label>
+                            <div class="slider-row"><input type="range" id="s1" min="0" max="10" value="10"><span class="slider-val" id="s1v">10</span></div>
+                        </div>
+                        <div class="survey-q">
+                            <label for="s2">¿Recomendarías PACHAROS a un compañero (aunque no te caiga bien)?</label>
+                            <div class="slider-row"><input type="range" id="s2" min="0" max="10" value="10"><span class="slider-val" id="s2v">10</span></div>
+                        </div>
+                        <div class="survey-q">
+                            <label for="s3">¿Cuánto ha mejorado tu productividad tras la formación?</label>
+                            <div class="slider-row"><input type="range" id="s3" min="0" max="10" value="10"><span class="slider-val" id="s3v">10</span></div>
+                        </div>
+                        <div class="survey-q">
+                            <label for="s-text">Comentarios (sé sincero)</label>
+                            <textarea id="s-text" placeholder="Escribe aquí tus comentarios constructivos..."></textarea>
+                            <div class="hint">✨ Corrector de tono corporativo activado: tus comentarios se mejoran mientras escribes.</div>
+                        </div>
+                        <button class="btn" id="survey-send">Enviar encuesta</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== CERTIFICADOS ===== -->
+            <section class="view" id="view-certificados">
+                <h1>Mis certificados</h1>
+                <p class="lead">No has aprobado nada, pero te certificamos la asistencia. Escribe tu nombre tal como quieras que no lo reconozca nadie.</p>
+                <div class="cert-form">
+                    <input type="text" id="cert-name-input" maxlength="60" placeholder="Tu nombre completo" aria-label="Tu nombre completo">
+                    <button class="btn" id="cert-download">Descargar certificado (49,99&nbsp;€)</button>
+                </div>
+                <div class="cert" id="cert">
+                    <div style="font-size:40px" aria-hidden="true"><svg class="faro" viewBox="0 0 40 48" width="40" height="48" aria-hidden="true"><path d="M20 2 L4 6 L4 10 Z M20 2 L36 6 L36 10 Z" fill="#f2a900" opacity=".55"/><rect x="15" y="4" width="10" height="7" rx="1" fill="#f2a900"/><path d="M14 11 H26 L28 46 H12 Z" fill="#fff" stroke="#14213d" stroke-width="1.5"/><path d="M13.6 19 H26.4 L26.9 27 H13.1 Z M12.8 34 H27.2 L27.6 41 H12.4 Z" fill="#8b0029"/><rect x="9" y="45" width="22" height="3" rx="1" fill="#14213d"/></svg>🐐</div>
+                    <div style="letter-spacing:3px;font-size:12px;color:#64748b">INSTITUTO TECNOLÓGICO DE QUENTAR · CAMPUS PACHAROS</div>
+                    <h2>CERTIFICADO DE ASISTENCIA</h2>
+                    <div style="font-size:13px;color:#64748b">(física, que no mental)</div>
+                    <p>Se certifica que</p>
+                    <div class="cert-name" id="cert-name">Infeliz Empleado #4029</div>
+                    <p>ha permanecido conectado/a a la formación «<b id="cert-course">Liderazgo Vertical: Obedecer con Proactividad</b>»<br>
+                    durante un total de <b>47 minutos y 13 segundos</b>, sin aprovechamiento acreditado,<br>
+                    con una calificación final de <b id="cert-grade">4,99</b> (rozando la gloria).</p>
+                    <div class="signatures">
+                        <div><span class="sig">Mari Chantal</span>Dra. Mari Chantal<br>Chief Visionary Dictator</div>
+                        <div><span class="sig">Beeeh</span>La Cabra<br>CTO</div>
+                    </div>
+                    <div class="stamp">NO VÁLIDO · NI LEGAL NI MORALMENTE</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        © 2026 ITQ · Campus PACHAROS. Formación bonificada por el Fondo de Pacharán. · <a href="../">Volver a la web del ITQ</a> · <a href="../Portal_v02/">ITQ Hub</a>
+    </footer>
+
+    <!-- MODAL GENÉRICO -->
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal">
+            <h3 id="modal-title">Aviso</h3>
+            <div id="modal-body"></div>
+            <div class="modal-actions" id="modal-actions"></div>
+        </div>
+    </div>
+
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+
+    <script>
+        // ================== DATOS ==================
+        const GENERICAS = [
+            { q: '¿Cuál es el principal valor del ITQ?', ok: 'La formación continua de las personas',
+              ko: ['El pacharán', 'La obediencia ciega', 'La Cabra'] },
+            { q: 'Si no entiendes algo de este curso, debes:', ok: 'Preguntar a tu tutor',
+              ko: ['Volver a ver el vídeo de 47 minutos', 'Asumir que es culpa tuya', 'Balar en voz baja'] }
+        ];
+
+        const CURSOS = [
+            { id: 'ciber', icon: '🔐', title: 'Ciberseguridad: no hagas clic en nada (salvo en este curso)', oblig: true, progress: 3,
+              desc: 'Aprende a detectar el phishing, salvo cuando lo envía la Dirección.', due: 'Vence hoy',
+              slides: ['Bienvenido al módulo de Ciberseguridad. Este vídeo no se puede saltar por motivos de seguridad.',
+                       'Regla n.º 1: nunca compartas tu contraseña. Salvo con La Cabra, que la necesita para auditar.',
+                       'Un correo urgente de la Dirección pidiendo tus credenciales es phishing. O una evaluación sorpresa. Nunca lo sabrás.',
+                       'Recuerda: el eslabón más débil de la seguridad eres tú. Lo dice tu evaluación de desempeño.'],
+              quiz: [
+                { q: 'Recibes un correo de «Mari Chantal» pidiendo tu contraseña. ¿Qué haces?', ok: 'Lo reporto como phishing',
+                  ko: ['Se la mando: es la jefa', 'Le mando también la del banco, por si acaso', 'Respondo con un balido'] },
+                { q: 'Una contraseña segura es:', ok: 'Larga, única y guardada en un gestor de contraseñas',
+                  ko: ['pacharan123', 'El nombre de la CTO', 'La misma para todo, por coherencia corporativa'] },
+                { q: '¿Qué indica el candado en la barra del navegador?', ok: 'Que la conexión está cifrada',
+                  ko: ['Que RRHH ha bloqueado tus vacaciones', 'Que La Cabra está durmiendo', 'Que este curso no se puede saltar'] } ] },
+            { id: 'prl', icon: '🦺', title: 'PRL Caprino: prevención de riesgos laborales con rumiantes', oblig: true, progress: 12,
+              desc: 'Normativa básica para convivir con la CTO sin perder un dedo (ni la dignidad).', due: 'Vence mañana',
+              slides: ['Módulo 1: Identificación de riesgos. El principal riesgo de tu puesto eres tú.',
+                       'La Cabra puede morder cables de alta tensión. No es un incidente: es su forma de liderar.',
+                       'Postura correcta frente al ordenador: espalda recta, mirada fija y cero quejas.',
+                       'En caso de evacuación, sal en orden. Primero la Dirección, después el pacharán y, por último, tú.'],
+              quiz: [
+                { q: '¿Qué debes hacer si La Cabra muerde un cable de alta tensión?', ok: 'Cortar la corriente y avisar a mantenimiento',
+                  ko: ['Felicitarla por su iniciativa', 'Abrir un ticket en Jira-Lag™ y esperar', 'Grabarlo para las redes corporativas'] },
+                { q: 'El equipo de protección individual obligatorio en el ITQ es:', ok: 'Casco y calzado de seguridad',
+                  ko: ['Petaca de pacharán homologada', 'Cencerro identificativo', 'Sonrisa reglamentaria'] },
+                { q: 'Ante un incendio en la sala de servidores:', ok: 'Evacuar por la salida de emergencia',
+                  ko: ['Salvar primero el pacharán', 'Seguir en la reunión de 4 horas', 'Echarle la culpa al becario'] } ] },
+            { id: 'etica', icon: '⚖️', title: 'Código Ético del Pacharán (Compliance)', oblig: true, progress: 0,
+              desc: 'Todo lo que la Dirección no cumple, explicado para que lo cumplas tú.', due: 'Vencido hace 3 días',
+              slides: ['El Código Ético del ITQ se basa en tres pilares: transparencia, integridad y que no te pillen.',
+                       'Los regalos de proveedores deben declararse. Y entregarse a la Dirección, que los custodiará con cariño.',
+                       'El canal de denuncias es 100 % anónimo. Basta con indicar tu nombre, DNI y departamento.',
+                       'Incumplir este código supone sanciones. Cumplirlo, también, pero más pequeñas.'],
+              quiz: [
+                { q: 'Un proveedor te regala una caja de pacharán. Tú:', ok: 'Lo declaro según la política de regalos',
+                  ko: ['Me la bebo en la reunión de equipo', 'Se la entrego a la Dirección (obligatorio)', 'La subasto en HerdMatch'] },
+                { q: '¿Quién puede saltarse el Código Ético?', ok: 'Nadie',
+                  ko: ['La Dirección', 'La Cabra', 'Quien pague la tasa de exención (49,99 €)'] },
+                { q: 'El canal de denuncias del ITQ debe:', ok: 'Proteger a la persona que denuncia',
+                  ko: ['Enviar tu nombre a la Dirección por eficiencia', 'Estar en el despacho de la CEO', 'Ser La Cabra con una libreta'] } ] },
+            { id: 'procras', icon: '🛋️', title: 'Máster en Procrastinación Productiva', oblig: false, progress: 99,
+              desc: 'El único curso que nadie termina. Llevas al 99 % desde 2023.', due: 'Sin fecha (como todo)',
+              slides: ['Bienvenido al Máster. Empezaremos la clase más tarde.',
+                       'Técnica Pomodoro ITQ: 25 minutos de descanso, 5 de trabajo.',
+                       'Lo importante no es acabar las cosas, sino parecer ocupado mientras no las acabas.',
+                       'Este vídeo continuará mañana. O el lunes. Ya veremos.'],
+              quiz: [
+                { q: '¿Cuál es el mejor momento para empezar una tarea?', ok: 'Ahora',
+                  ko: ['Mañana', 'El lunes que viene', 'Cuando termine este máster'] },
+                { q: 'Una lista de tareas sirve para:', ok: 'Priorizar y hacer las tareas',
+                  ko: ['Hacer otra lista de tareas', 'Decorar el escritorio', 'Justificar una reunión'] },
+                { q: 'Si una tarea dura menos de dos minutos:', ok: 'Se hace en el momento',
+                  ko: ['Se planifica en un sprint', 'Se delega en el becario', 'Se abre un comité para estudiarla'] } ] },
+            { id: 'excel', icon: '📈', title: 'Ex-Celos™ avanzado: balances que no cuadran', oblig: false, progress: 47,
+              desc: 'Fórmulas, tablas dinámicas y el Impuesto Revolucionario del Endrino.', due: 'Vence en 2 semanas',
+              slides: ['Bienvenido a Ex-Celos™ Avanzado. Hoy aprenderemos que un balance no tiene por qué cuadrar.',
+                       'La función =SUMA() suma valores. En el ITQ, además, resta de tu nómina.',
+                       'Las tablas dinámicas permiten ver los datos desde todos los ángulos. Todos salen mal.',
+                       'Truco profesional: si el resultado no gusta a la Dirección, cambia la fórmula.'],
+              quiz: [
+                { q: '=SUMA(A1:A10) sirve para:', ok: 'Sumar los valores del rango A1:A10',
+                  ko: ['Descontar de las nóminas', 'Invocar a La Cabra', 'Nada: en el ITQ los balances no cuadran'] },
+                { q: 'Un balance cuadra cuando:', ok: 'El activo es igual al pasivo más el patrimonio neto',
+                  ko: ['Lo dice la Dirección', 'Nunca', 'Tras aplicar el Impuesto Revolucionario del Endrino'] },
+                { q: 'Para fijar una celda en una fórmula se usa:', ok: 'El símbolo $ (referencia absoluta)',
+                  ko: ['Cinta adhesiva', 'Un correo a todo el departamento', 'Una plegaria a Endrin-OS'] } ] },
+            { id: 'lider', icon: '🪜', title: 'Liderazgo Vertical: obedecer con proactividad', oblig: true, progress: 0, locked: true,
+              desc: 'Requisito previo: haber completado «Liderazgo Vertical: obedecer con proactividad».', due: 'Vence ayer',
+              slides: [], quiz: [] }
+        ];
+
+        const RANKING = [
+            { n: 'La Cabra', d: 'Dirección Técnica (CTO)', p: 999999 },
+            { n: 'Dra. Mari Chantal', d: 'Dirección General', p: 987654 },
+            { n: 'ITQ-Bot', d: 'Automatización', p: 450000 },
+            { n: 'DraMariChantal_alt', d: 'Dirección General (cuenta 2)', p: 312000 },
+            { n: 'Pelota Pérez', d: 'Departamento de Halagos', p: 98000 },
+            { n: 'Becario Perpetuo', d: 'Becarios', p: 41 }
+        ];
+
+        // ================== UTILIDADES ==================
+        const $ = (sel) => document.querySelector(sel);
+        const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+        const fmt = (n) => n.toLocaleString('es-ES');
+        const pad = (n) => String(n).padStart(2, '0');
+        const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+        function toast(msg, ms = 4500) {
+            const t = document.createElement('div');
+            t.className = 'toast';
+            t.textContent = msg;
+            $('#toasts').appendChild(t);
+            setTimeout(() => t.remove(), ms);
+        }
+
+        function openModal(title, bodyHTML, actions) {
+            $('#modal-title').textContent = title;
+            $('#modal-body').innerHTML = bodyHTML;
+            const box = $('#modal-actions');
+            box.innerHTML = '';
+            actions.forEach(a => {
+                const b = document.createElement('button');
+                b.className = 'btn' + (a.secondary ? ' secondary' : '');
+                b.textContent = a.label;
+                b.addEventListener('click', () => { if (!a.keepOpen) closeModal(); if (a.onClick) a.onClick(); });
+                box.appendChild(b);
+            });
+            $('#overlay').classList.add('open');
+        }
+        function closeModal() { $('#overlay').classList.remove('open'); }
+
+        // ================== NAVEGACIÓN ==================
+        function show(view) {
+            $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
+            $$('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === view));
+            if (view !== 'player') pauseVideo(false);
+            if (view !== 'quiz' && quiz) clearInterval(quiz.timer);
+            window.scrollTo(0, 0);
+        }
+        $$('.nav-item').forEach(n => n.addEventListener('click', () => show(n.dataset.view)));
+        document.addEventListener('click', (e) => {
+            const g = e.target.closest('[data-goto]');
+            if (g) show(g.dataset.goto);
+        });
+
+        // ================== TARJETAS DE CURSOS ==================
+        function courseCard(c) {
+            const el = document.createElement('div');
+            el.className = 'card course' + (c.locked ? ' locked' : '');
+            el.innerHTML = `
+                <div class="course-top">
+                    <div class="course-icon" aria-hidden="true">${c.icon}</div>
+                    <div>
+                        <span class="tag ${c.locked ? 'lock' : (c.oblig ? 'obl' : 'opt')}">${c.locked ? '🔒 BLOQUEADO' : (c.oblig ? 'OBLIGATORIO' : 'OPCIONAL (también obligatorio)')}</span>
+                        <h3>${c.title}</h3>
+                        <p>${c.desc}</p>
+                    </div>
+                </div>
+                <div class="bar"><span style="width:${c.progress}%"></span></div>
+                <div class="course-meta"><span>${c.progress} % completado</span><span>${c.due}</span></div>
+                <button class="btn" type="button">${c.locked ? 'Ver requisitos' : (c.progress > 0 ? 'Continuar' : 'Empezar')}</button>`;
+            el.querySelector('.btn').addEventListener('click', () => openCourse(c.id));
+            return el;
+        }
+        function renderCourses() {
+            const panel = $('#courses-panel'), all = $('#courses-all');
+            panel.innerHTML = ''; all.innerHTML = '';
+            CURSOS.slice(0, 3).forEach(c => panel.appendChild(courseCard(c)));
+            CURSOS.forEach(c => all.appendChild(courseCard(c)));
+        }
+
+        function openCourse(id) {
+            const c = CURSOS.find(x => x.id === id);
+            if (c.locked) {
+                openModal('Curso bloqueado',
+                    '<p>Para acceder a <b>Liderazgo Vertical: obedecer con proactividad</b> necesitas haber completado antes <b>Liderazgo Vertical: obedecer con proactividad</b>.</p><p>Si el bucle te parece absurdo, enhorabuena: has entendido el curso.</p>',
+                    [{ label: 'Entendido (no)' }]);
+                return;
+            }
+            if (c.id === 'procras') {
+                openModal('Máster en Procrastinación Productiva',
+                    '<p>Te queda el 1 % del máster. ¿Quieres continuar ahora?</p>',
+                    [{ label: 'Mejor mañana', onClick: () => toast('Excelente decisión. Has superado la lección 1.') },
+                     { label: 'Ahora', secondary: true, onClick: () => startPlayer(c) }]);
+                return;
+            }
+            startPlayer(c);
+        }
+
+        // ================== REPRODUCTOR ==================
+        const DURACION_FICTICIA = 47 * 60 + 13;   // lo que dice el reproductor
+        const DURACION_REAL = 60;                 // segundos reales a 0,5×
+        let player = { course: null, t: 0, playing: false, timer: null, sinceCheck: 0, speed: 0.5 };
+
+        function startPlayer(c) {
+            pauseVideo(false);
+            player.course = c;
+            player.t = 0;
+            player.sinceCheck = 0;
+            $('#player-title').textContent = c.title;
+            $('#player-lead').textContent = 'Unidad 1 de 1 · Vídeo obligatorio · No se puede adelantar';
+            $('#to-quiz').disabled = true;
+            $('#slide-icon').textContent = c.icon;
+            $('#slide-text').textContent = 'Pulsa ▶ para comenzar tu formación obligatoria.';
+            $('#speed').value = '0.5';
+            player.speed = 0.5;
+            updatePlayer();
+            show('player');
+        }
+
+        function updatePlayer() {
+            const frac = Math.min(1, player.t / DURACION_REAL);
+            const secs = Math.round(frac * DURACION_FICTICIA);
+            $('#time').textContent = `${pad(Math.floor(secs / 60))}:${pad(secs % 60)} / 47:13`;
+            $('#seek-fill').style.width = (frac * 100) + '%';
+            $('#seek').setAttribute('aria-valuenow', Math.round(frac * 100));
+            const c = player.course;
+            if (c && player.t > 0) {
+                const i = Math.min(c.slides.length - 1, Math.floor(frac * c.slides.length));
+                $('#slide-text').textContent = c.slides[i];
+                $('#slide-count').textContent = `Diapositiva ${Math.max(1, Math.round(frac * 312))} de 312`;
+            } else {
+                $('#slide-count').textContent = 'Diapositiva 1 de 312';
+            }
+            $('#play-btn').textContent = player.playing ? '⏸' : '▶';
+            $('#play-btn').setAttribute('aria-label', player.playing ? 'Pausar' : 'Reproducir');
+        }
+
+        function playVideo() {
+            if (player.playing || !player.course) return;
+            player.playing = true;
+            player.timer = setInterval(() => {
+                player.t += 0.25 * (player.speed / 0.5);
+                player.sinceCheck += 0.25;
+                if (player.t >= DURACION_REAL) {
+                    player.t = DURACION_REAL;
+                    pauseVideo(false);
+                    $('#slide-text').textContent = 'Fin del vídeo. Has completado el 100 % del contenido. Tu cerebro, el 3 %.';
+                    $('#to-quiz').disabled = false;
+                    toast('🎉 Evaluación desbloqueada. Tienes 1 intento. Sin presión.');
+                }
+                if (player.playing && player.sinceCheck >= 18) {
+                    player.sinceCheck = 0;
+                    areYouThere();
+                }
+                updatePlayer();
+            }, 250);
+            updatePlayer();
+        }
+
+        function pauseVideo(scold) {
+            if (!player.playing) return;
+            player.playing = false;
+            clearInterval(player.timer);
+            updatePlayer();
+            if (scold) toast('⏸ Pausa registrada. Se ha añadido la insignia «Pausador compulsivo» a tu expediente.');
+        }
+
+        function restartVideo(motivo) {
+            pauseVideo(false);
+            player.t = 0;
+            player.sinceCheck = 0;
+            $('#to-quiz').disabled = true;
+            $('#slide-text').textContent = 'Vídeo reiniciado. ' + motivo;
+            updatePlayer();
+        }
+
+        $('#play-btn').addEventListener('click', () => player.playing ? pauseVideo(true) : playVideo());
+
+        $('#seek').addEventListener('click', () => {
+            const antes = player.t;
+            player.t = Math.max(0, player.t - DURACION_REAL * 0.1);
+            updatePlayer();
+            toast(antes > 0
+                ? '⛔ Intentar adelantar el vídeo es falta grave (art. 47 del Código Ético del Pacharán). Te hemos retrocedido un 10 %.'
+                : '⛔ No se puede adelantar un vídeo que ni siquiera has empezado. Esto también queda registrado.');
+        });
+
+        $('#speed').addEventListener('change', (e) => {
+            const v = parseFloat(e.target.value);
+            if (v > 0.5) {
+                e.target.value = String(player.speed);
+                openModal(v === 1 ? 'Función Premium' : 'Solo para directivos',
+                    v === 1
+                        ? '<p>La velocidad normal está disponible en <b>PACHAROS Premium</b> por 12,99 €/mes, descontados automáticamente de tu nómina.</p>'
+                        : '<p>La velocidad 2× está reservada a la Dirección, que ya lo sabe todo y solo necesita fingir que ha visto el curso.</p>',
+                    [{ label: 'Seguir a 0,5× como un empleado' }]);
+                return;
+            }
+            player.speed = v;
+            if (v === 0.25) toast('🐢 Velocidad 0,25×. La Dirección valora tu compromiso.');
+        });
+
+        // ¿Sigues ahí?
+        function areYouThere() {
+            let left = 5;
+            const wasPlaying = player.playing;
+            pauseVideo(false);
+            openModal('¿Sigues ahí?',
+                '<p>Hemos detectado un descenso en tu nivel de atención.</p><div class="big-count" id="aya-count">5</div><p>Si no confirmas tu presencia, el vídeo se reiniciará.</p>',
+                [{ label: 'Sigo aquí, atento y feliz', onClick: () => { clearInterval(iv); if (wasPlaying) playVideo(); } }]);
+            const iv = setInterval(() => {
+                left--;
+                const el = $('#aya-count');
+                if (el) el.textContent = left;
+                if (!$('#overlay').classList.contains('open')) { clearInterval(iv); return; }
+                if (left <= 0) {
+                    clearInterval(iv);
+                    closeModal();
+                    restartVideo('No confirmaste tu presencia a tiempo.');
+                    toast('😴 Ausencia detectada. Vídeo reiniciado y falta leve anotada.');
+                }
+            }, 1000);
+        }
+
+        // Cambiar de pestaña reinicia el vídeo
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && player.playing) {
+                restartVideo('Has salido de la pestaña.');
+                player.leftTab = true;
+            } else if (!document.hidden && player.leftTab) {
+                player.leftTab = false;
+                toast('👀 Hemos detectado que abandonaste la pestaña. El vídeo se ha reiniciado por tu propio bien.');
+            }
+        });
+
+        // Huevo de Pascua: escribir «pacharan» completa el vídeo
+        let teclas = '';
+        document.addEventListener('keydown', (e) => {
+            if (e.target.matches('input, textarea')) return;
+            teclas = (teclas + e.key.toLowerCase()).slice(-8);
+            if (teclas === 'pacharan' && player.course && $('#view-player').classList.contains('active')) {
+                pauseVideo(false);
+                player.t = DURACION_REAL;
+                updatePlayer();
+                $('#slide-text').textContent = 'Código de directivo aceptado. Vídeo «visto» al 100 %.';
+                $('#to-quiz').disabled = false;
+                toast('🍷 Código secreto de directivo aceptado.');
+            }
+        });
+
+        $('#to-quiz').addEventListener('click', () => startQuiz(player.course));
+
+        // ================== EVALUACIÓN ==================
+        let quiz = null;
+
+        function startQuiz(c) {
+            const preguntas = shuffle([...c.quiz, ...GENERICAS]).slice(0, 4);
+            quiz = { course: c, preguntas, i: 0, timer: null, left: 0 };
+            $('#quiz-title').textContent = 'Evaluación: ' + c.title;
+            show('quiz');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            clearInterval(quiz.timer);
+            const p = quiz.preguntas[quiz.i];
+            const box = $('#quiz-box');
+            box.innerHTML = `
+                <div class="quiz-head"><span>Pregunta ${quiz.i + 1} de ${quiz.preguntas.length}</span>
+                <span>Tiempo restante: <span class="quiz-timer" id="quiz-timer">15</span> s</span></div>
+                <p class="question">${p.q}</p>
+                <div class="options" id="options"></div>`;
+            const opts = shuffle([{ t: p.ok, ok: true }, ...p.ko.map(t => ({ t, ok: false }))]);
+            const cont = $('#options');
+            opts.forEach(o => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'option';
+                b.textContent = o.t;
+                if (o.ok) {
+                    b.dataset.ok = '1';
+                    // La respuesta correcta se cambia de sitio al intentar elegirla
+                    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') dodgeOption(b); });
+                    b.addEventListener('pointerdown', (e) => { e.preventDefault(); dodgeOption(b); });
+                    b.addEventListener('focus', () => dodgeOption(b));
+                }
+                b.addEventListener('click', () => answer(o.ok));
+                cont.appendChild(b);
+            });
+            quiz.left = 15;
+            quiz.timer = setInterval(() => {
+                // El reloj va más rápido cuanto menos queda
+                quiz.left -= quiz.left > 8 ? 1 : 2;
+                const el = $('#quiz-timer');
+                if (el) el.textContent = Math.max(0, quiz.left);
+                if (quiz.left <= 0) { toast('⌛ Tiempo agotado. Respuesta en blanco: cuenta como error y como actitud.'); answer(false); }
+            }, 1000);
+        }
+
+        function dodgeOption(btn) {
+            const cont = btn.parentElement;
+            const otras = Array.from(cont.children).filter(x => x !== btn);
+            if (!otras.length) return;
+            // Intercambia su sitio con otra opción al azar
+            const otra = otras[Math.floor(Math.random() * otras.length)];
+            const teniaFoco = document.activeElement === btn;   // al mover el nodo se pierde el foco
+            const marcador = document.createElement('span');
+            cont.replaceChild(marcador, btn);
+            cont.replaceChild(btn, otra);
+            cont.replaceChild(otra, marcador);
+            if (teniaFoco) otra.focus({ preventScroll: true });
+        }
+
+        function answer() {
+            clearInterval(quiz.timer);
+            quiz.i++;
+            if (quiz.i < quiz.preguntas.length) renderQuestion();
+            else finishQuiz();
+        }
+
+        function finishQuiz() {
+            const nota = (4 + Math.floor(Math.random() * 100) / 100).toFixed(2).replace('.', ',');
+            quiz.nota = nota;
+            $('#cert-grade').textContent = nota;
+            $('#cert-course').textContent = quiz.course.title;
+            $('#quiz-box').innerHTML = `
+                <div class="result">
+                    <div style="font-size:14px;color:var(--muted)">Calificación final</div>
+                    <div class="grade">${nota}</div>
+                    <p><b>SUSPENSO.</b> Te has quedado a ${(5 - parseFloat(nota.replace(',', '.'))).toFixed(2).replace('.', ',')} puntos del aprobado.
+                    Las respuestas correctas se movieron por motivos de seguridad; esto no afecta a la validez del examen.</p>
+                    <p style="color:var(--muted);font-size:14px">Intentos restantes: 0 · Próxima convocatoria: marzo de 2031</p>
+                    <div class="modal-actions">
+                        <button class="btn" id="review-btn">Solicitar revisión (35 €)</button>
+                        <button class="btn secondary" data-goto="certificados">Ver certificado de asistencia</button>
+                    </div>
+                </div>`;
+            $('#review-btn').addEventListener('click', () => {
+                openModal('Revisión completada',
+                    '<p>Tu examen ha sido revisado personalmente por <b>La Cabra</b> en 0,3 segundos.</p><p>Resultado: <b>se confirma el suspenso</b>. Se ha detectado además falta de actitud. La tasa de revisión no es reembolsable.</p>',
+                    [{ label: 'Acepto mi destino' }]);
+            });
+            addPoints(-5);
+        }
+
+        // ================== RANKING Y PUNTOS ==================
+        let misPuntos = 12;
+        function renderRanking() {
+            const filas = [...RANKING, { n: 'Tú (Infeliz Empleado #4029)', d: 'Sin asignar', p: misPuntos, me: true }];
+            $('#ranking-body').innerHTML = filas.map((f, i) => `
+                <tr class="${f.me ? 'me' : ''}"><td>${f.me ? '4.029' : i + 1}</td><td>${f.n}</td><td>${f.d}</td><td class="num">${fmt(f.p)}</td></tr>`).join('');
+            $('#points-panel').textContent = fmt(misPuntos);
+        }
+        function addPoints(n) { misPuntos += n; renderRanking(); }
+        setInterval(() => addPoints(-1), 9000);   // los puntos bajan solos
+
+        // ================== FORO ==================
+        const HILOS = [
+            { posts: [
+                { who: 'Becario Perpetuo', when: 'hace 3 semanas', txt: '¿El vídeo de 47 minutos cuenta como horas de trabajo?' },
+                { who: 'Tutor Automático', when: 'hace 1 minuto', txt: 'Tu duda está resuelta en la guía didáctica, página 0.' } ] },
+            { posts: [
+                { who: 'Pelota Pérez', when: 'hace 2 días', txt: 'Solo quería decir que este campus me ha cambiado la vida. Gracias, Dra. Mari Chantal ❤️' },
+                { who: 'Dra. Mari Chantal', when: 'hace 2 días', txt: 'Gracias, Pérez. Tienes un ascenso. Los demás, tomad nota.' } ] },
+            { posts: [
+                { who: 'Anónimo', when: 'hace 1 año', txt: '¿Alguien ha conseguido aprobar algún test?' },
+                { who: 'Moderación', when: 'hace 1 año', txt: 'Hilo cerrado por pesimismo. El usuario Anónimo ha sido identificado.' } ] }
+        ];
+        const RESPUESTAS_TUTOR = [
+            'Consulta la guía didáctica.',
+            'Esta duda está resuelta en el vídeo de 47 minutos, minuto 46.',
+            'Cerramos el hilo por estar duplicado con un hilo que no existe.',
+            'Gracias por tu participación. Se ha añadido a tu expediente.',
+            'Hemos trasladado tu duda a La Cabra. Se la ha comido.'
+        ];
+        function postHTML(p) {
+            const d = document.createElement('div');
+            d.className = 'post';
+            d.innerHTML = `<div class="avatar" aria-hidden="true">${p.who[0]}</div><div><div class="who"></div><div class="txt"></div>${p.pend ? '<div class="pend">⏳ Pendiente de moderación · Tiempo estimado: 6-8 semanas</div>' : ''}</div>`;
+            d.querySelector('.who').textContent = p.who;
+            const w = document.createElement('span'); w.className = 'when'; w.textContent = p.when;
+            d.querySelector('.who').appendChild(w);
+            d.querySelector('.txt').textContent = p.txt;   // el texto del usuario nunca se interpreta como HTML
+            return d;
+        }
+        function renderForum() {
+            const f = $('#forum');
+            f.innerHTML = '';
+            HILOS.forEach(h => {
+                const card = document.createElement('div');
+                card.className = 'card thread';
+                h.posts.forEach(p => card.appendChild(postHTML(p)));
+                f.appendChild(card);
+            });
+        }
+        $('#forum-send').addEventListener('click', () => {
+            const txt = $('#forum-text').value.trim();
+            if (!txt) { toast('No puedes publicar una duda vacía. Aunque sería la más sincera.'); return; }
+            const hilo = { posts: [{ who: 'Tú', when: 'ahora mismo', txt, pend: true }] };
+            HILOS.unshift(hilo);
+            $('#forum-text').value = '';
+            renderForum();
+            setTimeout(() => {
+                hilo.posts.push({ who: 'Tutor Automático', when: 'hace 3 semanas', txt: RESPUESTAS_TUTOR[Math.floor(Math.random() * RESPUESTAS_TUTOR.length)] });
+                renderForum();
+            }, 1800);
+        });
+
+        // ================== ENCUESTA ==================
+        ['s1', 's2', 's3'].forEach(id => {
+            const r = $('#' + id), v = $('#' + id + 'v');
+            r.addEventListener('input', () => { v.textContent = r.value; });
+            r.addEventListener('change', () => {
+                if (parseInt(r.value, 10) < 9) {
+                    r.value = 10; v.textContent = '10';
+                    toast('📈 Tu valoración ha sido corregida por el Sistema de Calidad. Gracias por tu entusiasmo.');
+                }
+            });
+        });
+        const CORRECTOR = [
+            [/\bhorrible(s)?\b/gi, 'inolvidable$1'], [/\bmal[oa]?(s)?\b/gi, 'maravilloso$1'], [/\bodio\b/gi, 'adoro'],
+            [/\baburrid[oa](s)?\b/gi, 'apasionante$1'], [/\bnunca\b/gi, 'siempre'], [/\binútil(es)?\b/gi, 'imprescindible$1'],
+            [/\bpérdida de tiempo\b/gi, 'inversión de futuro'], [/\bmierda\b/gi, 'maravilla'], [/\bfatal\b/gi, 'genial'],
+            [/\babsurd[oa](s)?\b/gi, 'visionario$1'], [/\bno me gusta\b/gi, 'me encanta'], [/\bqueja(s)?\b/gi, 'felicitación$1']
+        ];
+        $('#s-text').addEventListener('input', (e) => {
+            const ta = e.target;
+            let t = ta.value;
+            const original = t;
+            CORRECTOR.forEach(([re, rep]) => { t = t.replace(re, rep); });
+            if (t !== original) {
+                const pos = ta.selectionStart + (t.length - original.length);
+                ta.value = t;
+                ta.setSelectionRange(pos, pos);
+            }
+        });
+        $('#survey-send').addEventListener('click', () => {
+            openModal('¡Gracias por tu opinión!',
+                '<p>Tu valoración media de <b>10/10</b> se ha publicado en la intranet como prueba de la satisfacción de la plantilla.</p><p>Tus comentarios se han enviado a RRHH para su análisis... y para el tuyo.</p>',
+                [{ label: 'De nada' }]);
+        });
+
+        // ================== CERTIFICADO ==================
+        $('#cert-name-input').addEventListener('input', (e) => {
+            $('#cert-name').textContent = e.target.value.trim() || 'Infeliz Empleado #4029';
+        });
+        $('#cert-download').addEventListener('click', () => {
+            openModal('Confirmar pago',
+                '<p>La emisión del certificado cuesta <b>49,99 €</b>, que se descontarán de tu próxima nómina junto con el IVA, el Impuesto Revolucionario del Endrino y una propina para La Cabra.</p>',
+                [{ label: 'Pagar y descargar', onClick: () => { toast('💸 Pago aceptado. Abriendo diálogo de impresión...'); setTimeout(() => window.print(), 600); } },
+                 { label: 'Cancelar', secondary: true, onClick: () => toast('Cancelación registrada. Se cobrará igualmente la tasa de cancelación (49,99 €).') }]);
+        });
+
+        // ================== BANDA DE CUMPLIMIENTO Y NOTIFICACIONES ==================
+        const VENCIMIENTOS = ['Ciberseguridad', 'PRL Caprino', 'Código Ético del Pacharán', 'Liderazgo Vertical', 'Cómo rellenar encuestas'];
+        let dueIdx = 0, dueLeft = 59;
+        setInterval(() => {
+            dueLeft--;
+            if (dueLeft < 0) {
+                toast(`🚨 La formación «${VENCIMIENTOS[dueIdx]}» ha VENCIDO. Se ha notificado a RRHH, a La Cabra y a tu madre.`, 6000);
+                dueIdx = (dueIdx + 1) % VENCIMIENTOS.length;
+                $('#due-course').textContent = VENCIMIENTOS[dueIdx];
+                dueLeft = 59;
+                const n = $('#bell-count');
+                n.textContent = parseInt(n.textContent, 10) + 1;
+            }
+            $('#due-clock').textContent = '00:' + pad(Math.max(0, dueLeft));
+        }, 1000);
+
+        const NOTIFICACIONES = [
+            'Recordatorio: tienes 3 formaciones obligatorias pendientes.',
+            'La Dra. Mari Chantal ha visto tu progreso. No ha dicho nada. Eso es peor.',
+            'Nuevo curso asignado: «Cómo gestionar el exceso de cursos asignados».',
+            'Tu racha de días seguidos se ha perdido (otra vez).',
+            'El Tutor Automático ha respondido a una duda que no has hecho.',
+            'Recordatorio del recordatorio: revisa tus recordatorios.',
+            'Tu certificado de asistencia está listo. Solo falta pagarlo.'
+        ];
+        $('#bell').addEventListener('click', () => {
+            openModal('Notificaciones (' + $('#bell-count').textContent + ')',
+                '<ul style="text-align:left;color:var(--muted);font-size:14px;line-height:1.7;padding-left:18px">' +
+                NOTIFICACIONES.map(n => '<li>' + n + '</li>').join('') + '</ul>',
+                [{ label: 'Marcar todas como leídas', onClick: () => {
+                    const n = $('#bell-count');
+                    n.textContent = parseInt(n.textContent, 10) + 3;
+                    toast('Se han marcado como leídas. Se han generado 3 notificaciones nuevas para confirmarlo.');
+                } }]);
+        });
+
+        // Esc cierra los avisos, salvo el «¿Sigues ahí?»
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && $('#overlay').classList.contains('open') && $('#modal-title').textContent !== '¿Sigues ahí?') closeModal();
+        });
+
+        // ================== INICIO ==================
+        renderCourses();
+        renderRanking();
+        renderForum();
+    </script>
+</body>
+</html>
