@@ -319,6 +319,8 @@ function initShameWall() {
     if (!shameWall) return;
     
     const commits = [
+        { author: 'LaCabra', message: 'Feat: El botón de cancelar ya no se deja pulsar (por tu bien)', time: '1 hour ago' },
+        { author: 'DraMariChantal', message: 'Feat: Campus PACHAROS. Formación obligatoria sin botón de saltar', time: '2 hours ago' },
         { author: 'muflón', message: 'Fix: Arreglé lo que no estaba roto', time: '2 hours ago' },
         { author: 'DraMariChantal', message: 'Feat: Añadí más pacharán al código (WIP)', time: '1 week ago' },
         { author: 'ITQ-Bot', message: 'Docs: Actualicé el README con mentiras', time: '3 days ago' },

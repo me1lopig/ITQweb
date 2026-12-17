@@ -10,8 +10,19 @@ Está inspirada en el canal de YouTube **[ITQuentar](https://www.youtube.com/@IT
 
 ---
 
+## 🆕 Novedades (diciembre de 2026)
+
+- **Campus PACHAROS** (`Campus/`): nuevo campus virtual distópico de formación obligatoria. Ver [Campus PACHAROS](#-campus-pacharos).
+- **ITQ Hub**: el botón de cancelar ya no se puede pulsar. Huye antes de que el puntero lo toque, salta a cualquier sitio de la ventana y tampoco se activa con el teclado.
+- **Blog**: nuevo artículo destacado, *Lanzamos el Campus PACHAROS*, también en portada.
+- **Muro de la Vergüenza**: nuevos commits de La Cabra y la Dra. Mari Chantal sobre los lanzamientos.
+- **Repositorio**: deja de publicarse en GitHub Pages y queda solo como almacén. Los enlaces internos usan rutas relativas y se ha retirado `sitemap.xml`.
+
+---
+
 ## 📚 Índice
 
+- [Novedades](#-novedades-diciembre-de-2026)
 - [Qué hay en la web](#-qué-hay-en-la-web)
 - [La web principal](#-la-web-principal)
 - [El blog](#-el-blog)
@@ -34,7 +45,7 @@ Está inspirada en el canal de YouTube **[ITQuentar](https://www.youtube.com/@IT
 | Sección | Ruta | Qué es |
 |---|---|---|
 | **Web principal** | [`/`](./) | Web corporativa del ITQ: la fundadora, carreras, tecnología, soluciones, testimonios y casos de éxito (fracasos épicos) |
-| **Blog** | [`/blog/`](blog/) | 8 artículos satíricos sobre metodologías, tecnología y cultura ITQ |
+| **Blog** | [`/blog/`](blog/) | 9 artículos satíricos sobre metodologías, tecnología y cultura ITQ |
 | **Generador de Excusas** | [`/js/excuses.html`](js/excuses.html) | Excusas corporativas por categoría, con historial |
 | **ITQ Hub** | [`/Portal_v02/`](Portal_v02/) | Intranet de "aplicaciones corporativas" donde el botón de cancelar huye y la terminal no perdona una errata |
 | **Goat-GPT** | [`/Goat_GPT_2/`](Goat_GPT_2/) | Parodia de chat de IA entrenada "con posos de pacharán y desprecio corporativo" |
@@ -74,6 +85,7 @@ Todo es **HTML, CSS y JavaScript sin frameworks, sin dependencias y sin paso de 
 | 💻 Tecnología | [Lanzamos Endrin-OS 2.0: ahora con 30% más latencia y 100% más resaca](blog/endrin-os-2.html) |
 | 💻 Tecnología | [El Framework P.A.C.H.A.R.A.N. ahora es compatible con Excel](blog/pacharan-framework.html) |
 | 🍷 Cultura ITQ | [El arte de la procrastinación productiva](blog/procrastinacion-productiva.html) |
+| 🚨 Noticias Urgentes | [Lanzamos el Campus PACHAROS: la formación obligatoria, ahora más obligatoria](blog/campus-pacharos.html) |
 | 🚨 Noticias Urgentes | [ALERTA: se ha filtrado el código de P.A.C.H.A.R.A.N. en GitHub](blog/alerta-codigo-filtrado.html) |
 | 📜 Normativa | [Instrucción Técnica ITQ-404: código con interacción mínima del usuario final](blog/itq-404.html) |
 
@@ -91,7 +103,7 @@ Genera excusas técnicas, de reuniones o personales (o de cualquier tipo), guard
 
 `Portal_v02/index.html` (un solo archivo con su propio CSS y JS)
 
-El "Des-Workspace Enterprise" del ITQ: un portal de aplicaciones corporativas en el que **todas funcionan perfectamente... salvo cuando intentas decir que no**. El botón de cancelar huye del ratón, del dedo y del teclado.
+El "Des-Workspace Enterprise" del ITQ: un portal de aplicaciones corporativas en el que **todas funcionan perfectamente... salvo cuando intentas decir que no**. El botón de cancelar es imposible de pulsar: se aparta en cuanto el puntero se acerca a menos de 40 px, salta a una posición al azar dentro de la ventana (lejos del puntero y nunca detrás del botón de «Sí»), si lo pulsan por sorpresa salta sin animación para que el clic no se complete, y con el teclado Enter y Espacio solo lo hacen huir.
 
 | Aplicación | Parodia de | Qué pasa |
 |---|---|---|
@@ -165,7 +177,7 @@ ITQweb/
 │   └── blog.css               # Estilos del blog
 ├── blog/
 │   ├── index.html             # Portada del blog
-│   ├── *.html                 # 8 artículos
+│   ├── *.html                 # 9 artículos
 │   └── balido.mp3
 ├── Portal_v02/index.html      # ITQ Hub
 ├── Goat_GPT_2/index.html      # Goat-GPT
