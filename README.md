@@ -18,6 +18,7 @@ Está inspirada en el canal de YouTube **[ITQuentar](https://www.youtube.com/@IT
 - [Generador de Excusas](#-generador-de-excusas-corporativas)
 - [ITQ Hub](#-itq-hub)
 - [Goat-GPT](#-goat-gpt-enterprise)
+- [Campus PACHAROS](#-campus-pacharos)
 - [Estructura del repositorio](#-estructura-del-repositorio)
 - [Probar en local](#-probar-en-local)
 - [Cómo añadir contenido](#-cómo-añadir-contenido)
@@ -37,6 +38,7 @@ Está inspirada en el canal de YouTube **[ITQuentar](https://www.youtube.com/@IT
 | **Generador de Excusas** | [`/js/excuses.html`](https://me1lopig.github.io/ITQweb/js/excuses.html) | Excusas corporativas por categoría, con historial |
 | **ITQ Hub** | [`/Portal_v02/`](https://me1lopig.github.io/ITQweb/Portal_v02/) | Intranet de "aplicaciones corporativas" donde el botón de cancelar huye y la terminal no perdona una errata |
 | **Goat-GPT** | [`/Goat_GPT_2/`](https://me1lopig.github.io/ITQweb/Goat_GPT_2/) | Parodia de chat de IA entrenada "con posos de pacharán y desprecio corporativo" |
+| **Campus PACHAROS** | [`/Campus/`](https://me1lopig.github.io/ITQweb/Campus/) | Campus virtual de formación obligatoria: vídeos que no se pueden adelantar, test imposibles y certificados de pago que no valen para nada |
 
 Todo es **HTML, CSS y JavaScript sin frameworks, sin dependencias y sin paso de compilación**. Basta con abrir los archivos en un servidor estático.
 
@@ -46,7 +48,7 @@ Todo es **HTML, CSS y JavaScript sin frameworks, sin dependencias y sin paso de 
 
 `index.html` + `styles/main.css` + `js/main.js`
 
-**Secciones:** Perspectiva · La Fundadora (CV de la Dra. Mari Chantal) · Carreras ("Buscamos Becarios Perpetuos") · Tecnología (Framework P.A.C.H.A.R.A.N., Endrin-OS, Cloud Caprino, Goat-GPT) · Soluciones · Testimonios · Casos de Éxito · Blog · Ecosistema (Goat-GPT e ITQ Hub) · Muro de la Vergüenza · Contacto.
+**Secciones:** Perspectiva · La Fundadora (CV de la Dra. Mari Chantal) · Carreras ("Buscamos Becarios Perpetuos") · Tecnología (Framework P.A.C.H.A.R.A.N., Endrin-OS, Cloud Caprino, Goat-GPT) · Soluciones · Testimonios · Casos de Éxito · Blog · Ecosistema (Goat-GPT, ITQ Hub y Campus PACHAROS) · Muro de la Vergüenza · Contacto.
 
 **Interactividad (`js/main.js`):**
 
@@ -127,6 +129,29 @@ Una imitación de la interfaz de ChatGPT en la que la IA del ITQ **te escucha at
 
 ---
 
+## 🎓 Campus PACHAROS
+
+`Campus/index.html` (un solo archivo con su propio CSS y JS)
+
+**P**lataforma de **A**prendizaje **C**orporativo **H**ostil, **A**doctrinamiento y **R**eciclaje **O**bligatorio **S**upervisado: el campus virtual de formación del ITQ, en la línea de las plataformas de formación corporativa (itinerarios asignados, vídeos obligatorios, test, ranking y certificados), pero distópico.
+
+| Sección | Qué pasa |
+|---|---|
+| 🏠 **Mi panel** | Cumplimiento formativo del 12 % (mínimo exigido: 110 %), racha de 0 días "porque has parpadeado" y Puntos de Sumisión que bajan solos |
+| 📚 **Mis cursos** | Ciberseguridad, PRL Caprino, Código Ético del Pacharán, Máster en Procrastinación Productiva (atascado al 99 %), Ex-Celos™ avanzado y Liderazgo Vertical, bloqueado porque su requisito previo es él mismo |
+| ▶️ **Vídeo obligatorio** | 47:13 minutos que no se pueden adelantar (si lo intentas, retrocede un 10 %). Velocidad máxima 0,5× (1× es Premium y 2× solo para directivos). Cada poco pregunta "¿Sigues ahí?" con 5 segundos para contestar, y cambiar de pestaña lo reinicia |
+| 📝 **Evaluación** | 4 preguntas con temporizador que se acelera. La respuesta correcta cambia de sitio al intentar elegirla (ratón, dedo o teclado). La nota siempre es un suspenso entre 4,00 y 4,99; la revisión cuesta 35 € y la hace La Cabra |
+| 🏆 **Ranking** | La Cabra y la Dirección arriba; tú, en el puesto 4.029. Insignias como "Asistente pasivo" o "Pausador compulsivo" |
+| 💬 **Foro** | Tus dudas quedan "pendientes de moderación (6-8 semanas)" y el Tutor Automático contesta enseguida con respuestas inútiles |
+| 📝 **Encuesta** | Las notas por debajo de 9 se corrigen solas a 10, y el corrector de tono cambia "aburrido" por "apasionante" mientras escribes |
+| 🎓 **Certificados** | Certificado de asistencia "física, que no mental" con tu nombre, firmado por Mari Chantal y La Cabra, con el sello "NO VÁLIDO". Descargarlo cuesta 49,99 € y abre el diálogo de impresión |
+
+Además, una banda superior avisa de que una formación obligatoria vence en 59 segundos (y cuando vence, empieza otra), y la campana de notificaciones genera 3 nuevas cada vez que las marcas como leídas.
+
+**Truco:** en la pantalla del vídeo, escribe `pacharan` para dar el vídeo por visto ("código secreto de directivo").
+
+---
+
 ## 📁 Estructura del repositorio
 
 ```
@@ -144,6 +169,7 @@ ITQweb/
 │   └── balido.mp3
 ├── Portal_v02/index.html      # ITQ Hub
 ├── Goat_GPT_2/index.html      # Goat-GPT
+├── Campus/index.html          # Campus PACHAROS
 ├── fundadora.jpg              # Foto de la Dra. Mari Chantal (también imagen para redes)
 ├── balido.mp3                 # El balido oficial
 ├── favicon.svg / favicon.ico
