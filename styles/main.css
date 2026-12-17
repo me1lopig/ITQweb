@@ -15,6 +15,7 @@
     --border-color: #222222;
     --border-light: #333333;
     --hover-red: #a00030;
+    --pacharan-red-text: #e03a64; /* rojo pacharán legible sobre negro (contraste 4,9:1) */
     --shadow-color: rgba(139, 0, 41, 0.3);
     --transition-speed: 0.3s;
 }
@@ -64,7 +65,7 @@ body.resaca-mode .btn {
 .resaca-mode-btn {
     background: transparent;
     border: 1px solid var(--pacharan-red);
-    color: var(--pacharan-red);
+    color: var(--pacharan-red-text);
     padding: 8px 15px;
     font-size: 10px;
     text-transform: uppercase;
@@ -76,6 +77,7 @@ body.resaca-mode .btn {
     display: flex;
     flex-direction: column;
     align-items: center;
+    order: 3; /* después del logo (1) y del menú (2) */
 }
 
 .resaca-mode-btn:hover {
@@ -200,6 +202,8 @@ header {
     text-transform: uppercase;
     text-decoration: none;
     order: 1;
+    white-space: nowrap; /* "ITQ QUENTAR" siempre en una línea */
+    flex-shrink: 0;
 }
 
 .logo span {
@@ -302,6 +306,12 @@ header nav a.active:after {
     gap: 20px;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
+}
+
+/* El botón "NO HACER CLICK" es display:block con margen propio; dentro del hero se alinea con los demás */
+.hero-buttons .no-click-btn {
+    margin: 0;
 }
 
 /* ============================================
@@ -478,7 +488,7 @@ header nav a.active:after {
 
 .btn-outline {
     border-color: var(--pacharan-red);
-    color: var(--pacharan-red);
+    color: var(--pacharan-red-text);
 }
 
 .btn-outline:hover {
@@ -1214,7 +1224,7 @@ body::before {
 .no-click-btn {
     background: transparent;
     border: 2px dashed var(--pacharan-red);
-    color: var(--pacharan-red);
+    color: var(--pacharan-red-text);
     padding: 15px 30px;
     font-size: 1rem;
     font-weight: 600;

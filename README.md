@@ -16,6 +16,7 @@ Está inspirada en el canal de YouTube **[ITQuentar](https://www.youtube.com/@IT
 - **ITQ Hub**: el botón de cancelar ya no se puede pulsar. Huye antes de que el puntero lo toque, salta a cualquier sitio de la ventana y tampoco se activa con el teclado.
 - **Blog**: nuevo artículo destacado, *Lanzamos el Campus PACHAROS*, también en portada.
 - **Muro de la Vergüenza**: nuevos commits de La Cabra y la Dra. Mari Chantal sobre los lanzamientos.
+- **Web principal**: el Muro de la Vergüenza recupera su título, «Modo Resaca» ya no tapa el logo, los botones del hero se alinean, el texto rojo cumple el contraste WCAG AA, `fundadora.jpg` pasa de 2,4 MB a 125 KB y `favicon.ico` deja de estar vacío.
 - **Repositorio**: deja de publicarse en GitHub Pages y queda solo como almacén. Los enlaces internos usan rutas relativas y se ha retirado `sitemap.xml`.
 
 ---
@@ -185,7 +186,6 @@ ITQweb/
 ├── fundadora.jpg              # Foto de la Dra. Mari Chantal (también imagen para redes)
 ├── balido.mp3                 # El balido oficial
 ├── favicon.svg / favicon.ico
-├── images/                    # Imágenes (ver "Pendientes")
 ├── robots.txt
 ├── googlea5da5b5b1423e411.html  # Verificación de Google Search Console
 ├── netlify.toml               # Configuración por si se despliega en Netlify
@@ -225,7 +225,7 @@ Object.keys(localStorage).filter(k => k.startsWith('itq_')).forEach(k => localSt
 3. Enlázalo en **dos sitios**:
    - `blog/index.html` (en su categoría)
    - la sección Blog de `index.html` (si debe salir en portada)
-4. Si usas imágenes, guárdalas en `images/` y comprueba que existen. Una ruta rota deja un hueco en el artículo.
+4. Si usas imágenes, guárdalas en una carpeta `images/` (créala si no existe) y comprueba que existen. Una ruta rota deja un hueco en el artículo.
 5. Requisito editorial del ITQ: al menos un botón con su `alert` satírico y una referencia al pacharán, las cabras o el caos corporativo.
 
 ### Una aplicación nueva en el ITQ Hub
@@ -268,9 +268,7 @@ Como no hay un dominio fijo, las páginas no llevan `og:url` ni `sitemap.xml`, y
 
 ## 🧹 Pendientes conocidos
 
-- **`fundadora.jpg` pesa 2,4 MB** y hay una copia idéntica sin usar en `images/`. Comprimirla (por ejemplo, a WebP de unos 800 px) aceleraría mucho la portada.
-- **`favicon.ico` está vacío** (0 bytes). Los navegadores usan `favicon.svg`.
-- Las carpetas `Portal_v02/` y `Goat_GPT_2/` mantienen su nombre para no romper las URL publicadas. Si se renombran (ej. `hub/`, `goat-gpt/`), hay que actualizar los enlaces de `index.html` y de este README.
+- Las carpetas `Portal_v02/` y `Goat_GPT_2/` mantienen su nombre para no romper los enlaces existentes. Si se renombran (ej. `hub/`, `goat-gpt/`), hay que actualizar los enlaces de `index.html` y de este README.
 
 ---
 
