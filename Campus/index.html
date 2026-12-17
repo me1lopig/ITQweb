@@ -948,16 +948,27 @@
             });
         });
         const CORRECTOR = [
-            [/\bhorrible(s)?\b/gi, 'inolvidable$1'], [/\bmal[oa]?(s)?\b/gi, 'maravilloso$1'], [/\bodio\b/gi, 'adoro'],
-            [/\baburrid[oa](s)?\b/gi, 'apasionante$1'], [/\bnunca\b/gi, 'siempre'], [/\binútil(es)?\b/gi, 'imprescindible$1'],
+            [/\bno me gusta nada\b/gi, 'me encanta todo'], [/\bno me gusta\b/gi, 'me encanta'], [/\bme encanta nada\b/gi, 'me encanta todo'],
+            [/\bhorrible(s)?\b/gi, 'inolvidable$1'], [/\bmal([oa])(s)?\b/gi, 'maravillos$1$2'], [/\bmal\b/gi, 'genial'], [/\bodio\b/gi, 'adoro'],
+            [/\baburrid[oa](s)?\b/gi, 'apasionante$1'], [/\bnunca\b/gi, 'siempre'], [/\binútiles\b/gi, 'imprescindibles'], [/\binútil\b/gi, 'imprescindible'],
             [/\bpérdida de tiempo\b/gi, 'inversión de futuro'], [/\bmierda\b/gi, 'maravilla'], [/\bfatal\b/gi, 'genial'],
-            [/\babsurd[oa](s)?\b/gi, 'visionario$1'], [/\bno me gusta\b/gi, 'me encanta'], [/\bqueja(s)?\b/gi, 'felicitación$1']
+            [/\babsurd[oa](s)?\b/gi, 'visionario$1'], [/\bquejas\b/gi, 'felicitaciones'], [/\bqueja\b/gi, 'felicitación']
         ];
         $('#s-text').addEventListener('input', (e) => {
             const ta = e.target;
-            let t = ta.value;
-            const original = t;
-            CORRECTOR.forEach(([re, rep]) => { t = t.replace(re, rep); });
+            const original = ta.value;
+            // Solo corrige palabras ya terminadas: la que se está escribiendo se deja para después
+            const corte = original.search(/[\p{L}\p{N}]*$/u);
+            let t = original.slice(0, corte);
+            const resto = original.slice(corte);
+            CORRECTOR.forEach(([re, rep]) => {
+                // Mantiene la mayúscula inicial de lo que se sustituye
+                t = t.replace(re, (m, ...g) => {
+                    const r = rep.replace(/\$(\d)/g, (x, n) => typeof g[n - 1] === 'string' ? g[n - 1] : '');
+                    return m[0] === m[0].toUpperCase() && m[0] !== m[0].toLowerCase() ? r[0].toUpperCase() + r.slice(1) : r;
+                });
+            });
+            t += resto;
             if (t !== original) {
                 const pos = ta.selectionStart + (t.length - original.length);
                 ta.value = t;
