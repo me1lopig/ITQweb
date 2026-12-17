@@ -112,7 +112,7 @@
         .modal-btn.confirm { background-color: var(--itq-red); color: white; position: relative; z-index: 2; }
         .modal-btn.escape { 
             background-color: #e2e8f0; color: #475569; 
-            position: relative; transition: transform 0.15s ease-out;
+            position: relative; transition: transform 0.08s ease-out;
             touch-action: manipulation;
         }
 
@@ -302,10 +302,24 @@
 
             // El botón de escape huye con ratón, dedo o teclado
             const escapeBtn = actionsArea.querySelector('.modal-btn.escape');
-            escapeBtn.addEventListener('mouseenter', () => evadeButton(escapeBtn));
-            escapeBtn.addEventListener('touchstart', (e) => { e.preventDefault(); evadeButton(escapeBtn); }, { passive: false });
-            escapeBtn.addEventListener('click', () => evadeButton(escapeBtn));
+            escapeBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); evadeButton(escapeBtn, e.clientX, e.clientY, true); });
+            escapeBtn.addEventListener('touchstart', (e) => { e.preventDefault(); const t = e.touches[0]; evadeButton(escapeBtn, t.clientX, t.clientY); }, { passive: false });
+            escapeBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopImmediatePropagation(); evadeButton(escapeBtn); });
+            escapeBtn.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); evadeButton(escapeBtn); }
+            });
         }
+
+        // Huye antes de que el puntero llegue: basta con acercarse a menos de 40 px
+        const DISTANCIA_HUIDA = 40;
+        document.querySelector('.modal-box').addEventListener('pointermove', (e) => {
+            const escapeBtn = actionsArea.querySelector('.modal-btn.escape');
+            if (!escapeBtn) return;
+            const r = escapeBtn.getBoundingClientRect();
+            const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+            const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+            if (Math.hypot(dx, dy) < DISTANCIA_HUIDA) evadeButton(escapeBtn, e.clientX, e.clientY);
+        });
 
         function closeModal() {
             if (modalTitle.innerText.includes("HerdMatch")) {
@@ -315,32 +329,42 @@
             modalContainer.style.display = 'none';
         }
 
-        function evadeButton(btn) {
-            // Se mueve a una posición aleatoria sin salirse de la ventana
+        function evadeButton(btn, px, py, instantaneo) {
+            // Salta a una posición aleatoria dentro de la ventana, lejos del puntero
             const box = btn.closest('.modal-box').getBoundingClientRect();
             const rect = btn.getBoundingClientRect();
             // Desplazamiento real en este instante (aunque esté a mitad de animación)
             const current = new DOMMatrixReadOnly(getComputedStyle(btn).transform);
-            const prevX = current.m41;
-            const prevY = current.m42;
-            const baseLeft = rect.left - prevX;   // posición sin desplazar
-            const baseTop = rect.top - prevY;
+            const baseLeft = rect.left - current.m41;   // posición sin desplazar
+            const baseTop = rect.top - current.m42;
             const minX = box.left + 10 - baseLeft;
             const maxX = box.right - 10 - (baseLeft + rect.width);
-            const minY = Math.max(-60, box.top + 10 - baseTop);
-            const maxY = Math.min(60, box.bottom - 10 - (baseTop + rect.height));
-            // Busca un hueco que no quede escondido detrás del botón de "Sí"
+            const minY = box.top + 10 - baseTop;
+            const maxY = box.bottom - 10 - (baseTop + rect.height);
+            // Si no se sabe dónde está el puntero (teclado), se huye del sitio actual
+            if (px === undefined) { px = rect.left + rect.width / 2; py = rect.top + rect.height / 2; }
             const confirmBtn = btn.parentElement.querySelector('.modal-btn.confirm');
             const c = confirmBtn ? confirmBtn.getBoundingClientRect() : null;
-            let x = 0, y = 0;
-            for (let intento = 0; intento < 20; intento++) {
-                x = Math.round(minX + Math.random() * Math.max(0, maxX - minX));
-                y = Math.round(minY + Math.random() * Math.max(0, maxY - minY));
-                const l = baseLeft + x, t = baseTop + y;
-                const tapa = c && l < c.right && l + rect.width > c.left && t < c.bottom && t + rect.height > c.top;
-                if (!tapa) break;
+            const margen = DISTANCIA_HUIDA + 20;
+            let mejor = null, mejorDist = -1;
+            for (let intento = 0; intento < 40; intento++) {
+                const x = Math.round(minX + Math.random() * Math.max(0, maxX - minX));
+                const y = Math.round(minY + Math.random() * Math.max(0, maxY - minY));
+                const l = baseLeft + x, t = baseTop + y, r = l + rect.width, b = t + rect.height;
+                // No debe quedar detrás del botón de "Sí"
+                if (c && l < c.right && r > c.left && t < c.bottom && b > c.top) continue;
+                // Distancia del puntero al botón en su nueva posición
+                const dist = Math.hypot(Math.max(l - px, 0, px - r), Math.max(t - py, 0, py - b));
+                if (dist > mejorDist) { mejor = [x, y]; mejorDist = dist; }
+                if (dist > margen && Math.random() < 0.5) break;   // lejos y con algo de azar
             }
-            btn.style.transform = `translate(${x}px, ${y}px)`;
+            if (!mejor) return;
+            // Si ya lo están pulsando, salta sin animación para que el clic no llegue a completarse
+            if (instantaneo) {
+                btn.style.transition = 'none';
+                requestAnimationFrame(() => requestAnimationFrame(() => { btn.style.transition = ''; }));
+            }
+            btn.style.transform = `translate(${mejor[0]}px, ${mejor[1]}px)`;
         }
 
         function triggerAction(actionKey) {
