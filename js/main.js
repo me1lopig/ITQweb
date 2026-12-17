@@ -319,7 +319,7 @@ function initShameWall() {
     if (!shameWall) return;
     
     const commits = [
-        { author: 'me1lopig', message: 'Fix: Arreglé lo que no estaba roto', time: '2 hours ago' },
+        { author: 'muflón', message: 'Fix: Arreglé lo que no estaba roto', time: '2 hours ago' },
         { author: 'DraMariChantal', message: 'Feat: Añadí más pacharán al código (WIP)', time: '1 week ago' },
         { author: 'ITQ-Bot', message: 'Docs: Actualicé el README con mentiras', time: '3 days ago' },
         { author: 'LaCabra', message: 'Chore: Me comí los logs del servidor', time: '5 hours ago' },
