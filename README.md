@@ -6,7 +6,7 @@ Web satírica del **Instituto Tecnológico de Quentar (ITQ)**, una consultora te
 
 Está inspirada en el canal de YouTube **[ITQuentar](https://www.youtube.com/@ITQuentar/videos)**.
 
-🌐 **Web publicada:** <https://me1lopig.github.io/ITQweb/>
+📦 Este repositorio es el **almacén del código**: la web no se publica en GitHub Pages. Para verla, ábrela en local (ver [Probar en local](#-probar-en-local)).
 
 ---
 
@@ -33,12 +33,12 @@ Está inspirada en el canal de YouTube **[ITQuentar](https://www.youtube.com/@IT
 
 | Sección | Ruta | Qué es |
 |---|---|---|
-| **Web principal** | [`/`](https://me1lopig.github.io/ITQweb/) | Web corporativa del ITQ: la fundadora, carreras, tecnología, soluciones, testimonios y casos de éxito (fracasos épicos) |
-| **Blog** | [`/blog/`](https://me1lopig.github.io/ITQweb/blog/) | 8 artículos satíricos sobre metodologías, tecnología y cultura ITQ |
-| **Generador de Excusas** | [`/js/excuses.html`](https://me1lopig.github.io/ITQweb/js/excuses.html) | Excusas corporativas por categoría, con historial |
-| **ITQ Hub** | [`/Portal_v02/`](https://me1lopig.github.io/ITQweb/Portal_v02/) | Intranet de "aplicaciones corporativas" donde el botón de cancelar huye y la terminal no perdona una errata |
-| **Goat-GPT** | [`/Goat_GPT_2/`](https://me1lopig.github.io/ITQweb/Goat_GPT_2/) | Parodia de chat de IA entrenada "con posos de pacharán y desprecio corporativo" |
-| **Campus PACHAROS** | [`/Campus/`](https://me1lopig.github.io/ITQweb/Campus/) | Campus virtual de formación obligatoria: vídeos que no se pueden adelantar, test imposibles y certificados de pago que no valen para nada |
+| **Web principal** | [`/`](./) | Web corporativa del ITQ: la fundadora, carreras, tecnología, soluciones, testimonios y casos de éxito (fracasos épicos) |
+| **Blog** | [`/blog/`](blog/) | 8 artículos satíricos sobre metodologías, tecnología y cultura ITQ |
+| **Generador de Excusas** | [`/js/excuses.html`](js/excuses.html) | Excusas corporativas por categoría, con historial |
+| **ITQ Hub** | [`/Portal_v02/`](Portal_v02/) | Intranet de "aplicaciones corporativas" donde el botón de cancelar huye y la terminal no perdona una errata |
+| **Goat-GPT** | [`/Goat_GPT_2/`](Goat_GPT_2/) | Parodia de chat de IA entrenada "con posos de pacharán y desprecio corporativo" |
+| **Campus PACHAROS** | [`/Campus/`](Campus/) | Campus virtual de formación obligatoria: vídeos que no se pueden adelantar, test imposibles y certificados de pago que no valen para nada |
 
 Todo es **HTML, CSS y JavaScript sin frameworks, sin dependencias y sin paso de compilación**. Basta con abrir los archivos en un servidor estático.
 
@@ -174,7 +174,6 @@ ITQweb/
 ├── balido.mp3                 # El balido oficial
 ├── favicon.svg / favicon.ico
 ├── images/                    # Imágenes (ver "Pendientes")
-├── sitemap.xml                # Mapa del sitio para buscadores
 ├── robots.txt
 ├── googlea5da5b5b1423e411.html  # Verificación de Google Search Console
 ├── netlify.toml               # Configuración por si se despliega en Netlify
@@ -211,10 +210,9 @@ Object.keys(localStorage).filter(k => k.startsWith('itq_')).forEach(k => localSt
 ### Un artículo nuevo en el blog
 1. Copia un artículo existente de `blog/` como plantilla (ej. `blog/nuevo-articulo.html`).
 2. Cambia `<title>`, la `description` y las etiquetas `og:` del `<head>`, la categoría, la fecha y el contenido.
-3. Enlázalo en **tres sitios**:
+3. Enlázalo en **dos sitios**:
    - `blog/index.html` (en su categoría)
    - la sección Blog de `index.html` (si debe salir en portada)
-   - `sitemap.xml`
 4. Si usas imágenes, guárdalas en `images/` y comprueba que existen. Una ruta rota deja un hueco en el artículo.
 5. Requisito editorial del ITQ: al menos un botón con su `alert` satírico y una referencia al pacharán, las cabras o el caos corporativo.
 
@@ -240,7 +238,7 @@ Añade una cadena a la categoría que corresponda del objeto `RESPUESTAS` en `Go
   ```
 - **Nada de estilos en línea** en la web principal: usa clases en `styles/main.css`. Allí hay utilidades listas (`.section-intro`, `.btn-small`, `.tech-card`…).
 - **Colores en variables CSS** dentro de `:root`. El color de la casa es el **rojo pacharán `#8b0029`** (`--pacharan-red`).
-- **Rutas relativas** (`../styles/…`, `blog/…`) para que todo funcione igual en GitHub Pages, en Netlify y en local.
+- **Rutas relativas** (`../styles/…`, `blog/…`) para que todo funcione igual en local y en cualquier servidor (por ejemplo, Netlify). No uses URL absolutas a un dominio concreto.
 - Cada evento se registra **una sola vez**. La lógica de la web principal vive en `js/main.js`; no la dupliques en `<script>` dentro del HTML.
 - Todo el texto, en español y con el tono del ITQ.
 
@@ -248,9 +246,11 @@ Añade una cadena a la categoría que corresponda del objeto `RESPUESTAS` en `Go
 
 ## 🚀 Despliegue
 
-**GitHub Pages (el actual).** Se publica desde la rama `main`, carpeta raíz, en <https://me1lopig.github.io/ITQweb/>. Cada fusión en `main` se publica sola en uno o dos minutos.
+**El repositorio no se publica en GitHub Pages**: sirve solo para guardar el código. Goat-GPT tiene una copia desplegada en Netlify (<https://goatgpt.netlify.app/>) y el ITQ Hub, otra (<https://portalkaprino.netlify.app/>).
 
-**Netlify (opcional).** El repositorio incluye `netlify.toml`, con cabeceras de seguridad y de caché. Ojo: marca CSS y JS como `immutable` durante un año. Si se despliega allí, conviene versionar los nombres de archivo (ej. `main.css?v=2`) para que los cambios lleguen a los visitantes.
+Como no hay un dominio fijo, las páginas no llevan `og:url` ni `sitemap.xml`, y las vistas previas en redes usan rutas relativas. Si algún día la web tiene dominio propio, conviene volver a poner `og:url` e imágenes con URL absoluta y crear un `sitemap.xml`.
+
+**Netlify.** El repositorio incluye `netlify.toml`, con cabeceras de seguridad y de caché. Ojo: marca CSS y JS como `immutable` durante un año. Si se despliega allí, conviene versionar los nombres de archivo (ej. `main.css?v=2`) para que los cambios lleguen a los visitantes.
 
 ---
 
@@ -258,7 +258,7 @@ Añade una cadena a la categoría que corresponda del objeto `RESPUESTAS` en `Go
 
 - **`fundadora.jpg` pesa 2,4 MB** y hay una copia idéntica sin usar en `images/`. Comprimirla (por ejemplo, a WebP de unos 800 px) aceleraría mucho la portada.
 - **`favicon.ico` está vacío** (0 bytes). Los navegadores usan `favicon.svg`.
-- Las carpetas `Portal_v02/` y `Goat_GPT_2/` mantienen su nombre para no romper las URL publicadas. Si se renombran (ej. `hub/`, `goat-gpt/`), hay que actualizar los enlaces de `index.html`, `sitemap.xml` y este README.
+- Las carpetas `Portal_v02/` y `Goat_GPT_2/` mantienen su nombre para no romper las URL publicadas. Si se renombran (ej. `hub/`, `goat-gpt/`), hay que actualizar los enlaces de `index.html` y de este README.
 
 ---
 
