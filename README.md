@@ -13,7 +13,7 @@ Está inspirada en el canal de YouTube **[ITQuentar](https://www.youtube.com/@IT
 ## 🆕 Novedades (diciembre de 2026)
 
 - **Campus PACHAROS** (`Campus/`): nuevo campus virtual distópico de formación obligatoria. Ver [Campus PACHAROS](#-campus-pacharos).
-- **ITQ Hub**: el botón de cancelar ya no se puede pulsar. Huye antes de que el puntero lo toque, salta a cualquier sitio de la ventana y tampoco se activa con el teclado.
+- **ITQ Hub**: el botón de cancelar ya no se puede pulsar. Huye antes de que el puntero lo toque, salta por la zona de los botones sin tapar el texto y tampoco se activa con el teclado.
 - **Blog**: nuevo artículo destacado, *Lanzamos el Campus PACHAROS*, también en portada.
 - **Muro de la Vergüenza**: nuevos commits de La Cabra y la Dra. Mari Chantal sobre los lanzamientos.
 - **Web principal**: el Muro de la Vergüenza recupera su título, «Modo Resaca» ya no tapa el logo, los botones del hero se alinean, el texto rojo cumple el contraste WCAG AA, `fundadora.jpg` pasa de 2,4 MB a 125 KB y `favicon.ico` deja de estar vacío.
@@ -104,7 +104,7 @@ Genera excusas técnicas, de reuniones o personales (o de cualquier tipo), guard
 
 `Portal_v02/index.html` (un solo archivo con su propio CSS y JS)
 
-El "Des-Workspace Enterprise" del ITQ: un portal de aplicaciones corporativas en el que **todas funcionan perfectamente... salvo cuando intentas decir que no**. El botón de cancelar es imposible de pulsar: se aparta en cuanto el puntero se acerca a menos de 40 px, salta a una posición al azar dentro de la ventana (lejos del puntero y nunca detrás del botón de «Sí»), si lo pulsan por sorpresa salta sin animación para que el clic no se complete, y con el teclado Enter y Espacio solo lo hacen huir.
+El "Des-Workspace Enterprise" del ITQ: un portal de aplicaciones corporativas en el que **todas funcionan perfectamente... salvo cuando intentas decir que no**. El botón de cancelar es imposible de pulsar: se aparta en cuanto el puntero se acerca a menos de 40 px, salta a una posición al azar dentro de la zona de los botones (sin tapar nunca el texto, lejos del puntero y nunca detrás del botón de «Sí»), si lo pulsan por sorpresa salta sin animación para que el clic no se complete, y con el teclado Enter y Espacio solo lo hacen huir.
 
 | Aplicación | Parodia de | Qué pasa |
 |---|---|---|
